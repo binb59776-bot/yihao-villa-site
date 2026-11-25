@@ -1,6 +1,7 @@
-﻿node_modules
+node_modules
 dist
 .astro
 .npm-cache
 .env
 .env.local
+_shot_*.png
