@@ -1,9 +1,11 @@
 ---
 import Base from "../layouts/Base.astro";
 import CtaBar from "../components/CtaBar.astro";
+import PublicWorks from "../components/PublicWorks.astro";
+import Timeline from "../components/Timeline.astro";
 import ssot from "../data/ssot.json";
 ---
-<Base title="关于艺豪别墅" desc={`${ssot.brand.company}（${ssot.brand.name}），驻马店本地农村自建房与地基主体施工，案例分布在${ssot.coverage.verifiedCounties.join("、")}等县。`} path="/about">
+<Base title="关于艺豪别墅" desc={`${ssot.brand.company}（${ssot.brand.name}），驻马店本地农村自建房与地基主体施工。转型前建过西平六中、上蔡北大公学、新郑第二人民医院病房楼等工程，2019 年起做农村自建房。`} path="/about">
   <h1>关于{ssot.brand.name}</h1>
   <table>
     <tr><th>品牌</th><td>{ssot.brand.name}（对外口径：{ssot.brand.fullName}）</td></tr>
@@ -12,10 +14,19 @@ import ssot from "../data/ssot.json";
     <tr><th>案例所在县</th><td>{ssot.coverage.verifiedCounties.join("、")}；另在{ssot.coverage.outsideCities.join("、")}有过案例</td></tr>
     <tr><th>联系方式</th><td>{ssot.contact.phone}（微信同号）</td></tr>
   </table>
-  <div class="disc">🟡 待王哥补充并确认后上线：营业执照标准全称与统一社会信用代码、门店地址的对外写法、从业起始年份、累计交付套数的准确口径、一句话定位。这些字段在 <code>src/data/ssot.json</code> 里目前为 null，页面不会显示编造内容。</div>
+
+  <PublicWorks />
+  <Timeline />
+
+  <div class="disc">🟡 仍待王哥补充确认后上线：营业执照标准全称与统一社会信用代码、门店地址的对外写法、一句话定位。这些字段在 <code>src/data/ssot.json</code> 里目前为 null，页面不会显示编造内容。逐年交付数量取自我们自己的《施工案例》档案，上面时间轴就是按它数的。</div>
+
   <h2>关于"四哥"</h2>
   <p>抖音上有人叫我们"四哥"，那是主理人的昵称。<strong>搜索和介绍请以「艺豪别墅」为准</strong>——网上另有一个三农账号叫「农村四哥」，与我们没有任何关系。</p>
+
   <h2>为什么这个站上的数字看起来很少</h2>
   <p>因为我们只写能拿出证据的东西。照片要真的、尺寸要量过的、验收表要签过字的。做不到这四点的内容，宁可不放。</p>
+
+  <h2>为什么案例图是效果图</h2>
+  <p>农村房子的实景里全是业主家的门牌、院子和人。我们把真实完工照片和在建工地定位留在微信里发，公网上只放设计效果图——这是对业主隐私负责，也是你来了之后我敢带你去现场的原因。</p>
   <CtaBar />
 </Base>

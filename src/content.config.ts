@@ -21,6 +21,7 @@ const cases = defineCollection({
     width: z.string().optional(),   // 面宽
     depth: z.string().optional(),   // 进深
     bay: z.string().optional(),     // 开间
+    year: z.string().optional(),      // 完工年份（来自《施工案例》档案，缺表示未核实）
     startMonth: z.string().optional(),
     endMonth: z.string().optional(),
     layout: z.string().optional(),

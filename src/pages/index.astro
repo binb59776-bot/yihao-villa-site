@@ -3,17 +3,33 @@ import { getCollection } from "astro:content";
 import { caseSlug } from "../lib/caseSlug";
 import Base from "../layouts/Base.astro";
 import CtaBar from "../components/CtaBar.astro";
+import PublicWorks from "../components/PublicWorks.astro";
+import Timeline from "../components/Timeline.astro";
 import ssot from "../data/ssot.json";
 const all = await getCollection("cases", (c) => !c.data.draft);
 const shown = all.slice(0, 9);
+const drafts = (await getCollection("cases", () => true)).length;
 ---
-<Base title="驻马店农村自建房 · 案例与施工" desc={`艺豪别墅，驻马店本地农村自建房主体施工。已证实案例县域：${ssot.coverage.verifiedCounties.join("、")}。看真实工地、看验收标准，加微信 ${ssot.contact.phone}。`} path="/">
-  <h1>驻马店农村自建房，<br>{ssot.brand.name}把主体做扎实</h1>
-  <p class="lead">宅基地在哪个县、多大尺寸？发我微信，我上门量房，出方案和清单报价。</p>
-  <CtaBar />
+<Base title="驻马店农村自建房 · 案例与施工" desc={`艺豪别墅，驻马店本地农村自建房主体施工。转型前建过西平六中、上蔡北大公学、新郑第二人民医院病房楼等学校医院工程；2019 年至今按年可查的农村自建房交付。已证实案例县域：${ssot.coverage.verifiedCounties.join("、")}。`} path="/">
+  <div class="hero">
+    <div class="htxt">
+      <h1>驻马店农村自建房，<br>{ssot.brand.name}把主体做扎实</h1>
+      <p class="lead">先说一件实在话：我们不是只会盖农村房子。做自建房之前，西平六中的教学楼、上蔡北大公学的食堂、新郑第二人民医院的病房楼，主体都是我们盖的。</p>
+      <p class="hsub">宅基地在哪个县、面宽进深多少米？发我微信，我上门量房，出方案和分项清单报价。</p>
+      <CtaBar />
+    </div>
+    <figure class="himg">
+      <img src="/img/styles/xinzhongshi-720.jpg" alt="艺豪别墅新中式农村自建房外观效果图" width="720" height="540" fetchpriority="high" style="width:100%;height:auto;border-radius:12px" />
+      <figcaption class="note">新中式农村别墅外观效果图（渲染图，非交付实拍）</figcaption>
+    </figure>
+  </div>
+
+  <PublicWorks />
+  <Timeline />
+
   {shown.length ? (
     <section>
-      <h2>真实完工案例</h2>
+      <h2>已核对上线的案例</h2>
       <div class="grid">
         {shown.map((c) => (
           <a class="case" href={`/cases/${caseSlug(c.id)}`}>
@@ -21,24 +37,25 @@ const shown = all.slice(0, 9);
             <div class="bd">
               <div class="t">{c.data.county}｜{c.data.owner}</div>
               <div class="tags">
+                {c.data.year && <span class="tg">{c.data.year}年</span>}
                 {c.data.structure && <span class="tg g">{c.data.structure}</span>}
                 {c.data.style && <span class="tg">{c.data.style}</span>}
                 {c.data.width && <span class="tg">面宽{c.data.width}m</span>}
-                {c.data.depth && <span class="tg">进深{c.data.depth}m</span>}
               </div>
             </div>
           </a>
         ))}
       </div>
       <p><a class="btn gold" href="/cases">看全部案例 →</a></p>
+      <p class="note">站上共 {drafts} 套底稿，只放信息核对过的这几套；其余补齐后陆续上线。</p>
     </section>
   ) : (
     <div class="disc">
-      案例页正在逐套核对：每套要配 <b>真实完工照片 + 面宽进深 + 结构形式 + 验收记录</b> 四项齐全才上线。
-      目前 <b>{await getCollection("cases", () => true).then((a) => a.length)}</b> 套底稿已导入，等你认领照片后即可发布。
-      急着看案例请直接加微信 <b>{ssot.contact.phone}</b>，我发实拍相册和在建工地定位（站上不放实拍，涉及业主门牌）。
+      案例页正在逐套核对：每套要 <b>面宽进深 + 结构形式 + 户型布置 + 施工过程记录</b> 齐全才上线。
+      目前 <b>{drafts}</b> 套底稿已导入。急着看现场请直接加微信 <b>{ssot.contact.phone}</b>，我发实拍相册和在建工地定位（站上不放实拍，涉及业主门牌）。
     </div>
   )}
+
   <h2>我们只做本地，且只做主体这几件事</h2>
   <table>
     <tr><th>业务范围</th><td>{ssot.structure.join(" / ")} 主体施工、地基与钢模板、现浇门楼、庭院衔接</td></tr>
@@ -46,6 +63,7 @@ const shown = all.slice(0, 9);
     <tr><th>另有过案例</th><td>{ssot.coverage.outsideCities.join("、")}</td></tr>
     <tr><th>造价</th><td>不承诺每平米单价。先量宅基地尺寸、看现场条件，再出分项清单报价</td></tr>
   </table>
+
   <h2>为什么本地业主会来找我们</h2>
   <ul>
     <li><b>工地就在附近，可以去现场看</b>——不用只听销售说，自己走到脚手架底下看钢筋和模板。</li>

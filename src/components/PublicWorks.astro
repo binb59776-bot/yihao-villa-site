@@ -1,0 +1,23 @@
+---
+// src/components/PublicWorks.astro — 公建/商品房经历（最强的信任背书，之前站上一个字都没有）
+import company from "../data/company.json";
+const era = company.eras.find((e) => e.key === "shangpinfang");
+const items = era ? era.projects : [];
+const PICK = ["西平六中办公楼、教学楼、大门", "上蔡北大公学馆食堂、办公楼两栋", "新郑薛店第二人民医院新址（天佑国际肿瘤医院）病房楼", "水岸国际12、13号楼", "恒泰和家园5号楼、7号楼", "众品食品厂冷库"];
+const rest = items.filter((i) => !PICK.includes(i.name));
+---
+<section class="works">
+  <h2>我们不是只会盖农村房子</h2>
+  <p class="lead">转型做农村自建房之前，这批学校、医院、小区、厂房的主体，是我们盖的。</p>
+  <div class="wgrid">
+    {items.filter((i) => PICK.includes(i.name)).map((i) => (
+      <div class="wcard"><span class="wtag">{i.place}</span><div class="wname">{i.name}</div></div>
+    ))}
+  </div>
+  {rest.length > 0 && (
+    <p class="wrest">
+      同期还有：{rest.map((i) => i.name).join("、")}。
+    </p>
+  )}
+  <p class="wnote">以上为《施工案例》档案记录，非宣传用语；具体竣工年份可面谈时提供。</p>
+</section>

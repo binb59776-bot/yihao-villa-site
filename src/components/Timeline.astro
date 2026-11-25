@@ -1,0 +1,35 @@
+---
+// src/components/Timeline.astro — 2019→2026 逐年交付（数据来自《施工案例-艺豪别墅》）
+import company from "../data/company.json";
+const rows: { year: string; n: number; names: string[] }[] = [];
+for (const era of company.eras) {
+  if (!era.years) continue;
+  for (const [y, arr] of Object.entries(era.years as Record<string, string[]>)) {
+    const ex = rows.find((r) => r.year === y);
+    if (ex) { ex.n += arr.length; ex.names = ex.names.concat(arr); }
+    else rows.push({ year: y, n: arr.length, names: arr.slice() });
+  }
+}
+rows.sort((a, b) => a.year.localeCompare(b.year));
+const max = Math.max(...rows.map((r) => r.n), 1);
+const total = rows.reduce((s, r) => s + r.n, 0);
+---
+<section class="tl">
+  <h2>从 2019 年第一套，到今年第 {total} 套</h2>
+  <p class="lead">按我们自己那份《施工案例》档案逐年数出来的，不是拍的数。</p>
+  <ol class="tlbars">
+    {rows.map((r) => (
+      <li>
+        <span class="y">{r.year}</span>
+        <span class="barwrap"><span class="bar" style={`width:${Math.max(8, Math.round((r.n / max) * 100))}%`}></span></span>
+        <span class="n">{r.n} 套</span>
+      </li>
+    ))}
+  </ol>
+  <details class="tldetail">
+    <summary>展开看每年具体是哪几户（{total} 套）</summary>
+    {rows.map((r) => (
+      <p class="tlrow"><b>{r.year}</b>{r.names.join("、")}</p>
+    ))}
+  </details>
+</section>

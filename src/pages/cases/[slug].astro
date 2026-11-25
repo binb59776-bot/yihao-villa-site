@@ -31,7 +31,7 @@ const graph = [
   {d.photos?.length > 0 && (
     <section>
       <h2>{d.photoKind === "real" ? "施工与完工照片" : "设计效果图"}</h2>
-      <div class="grid">{d.photos.map((p, i) => <figure style="margin:0"><img src={`/img/${p}`} alt={`${d.county}${d.owner}农村自建房${d.photoKind === "real" ? "完工实拍" : "设计效果图"}${i === 0 ? "正面" : "侧面"}`} loading="lazy" width="1400" height="1050" /></figure>)}</div>
+      <div class="grid">{d.photos.map((p, i) => <figure style="margin:0"><img src={`/img/${p}`} alt={`${d.county}${d.owner}农村自建房${d.photoKind === "real" ? "完工实拍" : "设计效果图"}${i === 0 ? "正面" : "侧面"}`} loading="lazy" width="1400" height="1050" style="width:100%;height:auto" /></figure>)}</div>
       {d.photoKind === "real" ? <p class="note">本公司施工实拍，人脸、门牌、车牌已脱敏。</p> : <p class="note">以上为设计效果图（渲染图），不是这一户的交付实拍。想看真实完工照片和在建工地，加微信 <b>{ssot.contact.phone}</b>，我发定位。</p>}
     </section>
   )}
