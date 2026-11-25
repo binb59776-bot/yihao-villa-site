@@ -1,0 +1,21 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import CtaBar from "../../components/CtaBar.astro";
+const qs = await getCollection("questions");
+const groups = [...new Set(qs.map((q) => q.data.group))];
+---
+<Base title="农村自建房问答" desc="驻马店农村自建房常见问题：结构选型、造价构成、工期、合同、验收、宅基地审批，逐条实在回答。">
+  <h1>盖房问答</h1>
+  <p class="lead">都是业主真问过的问题。答案写得短，是因为能一句话说清的就不绕。</p>
+  {groups.map((g) => (
+    <section>
+      <h2>{g}</h2>
+      {qs.filter((q) => q.data.group === g).map((q) => (
+        <div class="faq"><a href={`/questions/${q.id}`}><b>{q.data.title}</b></a>{q.data.description && <span class="small">{q.data.description}</span>}</div>
+      ))}
+    </section>
+  ))}
+  {!qs.length && <div class="disc">问答页在整理中。已有的 31 题在旧站 faq 页，正在逐题重写成可独立检索的页面。</div>}
+  <CtaBar />
+</Base>

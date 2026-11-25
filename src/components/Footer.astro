@@ -1,0 +1,16 @@
+---
+import ssot from "../data/ssot.json";
+---
+<footer style="border-top:1px solid var(--rule);background:#fff;padding:26px 0;margin-top:40px">
+  <div class="wrap">
+    <p style="margin:0 0 6px"><b>{ssot.brand.name}</b>｜{ssot.brand.fullName}｜{ssot.brand.company}</p>
+    <p class="small" style="margin:0 0 10px">
+      驻马店农村自建房 · 主体施工（{ssot.structure.join(" / ")}）· 已证实案例县域：{ssot.coverage.verifiedCounties.join("、")}
+    </p>
+    <p class="small" style="margin:0">
+      电话微信同号 <a href={`tel:${ssot.contact.phone}`} style="color:var(--wall);font-weight:700">{ssot.contact.phone}</a>
+      ｜ <a href="/diji">地基与钢模板</a> ｜ <a href="/about">主体信息</a>
+    </p>
+    <p class="note" style="margin-top:12px">本站案例图目前均为设计效果图，标注在每张图下方；施工实拍我们只在微信里发，不放到公网上（涉及业主门牌与隐私）。造价要现场量尺寸后按分项清单定，本站不承诺每平米单价。</p>
+  </div>
+</footer>

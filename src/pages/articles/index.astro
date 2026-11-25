@@ -1,0 +1,21 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import CtaBar from "../../components/CtaBar.astro";
+const as = await getCollection("articles");
+---
+<Base title="农村别墅科普文章" desc="农村自建房科普：户型布置、外观风格、结构对比、宅基地审批与避坑，由驻马店本地施工方整理。">
+  <h1>盖房知识</h1>
+  <p class="lead">我们干了多年主体施工，业主反复问的那些事，写在这里。</p>
+  <div class="grid">
+    {as.map((a) => (
+      <a class="case" href={`/articles/${a.id}`}>
+        <div class="bd"><div class="t">{a.data.title}</div>
+          <div class="tags">{a.data.county && <span class="tg g">{a.data.county}</span>}{a.data.primary && <span class="tg">{a.data.primary}</span>}</div>
+          {a.data.description && <p class="small" style="margin:8px 0 0">{a.data.description}</p>}
+        </div>
+      </a>))}
+  </div>
+  {!as.length && <div class="disc">文章在从公众号已发布内容迁移过来（319 篇底稿），按「本地转化 → 别墅科普」的顺序逐篇改写，每周上 2 篇。</div>}
+  <CtaBar />
+</Base>

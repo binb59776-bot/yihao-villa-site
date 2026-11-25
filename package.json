@@ -1,0 +1,17 @@
+{
+  "name": "yihao-villa-site",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "node tools/gen_case_slug.mjs && node tools/sync-ssot.mjs && astro build && node tools/check_sensitive.cjs dist && node tools/check_truthful.cjs dist",
+    "preview": "astro preview",
+    "check": "astro check"
+  },
+  "dependencies": {
+    "astro": "^7.4.13",
+    "@astrojs/sitemap": "^3",
+    "sharp": "^0.34"
+  }
+}

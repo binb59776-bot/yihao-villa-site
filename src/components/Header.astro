@@ -1,0 +1,19 @@
+﻿---
+import ssot from "../data/ssot.json";
+const nav = [["/cases","案例"],["/counties/runan","县域"],["/process","工艺与验收"],["/questions","问答"],["/articles","盖房知识"],["/about","关于艺豪"]];
+const { path = "" } = Astro.props;
+---
+<header class="hd">
+  <div class="wrap row">
+    <a class="logo" href="/" aria-label={`${ssot.brand.name}首页`}>
+      <img src="/img/logo.png" alt={ssot.brand.name} width="26" height="26" style="width:26px;height:26px;object-fit:contain;display:inline-block;vertical-align:-6px">
+      <b>艺豪</b>别墅
+    </a>
+    <nav>{nav.map(([h, t]) => <a href={h} classList={{ on: path.startsWith(h) }}>{t}</a>)}</nav>
+    <a class="tel" href={`tel:${ssot.contact.phone}`}>{ssot.contact.phone}</a>
+  </div>
+</header>
+<aside class="dock" aria-label="联系入口">
+  <a class="btn wx" href="/contact">加微信看案例</a>
+  <a class="btn tel" href={`tel:${ssot.contact.phone}`}>打电话</a>
+</aside>

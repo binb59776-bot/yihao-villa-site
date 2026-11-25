@@ -1,0 +1,21 @@
+---
+import Base from "../layouts/Base.astro";
+import CtaBar from "../components/CtaBar.astro";
+import ssot from "../data/ssot.json";
+---
+<Base title="关于艺豪别墅" desc={`${ssot.brand.company}（${ssot.brand.name}），驻马店本地农村自建房与地基主体施工，案例分布在${ssot.coverage.verifiedCounties.join("、")}等县。`} path="/about">
+  <h1>关于{ssot.brand.name}</h1>
+  <table>
+    <tr><th>品牌</th><td>{ssot.brand.name}（对外口径：{ssot.brand.fullName}）</td></tr>
+    <tr><th>工商主体</th><td>{ssot.brand.company}</td></tr>
+    <tr><th>做什么</th><td>驻马店农村自建房主体施工、地基与钢模板施工、现浇门楼。结构形式：{ssot.structure.join(" / ")}</td></tr>
+    <tr><th>案例所在县</th><td>{ssot.coverage.verifiedCounties.join("、")}；另在{ssot.coverage.outsideCities.join("、")}有过案例</td></tr>
+    <tr><th>联系方式</th><td>{ssot.contact.phone}（微信同号）</td></tr>
+  </table>
+  <div class="disc">🟡 待王哥补充并确认后上线：营业执照标准全称与统一社会信用代码、门店地址的对外写法、从业起始年份、累计交付套数的准确口径、一句话定位。这些字段在 <code>src/data/ssot.json</code> 里目前为 null，页面不会显示编造内容。</div>
+  <h2>关于"四哥"</h2>
+  <p>抖音上有人叫我们"四哥"，那是主理人的昵称。<strong>搜索和介绍请以「艺豪别墅」为准</strong>——网上另有一个三农账号叫「农村四哥」，与我们没有任何关系。</p>
+  <h2>为什么这个站上的数字看起来很少</h2>
+  <p>因为我们只写能拿出证据的东西。照片要真的、尺寸要量过的、验收表要签过字的。做不到这四点的内容，宁可不放。</p>
+  <CtaBar />
+</Base>

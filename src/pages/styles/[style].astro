@@ -1,0 +1,33 @@
+---
+import { getCollection } from "astro:content";
+import { caseSlug } from "../../lib/caseSlug";
+import Base from "../../layouts/Base.astro";
+import CtaBar from "../../components/CtaBar.astro";
+import ssot from "../../data/ssot.json";
+import slug from "../../data/slug.json";
+const STYLE_IMG: Record<string, string> = { "新中式": "/img/styles/xinzhongshi-720.jpg", "简欧": "/img/styles/jianou-720.jpg" };
+export async function getStaticPaths() {
+  const all = await getCollection("cases", (c) => !c.data.draft);
+  const set = new Set([...all.map((c) => c.data.style).filter(Boolean), "新中式", "中式合院", "欧式", "简欧", "现代简约"]);
+  const seen = new Set();
+  return [...set].map((cn) => { const py = slug.styles[cn] || "fengge"; if (seen.has(py)) return null; seen.add(py); return { params: { style: py }, props: { cn } }; }).filter(Boolean);
+}
+const { cn } = Astro.props;
+const all = (await getCollection("cases", (c) => !c.data.draft)).filter((c) => c.data.style === cn);
+---
+<Base title={`${cn}农村别墅案例与做法`} desc={`${cn}农村别墅案例与施工做法，驻马店${ssot.brand.name}整理，含面宽进深、开间布置与外观效果图。`}>
+  <div class="crumb"><a href="/">首页</a> › <a href="/cases">案例</a> › {cn}</div>
+  <h1>{cn}农村别墅</h1>
+  <p class="lead">{all.length} 套已上线案例。外观风格定的是"看着顺眼"，结构形式定的是"住着安心"，两件事要分开谈。</p>
+  {STYLE_IMG[cn] && <figure style="margin:0 0 14px"><img src={STYLE_IMG[cn]} alt={`${cn}农村别墅外观效果图`} width="720" height="540" loading="lazy" style="width:100%;height:auto;border-radius:10px" /><figcaption class="note">{cn}风格农村别墅外观效果图（渲染图，非交付实拍）</figcaption></figure>}
+  <div class="grid">
+    {all.map((c) => (
+      <a class="case" href={`/cases/${caseSlug(c.id)}`}>
+        <div class="ph">{c.data.photos?.[0] ? <img src={`/img/${c.data.photos[0].replace(".jpg", "-720.jpg")}`} alt={`${cn}农村别墅${c.data.county}${c.data.owner}设计效果图`} width="720" height="540" loading="lazy" /> : <span class="rd">效果图</span>}</div>
+        <div class="bd"><div class="t">{c.data.county}｜{c.data.owner}</div>
+          <div class="tags">{c.data.structure && <span class="tg g">{c.data.structure}</span>}{c.data.width && <span class="tg">面宽{c.data.width}m</span>}</div></div>
+      </a>))}
+  </div>
+  {!all.length && <div class="disc">{cn}的案例照片在核对中。要看{cn}的实拍与图纸，加微信 {ssot.contact.phone}。</div>}
+  <CtaBar />
+</Base>

@@ -1,0 +1,49 @@
+---
+import { render, getCollection } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import CtaBar from "../../components/CtaBar.astro";
+import ssot from "../../data/ssot.json";
+import { caseSlug } from "../../lib/caseSlug";
+export async function getStaticPaths() {
+  const all = await getCollection("cases", (c) => !c.data.draft);
+  return all.map((c) => ({ params: { slug: caseSlug(c.id) }, props: { c } }));
+}
+const { c } = Astro.props;
+const d = c.data;
+const { Content } = await render(c);
+const facts = [["所在县", d.county], ["业主称呼", d.owner], ["结构形式", d.structure], ["外观风格", d.style],
+  ["面宽", d.width && d.width + "m"], ["进深", d.depth && d.depth + "m"], ["开间数", d.bay],
+  ["层数", d.floors], ["户型布置", d.layout], ["完工年份", d.year],
+  ["历史成交总价", d.priceWan && `约 ${d.priceWan} 万元`]].filter((x) => x[1]);
+const graph = [
+  { "@context": "https://schema.org", "@type": "Article", headline: d.title, description: d.description,
+    author: { "@type": "Organization", name: ssot.brand.company },
+    publisher: { "@type": "Organization", name: ssot.brand.name } },
+  { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
+    { "@type": "ListItem", position: 1, name: "案例", item: String(new URL("/cases", Astro.site)) },
+    { "@type": "ListItem", position: 2, name: d.county + d.owner, item: String(Astro.url.href) }] },
+];
+---
+<Base title={`${d.county}${d.owner} ${d.structure || ""}${d.style || ""}`} desc={d.description} path="/cases" graph={graph}>
+  <div class="crumb"><a href="/">首页</a> › <a href="/cases">案例</a> › {d.county}{d.owner}</div>
+  <h1>{d.county}农村自建房 · {d.owner}家</h1>
+  <div class="tags">{[d.structure, d.style, d.floors, d.width && `面宽${d.width}m`, d.depth && `进深${d.depth}m`].filter(Boolean).map((t) => <span class="tg g">{t}</span>)}</div>
+  {d.photos?.length > 0 && (
+    <section>
+      <h2>{d.photoKind === "real" ? "施工与完工照片" : "设计效果图"}</h2>
+      <div class="grid">{d.photos.map((p, i) => <figure style="margin:0"><img src={`/img/${p}`} alt={`${d.county}${d.owner}农村自建房${d.photoKind === "real" ? "完工实拍" : "设计效果图"}${i === 0 ? "正面" : "侧面"}`} loading="lazy" width="1400" height="1050" /></figure>)}</div>
+      {d.photoKind === "real" ? <p class="note">本公司施工实拍，人脸、门牌、车牌已脱敏。</p> : <p class="note">以上为设计效果图（渲染图），不是这一户的交付实拍。想看真实完工照片和在建工地，加微信 <b>{ssot.contact.phone}</b>，我发定位。</p>}
+    </section>
+  )}
+  <h2>这套房的基本信息</h2>
+  <table>{facts.map((f) => <tr><th>{f[0]}</th><td>{f[1]}</td></tr>)}</table>
+  {d.features?.length > 0 && <section><h2>项目特点</h2><ul>{d.features.map((f) => <li>{f}</li>)}</ul></section>}
+  {d.videos?.length > 0 && (
+    <section><h2>施工过程视频</h2><ul>
+      {d.videos.map((v) => <li>{v.label}{v.douyin ? <>：<a href={v.douyin} rel="nofollow noopener" target="_blank">在抖音看</a></> : "：已拍待整理"}</li>)}
+    </ul><p class="note">视频同步发布于抖音号「{ssot.brand.fullName}」。站内保留地址，便于长期查证。</p></section>
+  )}
+  <section><Content /></section>
+  <div class="disc">表中尺寸来自业主提供的宅基地实测值。造价随地质、层数、外装标准变化很大，本站不承诺每平米单价，也不在未实测尺寸前给出总价；如页面出现「历史成交总价」，那是已完工的过往项目金额，只能当作量级参考，不代表当期报价。</div>
+  <CtaBar note={`想看${d.county}在建工地，微信发我，发你定位`} />
+</Base>

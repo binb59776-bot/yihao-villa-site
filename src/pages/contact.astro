@@ -1,0 +1,25 @@
+---
+import Base from "../layouts/Base.astro";
+import ssot from "../data/ssot.json";
+---
+<Base title="联系艺豪别墅" desc={`加微信或打电话 ${ssot.contact.phone}，把宅基地尺寸和所在县发我，上门量房出方案与分项清单报价。`} noindex={true} path="/contact">
+  <h1>加微信看案例和报价</h1>
+  <p class="lead">把这三样发我，当天回你：<strong>宅基地面宽和进深</strong>、<strong>在哪个县</strong>、<strong>想建几层</strong>。</p>
+  <section style="max-width:320px">
+    <img src="/img/wechat-qr.png" alt={`艺豪别墅微信二维码 ${ssot.contact.phone}`} width="430" height="430" />
+    <p class="note">手机上长按上方图片可保存二维码，再打开微信「扫一扫 → 从相册选」添加。</p>
+  </section>
+  <div class="cta">
+    <a class="btn wx" href={`tel:${ssot.contact.phone}`}>一键拨号 {ssot.contact.phone}</a>
+    <button class="btn tel" id="cp" data-phone={ssot.contact.phone}>复制微信号</button>
+  </div>
+  <p class="note">微信同号。不加微也可以直接打电话。</p>
+  <script is:inline>
+    document.getElementById("cp").onclick = async (e) => {
+      const t = e.target, n = t.dataset.phone;
+      try { await navigator.clipboard.writeText(n); t.textContent = "已复制 " + n; }
+      catch { t.textContent = "长按选中：" + n; }
+      setTimeout(() => (t.textContent = "复制微信号"), 2500);
+    };
+  </script>
+</Base>

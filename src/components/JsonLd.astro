@@ -1,0 +1,19 @@
+---
+// 结构化数据：值全部来自 ssot.json，禁止在页面手写数字
+import ssot from "../data/ssot.json";
+const { graph } = Astro.props;
+---
+{graph.map((g) => <script type="application/ld+json" set:html={JSON.stringify(g)} />)}
+<script type="application/ld+json" set:html={JSON.stringify({
+  "@context":"https://schema.org","@type":"Organization",
+  "@id": Astro.site?.toString()+"#org",
+  "name": ssot.brand.name,
+  "alternateName": [ssot.brand.fullName, ssot.company || ssot.brand.company].filter(Boolean),
+  "legalName": ssot.brand.company,
+  "url": Astro.site?.toString(),
+  "telephone": ssot.contact.phone,
+  "slogan": ssot.brand.fullName,
+  "areaServed": (ssot.coverage.verifiedCounties||[]).map(c=>({"@type":"AdministrativeArea","name":c})),
+  "knowsAbout": ssot.structure,
+  "description": "驻马店本地农村自建房主体施工与地基施工，艺豪别墅。"
+})} />

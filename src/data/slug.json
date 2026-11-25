@@ -1,0 +1,13 @@
+{
+  "_说明": "URL 用拼音，页面标题用中文。sitemap/微信分享链接必须纯 ASCII。",
+  "counties": {
+    "汝南":"runan","西平":"xiping","确山":"queshan","上蔡":"shangcai","平舆":"pingyu","遂平":"suiping",
+    "正阳":"zhengyang","泌阳":"biyang","新蔡":"xincai","驿城":"yicheng","驻马店":"zhumadian",
+    "信阳":"xinyang","商丘":"shangqiu","北舞渡":"beiwudu","和兴":"hexing","玉山":"yushan","王陈":"wangchen",
+    "褚堂":"chutang","禇堂":"chutang","诸市":"zhushi","黄埠":"huangbu","未知":"weizhi"
+  },
+  "styles": {
+    "新中式":"xinzhongshi","中式合院":"heyuan","合院":"heyuan","欧式":"oushi","简欧":"jianou","现代简约":"xiandai","现代":"xiandai",
+    "宋式":"songshi","法式":"fashi","美式":"meishi","西班牙":"xibanya","轻奢":"qingshe","新古典":"gudian"
+  }
+}

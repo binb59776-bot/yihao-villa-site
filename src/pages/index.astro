@@ -1,0 +1,57 @@
+---
+import { getCollection } from "astro:content";
+import { caseSlug } from "../lib/caseSlug";
+import Base from "../layouts/Base.astro";
+import CtaBar from "../components/CtaBar.astro";
+import ssot from "../data/ssot.json";
+const all = await getCollection("cases", (c) => !c.data.draft);
+const shown = all.slice(0, 9);
+---
+<Base title="驻马店农村自建房 · 案例与施工" desc={`艺豪别墅，驻马店本地农村自建房主体施工。已证实案例县域：${ssot.coverage.verifiedCounties.join("、")}。看真实工地、看验收标准，加微信 ${ssot.contact.phone}。`} path="/">
+  <h1>驻马店农村自建房，<br>{ssot.brand.name}把主体做扎实</h1>
+  <p class="lead">宅基地在哪个县、多大尺寸？发我微信，我上门量房，出方案和清单报价。</p>
+  <CtaBar />
+  {shown.length ? (
+    <section>
+      <h2>真实完工案例</h2>
+      <div class="grid">
+        {shown.map((c) => (
+          <a class="case" href={`/cases/${caseSlug(c.id)}`}>
+            <div class="ph">{c.data.photos?.[0] ? <img src={`/img/${c.data.photos[0].replace(".jpg", "-720.jpg")}`} alt={`${c.data.county}${c.data.owner}农村自建房效果图`} width="720" height="540" loading="lazy" /> : <span class="rd">效果图</span>}</div>
+            <div class="bd">
+              <div class="t">{c.data.county}｜{c.data.owner}</div>
+              <div class="tags">
+                {c.data.structure && <span class="tg g">{c.data.structure}</span>}
+                {c.data.style && <span class="tg">{c.data.style}</span>}
+                {c.data.width && <span class="tg">面宽{c.data.width}m</span>}
+                {c.data.depth && <span class="tg">进深{c.data.depth}m</span>}
+              </div>
+            </div>
+          </a>
+        ))}
+      </div>
+      <p><a class="btn gold" href="/cases">看全部案例 →</a></p>
+    </section>
+  ) : (
+    <div class="disc">
+      案例页正在逐套核对：每套要配 <b>真实完工照片 + 面宽进深 + 结构形式 + 验收记录</b> 四项齐全才上线。
+      目前 <b>{await getCollection("cases", () => true).then((a) => a.length)}</b> 套底稿已导入，等你认领照片后即可发布。
+      急着看案例请直接加微信 <b>{ssot.contact.phone}</b>，我发实拍相册和在建工地定位（站上不放实拍，涉及业主门牌）。
+    </div>
+  )}
+  <h2>我们只做本地，且只做主体这几件事</h2>
+  <table>
+    <tr><th>业务范围</th><td>{ssot.structure.join(" / ")} 主体施工、地基与钢模板、现浇门楼、庭院衔接</td></tr>
+    <tr><th>已证实案例县域</th><td>{ssot.coverage.verifiedCounties.join("、")}</td></tr>
+    <tr><th>另有过案例</th><td>{ssot.coverage.outsideCities.join("、")}</td></tr>
+    <tr><th>造价</th><td>不承诺每平米单价。先量宅基地尺寸、看现场条件，再出分项清单报价</td></tr>
+  </table>
+  <h2>为什么本地业主会来找我们</h2>
+  <ul>
+    <li><b>工地就在附近，可以去现场看</b>——不用只听销售说，自己走到脚手架底下看钢筋和模板。</li>
+    <li><b>报价按分项清单列</b>——基础、主体、屋面、外装分开列，看得见钱花在哪一项。</li>
+    <li><b>验收有表格</b>——基槽、隐蔽工程、主体、砌体、屋面防水、外墙各一道检查表，逐条签字，不是口头保证。</li>
+    <li><b>不转包</b>——自有班组施工，同一支队伍在本地连续交付。</li>
+  </ul>
+  <CtaBar note="微信发我宅基地尺寸和所在县，当天回你" />
+</Base>

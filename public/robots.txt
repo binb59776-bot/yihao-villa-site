@@ -1,0 +1,26 @@
+User-agent: *
+Allow: /
+Disallow: /contact
+Disallow: /404.html
+
+# 生成式检索/AI 爬虫：2026-11-24 王哥拍板全站放行（GEO 需要被抓到才可能被引用）
+User-agent: Baiduspider
+Allow: /
+User-agent: Bingbot
+Allow: /
+User-agent: Bytespider
+Allow: /
+User-agent: GPTBot
+Allow: /
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: DeepSeekBot
+Allow: /
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://yihaobieshu.com/sitemap-index.xml
