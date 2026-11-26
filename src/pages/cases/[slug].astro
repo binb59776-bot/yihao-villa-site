@@ -11,9 +11,9 @@ export async function getStaticPaths() {
 const { c } = Astro.props;
 const d = c.data;
 const { Content } = await render(c);
-const facts = [["所在县", d.county], ["业主称呼", d.owner], ["承接方式", d.kind === "design" ? "只出图纸设计（未施工）" : "主体施工"], ["结构形式", d.structure], ["外观风格", d.style],
+const facts = [["所在县", d.county], ["业主称呼", d.owner], ["承接方式", d.kind === "design" ? "只出图纸设计（未施工）" : (d.kind === "unknown" ? "待核实（不计入施工案例数）" : "主体施工")], ["结构形式", d.structure], ["外观风格", d.style],
   ["面宽", d.width && d.width + "m"], ["进深", d.depth && d.depth + "m"], ["开间数", d.bay],
-  ["层数", d.floors], ["户型布置", d.layout], [d.kind === "design" ? "出图年份" : "完工年份", d.year],
+  ["层数", d.floors], ["户型布置", d.layout], [d.kind === "design" ? "出图年份" : (d.kind === "unknown" ? "档案年份" : "完工年份"), d.year],
   ["历史成交总价", d.priceWan && `约 ${d.priceWan} 万元`]].filter((x) => x[1]);
 const graph = [
   { "@context": "https://schema.org", "@type": "Article", headline: d.title, description: d.description,
@@ -26,7 +26,7 @@ const graph = [
 ---
 <Base title={`${d.county}${d.owner} ${d.structure || ""}${d.style || ""}`} desc={d.description} path="/cases" graph={graph}>
   <div class="crumb"><a href="/">首页</a> › <a href="/cases">案例</a> › {d.county}{d.owner}</div>
-  <h1>{d.county}农村自建房 · {d.owner}家{d.kind === "design" && <span class="tg d">仅设计未施工</span>}</h1>
+  <h1>{d.county}农村自建房 · {d.owner}家{d.kind === "design" && <span class="tg d">仅设计未施工</span>}{d.kind === "unknown" && <span class="tg d">承接方式待核实</span>}</h1>
   <div class="tags">{[d.structure, d.style, d.floors, d.width && `面宽${d.width}m`, d.depth && `进深${d.depth}m`].filter(Boolean).map((t) => <span class="tg g">{t}</span>)}</div>
   {d.photos?.length > 0 && (
     <section>

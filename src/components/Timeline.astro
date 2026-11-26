@@ -5,7 +5,8 @@ import { getCollection } from "astro:content";
 import { caseSlug } from "../lib/caseSlug";
 const all = await getCollection("cases");
 const ok = (c) => /^20[12]\d$/.test((c.data.year || "").trim());
-const builds = all.filter((c) => c.data.kind !== "design" && ok(c));
+const builds = all.filter((c) => c.data.kind === "build" && ok(c));
+const pending = all.filter((c) => c.data.kind === "unknown");
 const designs = all.filter((c) => c.data.kind === "design");
 const byYear = new Map<string, typeof builds>();
 for (const c of builds) byYear.set(c.data.year!.trim(), (byYear.get(c.data.year!.trim()) || []).concat(c));
@@ -15,7 +16,7 @@ const live = all.filter((c) => !c.data.draft).length;
 ---
 <section class="tl">
   <h2>我方实际施工 {builds.length} 套，{rows.length ? `${rows[0].year}—${rows[rows.length - 1].year}` : ""}一年一年数得出来</h2>
-  <p class="lead">从 2019 年褚堂汪庄第一套，到 2026 年平舆西洋店这套。柱子只算<b>我们自己进场施工</b>的，{builds.length} 套；另外 {designs.length} 套是只出图纸设计、没有我方施工的，单独列在下面，不混进这个数。</p>
+  <p class="lead">从 2019 年褚堂汪庄第一套，到 2026 年平舆西洋店这套。柱子只算<b>我们自己进场施工</b>的，{builds.length} 套；另外 {designs.length} 套是只出图纸设计、没有我方施工的，单独列在下面，不混进这个数。{pending.length ? ` 另有 ${pending.length} 套承接方式待核实，同样不计入。` : ""}</p>
   <ol class="tlbars">
     {rows.map((r) => (
       <li>

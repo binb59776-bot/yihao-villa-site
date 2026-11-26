@@ -13,7 +13,8 @@ const TBL = `丁ding 三san 上shang 专zhuan 丘qiu 东dong 丰feng 二er 付fu
 柴chai 桥qiao 梁liang 楼lou 殷yin 汝ru 汪wang 河he 渡du 游you 湾wan 潘pan 火huo 照zhao 玉yu 王wang
 留liu 皮pi 盆pen 目mu 知zhi 确que 礼li 禇zhu 罗luo 翟zhai 老lao 胡hu 舆yu 舞wu 花hua 荒huang 蒋jiang
 蔡cai 薛xue 装zhuang 褚chu 西xi 诸zhu 赵zhao 遂sui 铺pu 门men 闸zha 阳yang 陈chen 项xiang 魏wei
-黄huang 龙long 龚gong 山shan 城cheng 彦yan 勇yong 明明ming 辉hui 真zhen 梦meng 川chuan 俊jun
+黄huang 龙long 龚gong 山shan 城cheng 彦yan
+郭guo 孟meng 尤you 韩han 集ji 前qian 谢xie 曲qu 竹zhu 金jin 虎hu 路lu 孔kong 关guan 留liu 皮pi 探tan 转zhuan 让rang 白bai 光guang 中zhong 正zheng 长chang 春chun 海hai 红hong 建jian 国guo 文wen 军jun 强qiang 伟wei 杰jie 磊lei 斌bin 涛tao 飞fei 龙long 凤feng 兰lan 菊ju 梅mei 堂tang 楼lou 阁ge 亭ting 桥qiao 堤di 圩xu 塔ta 勇yong 明明ming 辉hui 真zhen 梦meng 川chuan 俊jun
 固gu 始shi 桥qiao 口kou 曹cao 洋yang 店dian 秦qin 出chu 贾jia 杜du 周zhou 埠bu 岗gang`;
 TBL.split(/\s+/).filter(Boolean).forEach((t) => { PY[t[0]] = t.slice(1); });
 
