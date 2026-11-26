@@ -21,6 +21,7 @@ const cases = defineCollection({
     width: z.string().optional(),   // 面宽
     depth: z.string().optional(),   // 进深
     bay: z.string().optional(),     // 开间
+    kind: z.enum(["build", "design", "unknown"]).default("build"),   // build=我方施工，design=只出图纸设计
     year: z.string().optional(),      // 完工年份（来自《施工案例》档案，缺表示未核实）
     startMonth: z.string().optional(),
     endMonth: z.string().optional(),
@@ -29,7 +30,8 @@ const cases = defineCollection({
     videos: z.array(z.object({ label: z.string(), douyin: z.string().optional(), local: z.string().optional() })).default([]),
     photos: z.array(z.string()).default([]),
     photoKind: z.enum(["render", "real"]).default("render"),  // render=效果图（不声称实拍）
-    priceWan: z.string().optional(),        // 历史成交总价（万元），只有能对上凭据的才填
+    priceWan: z.string().optional(),
+    noteSameOwner: z.string().optional(),        // 历史成交总价（万元），只有能对上凭据的才填
     claimed: z.boolean().default(false),   // 未认领照片的案例不上线
     faq: z.array(z.object({ q: z.string(), a: z.string() })).default([]),
   }),

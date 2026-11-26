@@ -1,29 +1,21 @@
 ---
-// src/components/Timeline.astro — 逐年交付记录
-// 口径：柱子 = 案例档案里「有可查年份」的套数（含还没建详情页的）；已建详情页的可以直接点开。
-// 这样对外写的数和档案数一致，也不会把没做的说成做了。
+// src/components/Timeline.astro — 逐年施工记录
+// 硬口径：柱子只数 kind==="build"（我方实际施工）的案例；只出图纸没施工的，单独列，绝不混进施工套数。
 import { getCollection } from "astro:content";
 import { caseSlug } from "../lib/caseSlug";
 const all = await getCollection("cases");
-const dated = all.filter((c) => /^20[12]\d$/.test((c.data.year || "").trim()));
-const byYear = new Map<string, typeof all>();
-for (const c of dated) {
-  const y = (c.data.year || "").trim();
-  byYear.set(y, (byYear.get(y) || []).concat(c));
-}
-const rows = [...byYear.entries()]
-  .sort((a, b) => a[0].localeCompare(b[0]))
-  .map(([year, items]) => ({
-    year,
-    n: items.length,
-    parts: items.flatMap((c, i) => (i > 0 ? [","] : []).concat([{ c }])) as any[],
-  }));
+const ok = (c) => /^20[12]\d$/.test((c.data.year || "").trim());
+const builds = all.filter((c) => c.data.kind !== "design" && ok(c));
+const designs = all.filter((c) => c.data.kind === "design");
+const byYear = new Map<string, typeof builds>();
+for (const c of builds) byYear.set(c.data.year!.trim(), (byYear.get(c.data.year!.trim()) || []).concat(c));
+const rows = [...byYear.entries()].sort((a, b) => a[0].localeCompare(b[0])).map(([year, items]) => ({ year, n: items.length, items }));
 const max = Math.max(...rows.map((r) => r.n), 1);
-const liveCount = all.filter((c) => !c.data.draft).length;
+const live = all.filter((c) => !c.data.draft).length;
 ---
 <section class="tl">
-  <h2>档案里 {dated.length} 套农村自建房，{rows.length ? `${rows[0].year}—${rows[rows.length - 1].year}` : ""}一年一年数得出来</h2>
-  <p class="lead">从 2019 年褚堂汪庄第一套，到今年平舆西洋店这套。柱子是当年有档案记录、且年份可查的套数（共 <b>{dated.length}</b> 套），其中 <b>{liveCount}</b> 套已建详情页可以直接点开看。</p>
+  <h2>我方实际施工 {builds.length} 套，{rows.length ? `${rows[0].year}—${rows[rows.length - 1].year}` : ""}一年一年数得出来</h2>
+  <p class="lead">从 2019 年褚堂汪庄第一套，到 2026 年平舆西洋店这套。柱子只算<b>我们自己进场施工</b>的，{builds.length} 套；另外 {designs.length} 套是只出图纸设计、没有我方施工的，单独列在下面，不混进这个数。</p>
   <ol class="tlbars">
     {rows.map((r) => (
       <li>
@@ -34,14 +26,12 @@ const liveCount = all.filter((c) => !c.data.draft).length;
     ))}
   </ol>
   <details class="tldetail">
-    <summary>展开看逐年具体是哪几户</summary>
+    <summary>展开看逐年施工的是哪几户</summary>
     {rows.map((r) => (
-      <p class="tlrow">
-        <b>{r.year}</b>
-        {r.parts.map((x: any) => (x === "," ? "、" : (x.c.data.draft
-          ? <span class="pn">{x.c.data.county}{x.c.data.owner}</span>
-          : <a class="pl" href={`/cases/${caseSlug(x.c.id)}`}>{x.c.data.county}{x.c.data.owner}</a>)))}
-      </p>
+      <p class="tlrow"><b>{r.year}</b>{r.items.map((c, i) => (i > 0 ? "、" : "") + (c.data.draft
+        ? `${c.data.county}${c.data.owner}`
+        : `${c.data.county}${c.data.owner}`)).join("")}</p>
     ))}
   </details>
+  <p class="dnote">另有 <b>{designs.length} 套是「只设计、未施工」</b>的图纸案例（{[...new Set(designs.map((d) => d.data.year).filter(Boolean))].sort().join("、")} 年），在案例列表里单独分区标着，不算进上面的施工数。</p>
 </section>

@@ -105,3 +105,7 @@ img{max-width:100%!important;height:auto}
 
 .tldetail .pl{color:var(--wall);font-weight:600;border-bottom:1px dotted var(--gold)}
 .tldetail .pn{color:var(--ink2)}
+
+.tg.d{background:#efe4d0;color:#8a6a2f}
+.dslim{margin-top:2em}
+.dnote{font-size:13px;color:var(--ink2);margin-top:10px}

@@ -40,6 +40,12 @@ for (const f of FILES) {
   for (const re of CASE_FORBID) {
     if (/^cases\//.test(rel) && re.test(txt)) bad.push([rel, "案例页声称实拍（现在全站只有效果图）", String(txt.match(re)[0])]);
   }
+  // 只设计未施工的案例，正文里不许出现「我方施工/施工实测/艺豪别墅施工」这类声明
+  if (/^cases\//.test(rel) && /仅设计未施工|只出图纸/.test(txt)) {
+    for (const re of [/本公司施工/, /我方施工\s*\d/, /施工实测值/, /艺豪别墅施工。/]) {
+      if (re.test(txt)) bad.push([rel, "设计案例页声称施工", String(txt.match(re)[0])]);
+    }
+  }
   // 案例页不许出现「合同」
   if (/^cases\//.test(rel) && /合同/.test(txt)) bad.push([rel, "案例页出现「合同」", ""]);
   // 案例页有图就必须标注图片性质

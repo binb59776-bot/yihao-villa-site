@@ -6,15 +6,18 @@ import Base from "../../layouts/Base.astro";
 import CtaBar from "../../components/CtaBar.astro";
 const all = await getCollection("cases", (c) => !c.data.draft);
 // 完整 = 有图，或「面宽+进深+结构」三项齐；否则只算「档案在册」
+const isDesign = (c) => c.data.kind === "design";
 const isFull = (c) => (c.data.photos?.length ?? 0) > 0 || (c.data.width && c.data.depth && c.data.structure);
-const full = all.filter(isFull);
-const slim = all.filter((c) => !isFull(c));
-const dated = all.filter((c) => /^20[12]\d$/.test((c.data.year || "").trim())).length;
+const builds = all.filter((c) => !isDesign(c));
+const designs = all.filter(isDesign);
+const full = builds.filter(isFull);
+const slim = builds.filter((c) => !isFull(c));
+const dated = builds.length;
 const counties = [...new Set(all.map((c) => c.data.county))];
 ---
-<Base title="驻马店农村自建房案例" desc={`艺豪别墅驻马店农村自建房案例，已核对完整信息 ${full.length} 套、档案在册 ${slim.length} 套，按县与风格查看，含完工年份、面宽进深、结构形式与施工过程记录。`} path="/cases">
+<Base title="驻马店农村自建房案例" desc={`艺豪别墅驻马店农村自建房施工案例，我方实际施工 ${builds.length} 套（信息完整 ${full.length} 套），按县与风格查看完工年份、面宽进深、结构形式与施工过程记录；另有 ${designs.length} 套只出图纸未施工的设计案例单独标注。`} path="/cases">
   <h1>完工案例</h1>
-  <p class="lead">已核对完整信息 <b>{full.length}</b> 套，档案在册待补详情 <b>{slim.length}</b> 套，其中 <b>{dated}</b> 套有可查的完工年份。卡片里的面宽进深、结构形式、户型都是逐项核过的；没核的宁可不写。</p>
+  <p class="lead">下面的卡片和清单都是<b>我方实际进场施工</b>的农村自建房：已核对完整信息 <b>{full.length}</b> 套，档案在册待补详情 <b>{slim.length}</b> 套，合计 <b>{builds.length}</b> 套。<b>{designs.length}</b> 套「只出图纸、未施工」的设计案例放在页面最后一栏，单独标着，不混进施工数。</p>
   {counties.length > 1 && <div class="tags">{counties.map((k) => <a class="tg g" href={`/counties/${slugTable.counties[k] || "runan"}`}>{k}</a>)}</div>}
 
   <div class="grid">
@@ -44,6 +47,23 @@ const counties = [...new Set(all.map((c) => c.data.county))];
     </section>
   )}
 
+
+  {designs.length > 0 && (
+    <section class="dslim">
+      <h2>只出图纸、未施工的设计案例（{designs.length} 套）</h2>
+      <p class="note">这些项目我们做的是<b>设计方案和图纸</b>，主体施工不是我们干的。单独一栏摆出来，是为了不把「画过图」说成「盖过房」——出过图纸的都能查，没施工过的绝不写进施工案例。</p>
+      <ul class="slimlist">
+        {designs.map((c) => (
+          <li><a href={`/cases/${caseSlug(c.id)}`}>
+            {c.data.year ? <span class="sy">{c.data.year}</span> : <span class="sy sy0">待核</span>}
+            <span class="sn">{c.data.county}｜{c.data.owner}</span>
+            {c.data.floors && <span class="tg">{c.data.floors}</span>}
+            {c.data.style && <span class="tg">{c.data.style}</span>}
+            <span class="tg d">仅设计</span>
+          </a></li>))}
+      </ul>
+    </section>
+  )}
   {!full.length && <div class="disc">案例页我们在逐套往上加，为避免把张三的房挂到李四页面上，只放信息核对过的。要看实拍相册和在建工地定位，直接加微信 15516672177。</div>}
   <CtaBar note={`想看${counties[0] || "驻马店"}的在建工地，微信发我，发你定位`} />
 </Base>

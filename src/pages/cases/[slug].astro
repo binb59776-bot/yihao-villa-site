@@ -11,9 +11,9 @@ export async function getStaticPaths() {
 const { c } = Astro.props;
 const d = c.data;
 const { Content } = await render(c);
-const facts = [["所在县", d.county], ["业主称呼", d.owner], ["结构形式", d.structure], ["外观风格", d.style],
+const facts = [["所在县", d.county], ["业主称呼", d.owner], ["承接方式", d.kind === "design" ? "只出图纸设计（未施工）" : "主体施工"], ["结构形式", d.structure], ["外观风格", d.style],
   ["面宽", d.width && d.width + "m"], ["进深", d.depth && d.depth + "m"], ["开间数", d.bay],
-  ["层数", d.floors], ["户型布置", d.layout], ["完工年份", d.year],
+  ["层数", d.floors], ["户型布置", d.layout], [d.kind === "design" ? "出图年份" : "完工年份", d.year],
   ["历史成交总价", d.priceWan && `约 ${d.priceWan} 万元`]].filter((x) => x[1]);
 const graph = [
   { "@context": "https://schema.org", "@type": "Article", headline: d.title, description: d.description,
@@ -26,7 +26,7 @@ const graph = [
 ---
 <Base title={`${d.county}${d.owner} ${d.structure || ""}${d.style || ""}`} desc={d.description} path="/cases" graph={graph}>
   <div class="crumb"><a href="/">首页</a> › <a href="/cases">案例</a> › {d.county}{d.owner}</div>
-  <h1>{d.county}农村自建房 · {d.owner}家</h1>
+  <h1>{d.county}农村自建房 · {d.owner}家{d.kind === "design" && <span class="tg d">仅设计未施工</span>}</h1>
   <div class="tags">{[d.structure, d.style, d.floors, d.width && `面宽${d.width}m`, d.depth && `进深${d.depth}m`].filter(Boolean).map((t) => <span class="tg g">{t}</span>)}</div>
   {d.photos?.length > 0 && (
     <section>
@@ -44,6 +44,10 @@ const graph = [
     </ul><p class="note">视频同步发布于抖音号「{ssot.brand.fullName}」。站内保留地址，便于长期查证。</p></section>
   )}
   <section><Content /></section>
+{d.kind === "design" ? (
+  <div class="disc">本页是<strong>图纸设计</strong>案例：我们出方案和图纸，主体施工不是我们做的，所以这里不称「我方施工」、也不写造价。尺寸与户型以双方确认的设计图纸为准。</div>
+) : (
   <div class="disc">表中尺寸来自业主提供的宅基地实测值。造价随地质、层数、外装标准变化很大，本站不承诺每平米单价，也不在未实测尺寸前给出总价；如页面出现「历史成交总价」，那是已完工的过往项目金额，只能当作量级参考，不代表当期报价。</div>
-  <CtaBar note={`想看${d.county}在建工地，微信发我，发你定位`} />
+)}
+  <CtaBar note={d.kind === "design" ? `想看这套图纸的平面图、立面图和同风格已施工的实景，微信发我` : `想看${d.county}在建工地，微信发我，发你定位`} />
 </Base>
