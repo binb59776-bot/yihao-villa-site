@@ -19,6 +19,7 @@ const counties = [...new Set(all.map((c) => c.data.county))];
 <Base title="驻马店农村自建房案例" desc={`艺豪别墅驻马店农村自建房施工案例，我方实际施工 ${builds.length} 套（信息完整 ${full.length} 套），按县与风格查看完工年份、面宽进深、结构形式与施工过程记录；另有 ${designs.length} 套只出图纸未施工的设计案例单独标注。`} path="/cases">
   <h1>完工案例</h1>
   <p class="lead">下面的卡片和清单都是<b>我方实际进场施工</b>的农村自建房：已核对完整信息 <b>{full.length}</b> 套，档案在册待补详情 <b>{slim.length}</b> 套，合计 <b>{builds.length}</b> 套；另有 <b>{pending.length}</b> 套承接方式待核实，两边都不算。<b>{designs.length}</b> 套「只出图纸、未施工」的设计案例放在页面最后一栏，单独标着，不混进施工数。</p>
+  <p class="note">按区域看 → <a href="/counties">全部县域</a>　·　按外观风格看 → <a href="/styles">风格与做法</a></p>
   {counties.length > 1 && <div class="tags">{counties.map((k) => <a class="tg g" href={`/counties/${slugTable.counties[k] || "runan"}`}>{k}</a>)}</div>}
 
   <div class="grid">

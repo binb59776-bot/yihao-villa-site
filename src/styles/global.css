@@ -109,3 +109,16 @@ img{max-width:100%!important;height:auto}
 .tg.d{background:#efe4d0;color:#8a6a2f}
 .dslim{margin-top:2em}
 .dnote{font-size:13px;color:var(--ink2);margin-top:10px}
+
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:12px;margin:14px 0}
+.citem{background:#fff;border:1px solid var(--rule);border-radius:var(--r);padding:12px 13px;box-shadow:var(--sh);min-width:0}
+.citem:hover{border-color:var(--gold)}
+.cname{display:flex;align-items:baseline;justify-content:space-between;font-weight:700;font-size:16px}
+.cnum{font-size:13px;color:var(--wall);font-variant-numeric:tabular-nums}
+.towns{font-size:13px;color:var(--ink2);margin-top:6px;line-height:1.6}
+.cyears{font-size:12px;color:#9a8f7d;margin-top:4px}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:12px;margin:16px 0}
+.scard{background:#fff;border:1px solid var(--rule);border-radius:var(--r);overflow:hidden;box-shadow:var(--sh);min-width:0}
+.scard img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;display:block}
+.scard .sbd{padding:10px 12px;display:flex;align-items:center;gap:8px;justify-content:space-between}
+.scard .rd{display:flex;height:120px;align-items:center;justify-content:center;background:linear-gradient(135deg,#eee7db,#f6f1e8);color:#b3a996;font-size:13px}

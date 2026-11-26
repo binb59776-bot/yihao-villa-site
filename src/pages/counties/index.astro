@@ -1,0 +1,62 @@
+---
+// src/pages/counties/index.astro — 县域总览：把「我们在哪盖过」说清楚，粒度到镇
+import { getCollection } from "astro:content";
+import slugTable from "../../data/slug.json";
+import Base from "../../layouts/Base.astro";
+import CtaBar from "../../components/CtaBar.astro";
+import ssot from "../../data/ssot.json";
+
+const cases = await getCollection("cases", (c) => !c.data.draft && c.data.kind === "build");
+const townOf = (c: any) => (c.data.town || "").trim();
+const map = new Map<string, typeof cases>();
+for (const x of cases) map.set(x.data.county, (map.get(x.data.county) || []).concat(x));
+const rows = [...map.entries()].map(([county, arr]) => ({
+  county,
+  n: arr.length,
+  href: `/counties/${slugTable.counties[county] || "quyu"}`,
+  towns: [...new Set(arr.map(townOf).filter(Boolean))].slice(0, 10),
+  years: [...new Set(arr.map((x) => (x.data.year || "").trim()).filter(Boolean))].sort(),
+})).sort((a, b) => b.n - a.n || a.county.localeCompare(b.county));
+const total = rows.reduce((s, r) => s + r.n, 0);
+const CITY: Record<string, string> = { 舞阳: "漯河", 驿城: "驻马店", 信阳: "信阳", 商丘: "商丘" };
+const core = rows.filter((r) => ssot.coverage.verifiedCounties.includes(r.county));
+const outside = rows.filter((r) => !ssot.coverage.verifiedCounties.includes(r.county));
+---
+<Base title="驻马店及周边县域自建房案例" desc={`艺豪别墅在${rows.map((r) => r.county).join("、")}等 ${rows.length} 个县区有农村自建房施工案例，共 ${total} 套，可查到镇、年份与结构形式。`} path="/cases">
+  <h1>我们在哪些县盖过房子</h1>
+  <p class="lead">下方每个数字都是本站已核对、且我方实际进场施工的案例。点进县名能看到该县的案例、常见户型和本地常问的问题。</p>
+
+  <section>
+    <h2>驻马店六个主力县（{core.reduce((s, r) => s + r.n, 0)} 套）</h2>
+    <div class="cgrid">
+      {core.map((r) => (
+        <a class="citem" href={r.href}>
+          <div class="cname">{r.county}<span class="cnum">{r.n} 套</span></div>
+          {r.towns.length > 0 && <div class="towns">{r.towns.join(" · ")}</div>}
+          {r.years.length > 0 && <div class="cyears">{r.years[0]}—{r.years[r.years.length - 1]} 年有交付</div>}
+        </a>))}
+    </div>
+  </section>
+
+  {outside.length > 0 && (
+    <section>
+      <h2>驻马店周边（{outside.reduce((s, r) => s + r.n, 0)} 套）</h2>
+      <p class="note">这几处不在驻马店市内，但都是我们自己带班做完的，说明距离不是问题——只要能进场，做法一样。</p>
+      <div class="cgrid">
+        {outside.map((r) => (
+          <a class="citem" href={r.href}>
+            <div class="cname">{r.county}<span class="cnum">{r.n} 套</span></div>
+            {r.towns.length > 0 && <div class="towns">{r.towns.join(" · ")}</div>}
+            {CITY[r.county] && <div class="cyears">属{CITY[r.county]}市</div>}
+          </a>))}
+      </div>
+    </section>
+  )}
+
+  <table>
+    <tr><th>合计</th><td>{total} 套已核对的施工案例，分布在 {rows.length} 个县区</td></tr>
+    <tr><th>对外口径</th><td>驻马店及周边</td></tr>
+    <tr><th>怎么验证</th><td>案例页写的是镇和年份，不写门牌。想看具体某一户的施工过程，加微信 {ssot.contact.phone}，我发定位给你，你可以直接走过去看。</td></tr>
+  </table>
+  <CtaBar note="说你家的县和镇，我告我那几年在你们附近做过哪几户" />
+</Base>

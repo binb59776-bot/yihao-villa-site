@@ -14,6 +14,7 @@ const cases = defineCollection({
   schema: z.object({
     ...common,
     county: z.string(),
+    town: z.string().optional(),   // 镇/乡（对外写到镇，不写村）
     owner: z.string(),            // 脱敏称呼，如「魏总」，禁止真名全名
     style: z.string().optional(),
     structure: z.string().optional(),

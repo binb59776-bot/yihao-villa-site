@@ -16,7 +16,7 @@ const all = (await getCollection("cases", (c) => !c.data.draft)).filter((c) => c
 const styles = [...new Set(all.map((c) => c.data.style).filter(Boolean))];
 ---
 <Base title={`${cn}建房施工队·自建房案例`} desc={`艺豪别墅在驻马店${cn}的农村自建房完工案例${all.length ? `（${all.length} 套）` : ""}，含结构形式、面宽进深与施工过程照片。`}>
-  <div class="crumb"><a href="/">首页</a> › <a href="/cases">案例</a> › {cn}</div>
+  <div class="crumb"><a href="/">首页</a> › <a href="/cases">案例</a> › <a href="/counties">县域</a> › {cn}</div>
   <h1>{cn}的自建别墅，我们建过这些</h1>
   <p class="lead">{cn}及周边宅基地，砖混、框架、全现浇主体施工。同县工地可以去现场看。</p>
   {all.length > 0 && <div class="facts">
@@ -32,6 +32,7 @@ const styles = [...new Set(all.map((c) => c.data.style).filter(Boolean))];
           <div class="tags">{c.data.structure && <span class="tg g">{c.data.structure}</span>}{c.data.style && <span class="tg">{c.data.style}</span>}</div></div>
       </a>))}
   </div>
+  <p class="note">{cn} 下面这些案例我们分布在这些镇：{[...new Set(all.map((c) => c.data.town).filter(Boolean))].join("、") || "镇名待补"}。<a href="/counties">看全部县域 →</a></p>
   {!all.length && <div class="disc">{cn}的案例底稿在核对中（面宽进深、结构形式、户型、施工视频四项核对过了才发）。要看{cn}在建或完工工地，加微信 {ssot.contact.phone}，我发定位和相册。</div>}
   <h2>{cn}盖房常被问到的三件事</h2>
   <div class="faq"><b>宅基地尺寸不合常规怎么办？</b><span class="small">先量面宽和进深，再定开间数。面宽 12m 以内一般三开间，13-16m 四开间，17-20m 五开间。</span></div>
