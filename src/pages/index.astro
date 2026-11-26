@@ -7,7 +7,9 @@ import PublicWorks from "../components/PublicWorks.astro";
 import Timeline from "../components/Timeline.astro";
 import ssot from "../data/ssot.json";
 const all = await getCollection("cases", (c) => !c.data.draft);
-const shown = all.slice(0, 9);
+// 首页只放信息齐全的（有图，或面宽+进深+结构三项齐）；待补的留在案例列表页
+const isFull = (c) => (c.data.photos?.length ?? 0) > 0 || (c.data.width && c.data.depth && c.data.structure);
+const shown = all.filter(isFull).slice(0, 6);
 const drafts = (await getCollection("cases", () => true)).length;
 ---
 <Base title="驻马店农村自建房 · 案例与施工" desc={`艺豪别墅，驻马店本地农村自建房主体施工。转型前建过西平六中、上蔡北大公学、新郑第二人民医院病房楼等学校医院工程；2019 年至今按年可查的农村自建房交付。已证实案例县域：${ssot.coverage.verifiedCounties.join("、")}。`} path="/">
@@ -29,7 +31,7 @@ const drafts = (await getCollection("cases", () => true)).length;
 
   {shown.length ? (
     <section>
-      <h2>已核对上线的案例</h2>
+      <h2>已核对完整的案例</h2>
       <div class="grid">
         {shown.map((c) => (
           <a class="case" href={`/cases/${caseSlug(c.id)}`}>

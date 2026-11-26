@@ -5,21 +5,45 @@ import slugTable from "../../data/slug.json";
 import Base from "../../layouts/Base.astro";
 import CtaBar from "../../components/CtaBar.astro";
 const all = await getCollection("cases", (c) => !c.data.draft);
+// 完整 = 有图，或「面宽+进深+结构」三项齐；否则只算「档案在册」
+const isFull = (c) => (c.data.photos?.length ?? 0) > 0 || (c.data.width && c.data.depth && c.data.structure);
+const full = all.filter(isFull);
+const slim = all.filter((c) => !isFull(c));
+const dated = all.filter((c) => /^20[12]\d$/.test((c.data.year || "").trim())).length;
 const counties = [...new Set(all.map((c) => c.data.county))];
 ---
-<Base title="自建房案例列表" desc="驻马店农村自建房案例，按县与风格查看，含面宽进深、结构形式、户型布置与施工过程视频。">
+<Base title="驻马店农村自建房案例" desc={`艺豪别墅驻马店农村自建房案例，已核对完整信息 ${full.length} 套、档案在册 ${slim.length} 套，按县与风格查看，含完工年份、面宽进深、结构形式与施工过程记录。`} path="/cases">
   <h1>完工案例</h1>
-  <p class="lead">共 {all.length} 套。每套都要面宽进深、结构形式、户型布置、施工过程视频四项核对过了才放上来。站上图片目前是设计效果图，各户真实完工照片和在建工地定位在微信里发。</p>
+  <p class="lead">已核对完整信息 <b>{full.length}</b> 套，档案在册待补详情 <b>{slim.length}</b> 套，其中 <b>{dated}</b> 套有可查的完工年份。卡片里的面宽进深、结构形式、户型都是逐项核过的；没核的宁可不写。</p>
   {counties.length > 1 && <div class="tags">{counties.map((k) => <a class="tg g" href={`/counties/${slugTable.counties[k] || "runan"}`}>{k}</a>)}</div>}
+
   <div class="grid">
-    {all.map((c) => (
+    {full.map((c) => (
       <a class="case" href={`/cases/${caseSlug(c.id)}`}>
         <div class="ph">{c.data.photos?.[0] ? <img src={`/img/${c.data.photos[0].replace(".jpg", "-720.jpg")}`} alt={`${c.data.county}${c.data.owner}农村别墅设计效果图`} width="720" height="540" loading="lazy" /> : <span class="rd">效果图</span>}</div>
         <div class="bd"><div class="t">{c.data.county}｜{c.data.owner}</div>
-          <div class="tags">{c.data.structure && <span class="tg g">{c.data.structure}</span>}{c.data.style && <span class="tg">{c.data.style}</span>}{c.data.floors && <span class="tg">{c.data.floors}</span>}</div>
+          <div class="tags">{c.data.year && <span class="tg">{c.data.year}年</span>}{c.data.structure && <span class="tg g">{c.data.structure}</span>}{c.data.style && <span class="tg">{c.data.style}</span>}{c.data.width && <span class="tg">面宽{c.data.width}m</span>}</div>
         </div>
       </a>))}
   </div>
-  {all.length < 3 && <div class="disc">案例页我们在逐套往上加，为避免把张三的房挂到李四页面上，只放信息核对过的。要看实拍相册和在建工地定位，直接加微信 15516672177。</div>}
-  <CtaBar />
+
+  <p class="note">以上卡片图均为<b>设计效果图（渲染图）</b>，不是交付实拍；各户真实完工照片和在建工地定位只在微信里发（涉及业主门牌与隐私）。</p>
+  {slim.length > 0 && (
+    <section class="slim">
+      <h2>档案在册、详情待补（{slim.length} 套）</h2>
+      <p class="note">这些确实是我们做过的房子，但面宽进深、结构、验收记录还没逐项对过，所以先只列县、年份和称呼，不把没核过的数写上去。</p>
+      <ul class="slimlist">
+        {slim.map((c) => (
+          <li><a href={`/cases/${caseSlug(c.id)}`}>
+            {c.data.year ? <span class="sy">{c.data.year}</span> : <span class="sy sy0">待核</span>}
+            <span class="sn">{c.data.county}｜{c.data.owner}</span>
+            {c.data.floors && <span class="tg">{c.data.floors}</span>}
+            {c.data.structure && <span class="tg g">{c.data.structure}</span>}
+          </a></li>))}
+      </ul>
+    </section>
+  )}
+
+  {!full.length && <div class="disc">案例页我们在逐套往上加，为避免把张三的房挂到李四页面上，只放信息核对过的。要看实拍相册和在建工地定位，直接加微信 15516672177。</div>}
+  <CtaBar note={`想看${counties[0] || "驻马店"}的在建工地，微信发我，发你定位`} />
 </Base>

@@ -93,3 +93,15 @@ img{max-width:100%!important;height:auto}
 .himg img{border:1px solid var(--rule);box-shadow:0 6px 22px rgba(60,45,25,.10)}
 .himg figcaption{margin-top:6px;font-size:12.5px;color:#9a8f7d}
 @media (max-width:820px){.hero{grid-template-columns:1fr;gap:16px}.himg{order:-1}}
+
+/* 档案在册清单 */
+.slim{margin-top:1.6em}
+.slimlist{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:6px 14px}
+.slimlist li a{display:flex;align-items:center;gap:8px;padding:7px 10px;background:#fff;border:1px solid var(--rule);border-radius:8px;font-size:14px}
+.slimlist li a:hover{border-color:var(--gold)}
+.slimlist .sy{font-weight:700;color:var(--wall);font-variant-numeric:tabular-nums;min-width:38px}
+.slimlist .sy0{color:#b1a692;font-weight:600}
+.slimlist .sn{font-weight:600}
+
+.tldetail .pl{color:var(--wall);font-weight:600;border-bottom:1px dotted var(--gold)}
+.tldetail .pn{color:var(--ink2)}

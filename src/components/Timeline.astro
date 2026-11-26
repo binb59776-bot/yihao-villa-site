@@ -1,22 +1,29 @@
 ---
-// src/components/Timeline.astro — 2019→2026 逐年交付（数据来自《施工案例-艺豪别墅》）
-import company from "../data/company.json";
-const rows: { year: string; n: number; names: string[] }[] = [];
-for (const era of company.eras) {
-  if (!era.years) continue;
-  for (const [y, arr] of Object.entries(era.years as Record<string, string[]>)) {
-    const ex = rows.find((r) => r.year === y);
-    if (ex) { ex.n += arr.length; ex.names = ex.names.concat(arr); }
-    else rows.push({ year: y, n: arr.length, names: arr.slice() });
-  }
+// src/components/Timeline.astro — 逐年交付记录
+// 口径：柱子 = 案例档案里「有可查年份」的套数（含还没建详情页的）；已建详情页的可以直接点开。
+// 这样对外写的数和档案数一致，也不会把没做的说成做了。
+import { getCollection } from "astro:content";
+import { caseSlug } from "../lib/caseSlug";
+const all = await getCollection("cases");
+const dated = all.filter((c) => /^20[12]\d$/.test((c.data.year || "").trim()));
+const byYear = new Map<string, typeof all>();
+for (const c of dated) {
+  const y = (c.data.year || "").trim();
+  byYear.set(y, (byYear.get(y) || []).concat(c));
 }
-rows.sort((a, b) => a.year.localeCompare(b.year));
+const rows = [...byYear.entries()]
+  .sort((a, b) => a[0].localeCompare(b[0]))
+  .map(([year, items]) => ({
+    year,
+    n: items.length,
+    parts: items.flatMap((c, i) => (i > 0 ? [","] : []).concat([{ c }])) as any[],
+  }));
 const max = Math.max(...rows.map((r) => r.n), 1);
-const total = rows.reduce((s, r) => s + r.n, 0);
+const liveCount = all.filter((c) => !c.data.draft).length;
 ---
 <section class="tl">
-  <h2>从 2019 年第一套，到今年第 {total} 套</h2>
-  <p class="lead">按我们自己那份《施工案例》档案逐年数出来的，不是拍的数。</p>
+  <h2>档案里 {dated.length} 套农村自建房，{rows.length ? `${rows[0].year}—${rows[rows.length - 1].year}` : ""}一年一年数得出来</h2>
+  <p class="lead">从 2019 年褚堂汪庄第一套，到今年平舆西洋店这套。柱子是当年有档案记录、且年份可查的套数（共 <b>{dated.length}</b> 套），其中 <b>{liveCount}</b> 套已建详情页可以直接点开看。</p>
   <ol class="tlbars">
     {rows.map((r) => (
       <li>
@@ -27,9 +34,14 @@ const total = rows.reduce((s, r) => s + r.n, 0);
     ))}
   </ol>
   <details class="tldetail">
-    <summary>展开看每年具体是哪几户（{total} 套）</summary>
+    <summary>展开看逐年具体是哪几户</summary>
     {rows.map((r) => (
-      <p class="tlrow"><b>{r.year}</b>{r.names.join("、")}</p>
+      <p class="tlrow">
+        <b>{r.year}</b>
+        {r.parts.map((x: any) => (x === "," ? "、" : (x.c.data.draft
+          ? <span class="pn">{x.c.data.county}{x.c.data.owner}</span>
+          : <a class="pl" href={`/cases/${caseSlug(x.c.id)}`}>{x.c.data.county}{x.c.data.owner}</a>)))}
+      </p>
     ))}
   </details>
 </section>
