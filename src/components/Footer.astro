@@ -13,5 +13,12 @@ import ssot from "../data/ssot.json";
     </p>
     <p class="note" style="margin-top:12px">本站案例图目前均为设计效果图，标注在每张图下方；施工实拍我们只在微信里发，不放到公网上（涉及业主门牌与隐私）。造价要现场量尺寸后按分项清单定，本站不承诺每平米单价。</p>
   </div>
+    {(ssot.compliance.icp || ssot.compliance.police) && (
+      <p class="note" style="margin-top:10px">
+        {ssot.compliance.icp && <a href={ssot.compliance.icpUrl || "https://beian.miit.gov.cn/"} target="_blank" rel="nofollow noopener">{ssot.compliance.icp}</a>}
+        {ssot.compliance.icp && ssot.compliance.police && <span>｜</span>}
+        {ssot.compliance.police && <a href={ssot.compliance.policeUrl || "https://beian.mps.gov.cn/"} target="_blank" rel="nofollow noopener">{ssot.compliance.police}</a>}
+      </p>
+    )}
   <p class="note"><a href="/counties">县域案例</a> · <a href="/styles">外观风格</a> · <a href="/process">工艺与验收</a> · <a href="/questions">盖房问答</a> · <a href="/about">关于艺豪别墅</a></p>
 </footer>

@@ -63,5 +63,12 @@
     "renderCount": 10,
     "videoCount": 441
   },
-  "disclosure": "town"
+  "disclosure": "town",
+  "compliance": {
+    "_说明": "备案号下来后只改这里，页脚自动出现；留空则页脚不渲染任何备案文字。icp 例：豫ICP备2026XXXXXX号-1；police 例：豫公安备案 XXXXXXXXXXXX号",
+    "icp": "",
+    "icpUrl": "https://beian.miit.gov.cn/",
+    "police": "",
+    "policeUrl": ""
+  }
 }
