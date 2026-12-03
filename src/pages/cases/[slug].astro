@@ -4,6 +4,9 @@ import Base from "../../layouts/Base.astro";
 import CtaBar from "../../components/CtaBar.astro";
 import ssot from "../../data/ssot.json";
 import { caseSlug } from "../../lib/caseSlug";
+import { displayName, placeLine, locationRows, townOf, disclosureLevel } from "../../lib/place";
+import slugMapJson from "../../data/slug.json";
+const slugMap: Record<string, string> = (slugMapJson as any).counties;
 export async function getStaticPaths() {
   const all = await getCollection("cases", (c) => !c.data.draft);
   return all.map((c) => ({ params: { slug: caseSlug(c.id) }, props: { c } }));
@@ -11,43 +14,75 @@ export async function getStaticPaths() {
 const { c } = Astro.props;
 const d = c.data;
 const { Content } = await render(c);
-const facts = [["所在县", d.county], ["所在镇", d.town], ["业主称呼", d.owner], ["承接方式", d.kind === "design" ? "只出图纸设计（未施工）" : (d.kind === "unknown" ? "待核实（不计入施工案例数）" : "主体施工")], ["结构形式", d.structure], ["外观风格", d.style],
+const who = displayName(d);          // 对外称呼（按 disclosure 收放）
+const where = placeLine(d);          // 对外位置
+const isDesign = d.kind === "design";
+const isUnknown = d.kind === "unknown";
+const yearLabel = isDesign ? "出图年份" : (isUnknown ? "档案年份" : "完工年份");
+const facts = [...locationRows(d), ["业主称呼", who],
+  ["承接方式", isDesign ? "只出图纸设计（未施工）" : (isUnknown ? "待核实（不计入施工案例数）" : "主体施工")],
+  ["结构形式", d.structure], ["外观风格", d.style],
   ["面宽", d.width && d.width + "m"], ["进深", d.depth && d.depth + "m"], ["开间数", d.bay],
-  ["层数", d.floors], ["户型布置", d.layout], [d.kind === "design" ? "出图年份" : (d.kind === "unknown" ? "档案年份" : "完工年份"), d.year],
+  ["层数", d.floors], ["户型布置", d.layout], [yearLabel, d.year],
   ["历史成交总价", d.priceWan && `约 ${d.priceWan} 万元`]].filter((x) => x[1]);
+
+const pageTitle = `${d.county}农村自建房 ${who} ${d.structure || ""}${d.style || ""}`.replace(/\s+/g, " ").trim();
+const pageDesc = isDesign
+  ? `${d.county}${who}农村自建房图纸设计案例${d.floors ? "，" + d.floors : ""}${d.style ? "，" + d.style + "风格" : ""}。我方只出设计方案与图纸，未承接主体施工。`
+  : `${d.county}${who}农村自建房${d.year ? "，" + d.year + "年" : ""}由艺豪别墅${isUnknown ? "承接（方式待核实）" : "主体施工"}${d.structure ? "，" + d.structure : ""}${d.width ? "，面宽" + d.width + "米、进深" + d.depth + "米" : ""}。`;
+
 const graph = [
-  { "@context": "https://schema.org", "@type": "Article", headline: d.title, description: d.description,
+  { "@context": "https://schema.org", "@type": "Article", headline: pageTitle, description: pageDesc,
     author: { "@type": "Organization", name: ssot.brand.company },
     publisher: { "@type": "Organization", name: ssot.brand.name } },
   { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
     { "@type": "ListItem", position: 1, name: "案例", item: String(new URL("/cases", Astro.site)) },
-    { "@type": "ListItem", position: 2, name: d.county + d.owner, item: String(Astro.url.href) }] },
+    { "@type": "ListItem", position: 2, name: where || d.county, item: String(Astro.url.href) }] },
 ];
+// 正文：由字段生成，称呼与位置严格按 disclosure 收放
+const introBits = [
+  d.floors && `${d.floors}`,
+  d.structure && `${d.structure}结构`,
+  d.style && `${d.style}风格`,
+].filter(Boolean).join("，");
+const dimTxt = d.width && d.depth ? `宅基地面宽 ${d.width} 米、进深 ${d.depth} 米。` : "";
 ---
-<Base title={`${d.county}${d.owner} ${d.structure || ""}${d.style || ""}`} desc={d.description} path="/cases" graph={graph}>
-  <div class="crumb"><a href="/">首页</a> › <a href="/cases">案例</a> › {d.county}{d.owner}</div>
-  <h1>{d.county}农村自建房 · {d.owner}家{d.kind === "design" && <span class="tg d">仅设计未施工</span>}{d.kind === "unknown" && <span class="tg d">承接方式待核实</span>}</h1>
+<Base title={pageTitle} desc={pageDesc} path="/cases" graph={graph}>
+  <div class="crumb"><a href="/">首页</a> › <a href="/cases">案例</a> › <a href={`/counties/${slugMap[d.county] || "runan"}`}>{where || d.county}</a></div>
+
+  <h1>{d.county}农村自建房 · {who}家{isDesign && <span class="tg d">仅设计未施工</span>}{isUnknown && <span class="tg d">承接方式待核实</span>}</h1>
   <div class="tags">{[d.structure, d.style, d.floors, d.width && `面宽${d.width}m`, d.depth && `进深${d.depth}m`].filter(Boolean).map((t) => <span class="tg g">{t}</span>)}</div>
+
+  <p class="lead">{d.county}{townOf(d) ? townOf(d) + "的" : ""}{who}这套房，{introBits ? introBits + "。" : ""} {dimTxt}</p>
+  {d.layout && <p>户型布置为 {d.layout.replace(/[，,]\s*$/, "")}。</p>}
+  {d.features?.length > 0 && <p>业主当时提的重点：{d.features.join("、")}。</p>}
+  {d.noteSameOwner && <p>这一户我们做了<strong>两次</strong>——{d.noteSameOwner}。同一个业主回头再找，是本地施工队最难造假的一项口碑指标。</p>}
+
+  {isDesign ? (
+    <p>我们负责的是设计这一段。<strong>主体施工不是我们做的</strong>，所以本页不算进施工案例数，也不写造价。</p>
+  ) : isUnknown ? (
+    <p>这一户在《施工案例》档案里有名字，但<strong>查不到能证明是我方施工还是只出图纸的记录</strong>，所以两边都不计入，只先把县、镇和年份摆出来。具体做没做、做到哪一步，加微信问我，我照实说。</p>
+  ) : (
+    <p>地基怎么打、梁柱配多少筋、混凝土用什么标号，这几项都要按你家宅基地的实际地质和最终图纸单独定，我们不套通用图，也不在没实测尺寸前给每平米单价。</p>
+  )}
+  <p class="note">想看这一户的图纸、施工过程或完工实拍，加微信 <b>{ssot.contact.phone}</b>，我发定位和原图。站上不放实拍，是因为农村房子的实景里全是别人家的门牌、院子和人。</p>
+
   {d.photos?.length > 0 && (
     <section>
       <h2>{d.photoKind === "real" ? "施工与完工照片" : "设计效果图"}</h2>
-      <div class="grid">{d.photos.map((p, i) => <figure style="margin:0"><img src={`/img/${p}`} alt={`${d.county}${d.owner}农村自建房${d.photoKind === "real" ? "完工实拍" : "设计效果图"}${i === 0 ? "正面" : "侧面"}`} loading="lazy" width="1400" height="1050" style="width:100%;height:auto" /></figure>)}</div>
-      {d.photoKind === "real" ? <p class="note">本公司施工实拍，人脸、门牌、车牌已脱敏。</p> : <p class="note">以上为设计效果图（渲染图），不是这一户的交付实拍。想看真实完工照片和在建工地，加微信 <b>{ssot.contact.phone}</b>，我发定位。</p>}
+      <div class="grid">{d.photos.map((p, i) => <figure style="margin:0"><img src={`/img/${p}`} alt={`${d.county}${who}农村自建房${d.photoKind === "real" ? "完工实拍" : "设计效果图"}${i === 0 ? "正面" : "侧面"}`} loading="lazy" width="1400" height="1050" style="width:100%;height:auto" /></figure>)}</div>
+      {d.photoKind === "real" ? <p class="note">本公司施工实拍，人脸、门牌、车牌已脱敏。</p> : <p class="note">以上为设计效果图（渲染图），不是这一户的交付实拍。{isDesign ? "这是我们出的方案图，该户主体施工不由我们完成。" : "想看真实完工照片和在建工地，加微信 " + ssot.contact.phone + "。"}</p>}
     </section>
   )}
+
   <h2>这套房的基本信息</h2>
   <table>{facts.map((f) => <tr><th>{f[0]}</th><td>{f[1]}</td></tr>)}</table>
-  {d.features?.length > 0 && <section><h2>项目特点</h2><ul>{d.features.map((f) => <li>{f}</li>)}</ul></section>}
   {d.videos?.length > 0 && (
     <section><h2>施工过程视频</h2><ul>
       {d.videos.map((v) => <li>{v.label}{v.douyin ? <>：<a href={v.douyin} rel="nofollow noopener" target="_blank">在抖音看</a></> : "：已拍待整理"}</li>)}
     </ul><p class="note">视频同步发布于抖音号「{ssot.brand.fullName}」。站内保留地址，便于长期查证。</p></section>
   )}
   <section><Content /></section>
-{d.kind === "design" ? (
-  <div class="disc">本页是<strong>图纸设计</strong>案例：我们出方案和图纸，主体施工不是我们做的，所以这里不称「我方施工」、也不写造价。尺寸与户型以双方确认的设计图纸为准。</div>
-) : (
-  <div class="disc">表中尺寸来自业主提供的宅基地实测值。造价随地质、层数、外装标准变化很大，本站不承诺每平米单价，也不在未实测尺寸前给出总价；如页面出现「历史成交总价」，那是已完工的过往项目金额，只能当作量级参考，不代表当期报价。</div>
-)}
-  <CtaBar note={d.kind === "design" ? `想看这套图纸的平面图、立面图和同风格已施工的实景，微信发我` : `想看${d.county}在建工地，微信发我，发你定位`} />
+  <div class="disc">本页位置写到{disclosureLevel === "village" ? "村组" : (disclosureLevel === "town" ? "镇" : "县")}一级，业主称呼只留姓氏——这是我们对所有案例统一执行的信息口径，你自己的房子将来也一样。</div>
+  <CtaBar note={isDesign ? "想看这套图纸的平面图、立面图和同风格已施工的实景，微信发我" : `想看${d.county}在建工地，微信发我，发你定位`} />
 </Base>

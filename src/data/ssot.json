@@ -1,4 +1,5 @@
 {
+  "_disclosure_说明": "对外位置粒度：village=写到村组，town=只写到镇（默认，推荐），county=只写到县。改这一处即可全站收放，不用动案例文件。",
   "_说明": "全站唯一事实源。人工可读文档在 E:/code/_OB/3-输出/艺豪别墅-官网/数字SSOT.md；本文件只放已确认可上线的值。标 null 的字段=未确认，构建期由 tools/sync-ssot.mjs 拦截，禁止手写进页面。",
   "_更新": "2026-11-24",
   "brand": {
@@ -18,9 +19,24 @@
   "coverage": {
     "claim": null,
     "_claim_status": "旧口径「驻马店9县全覆盖」无据，案例只支撑6县",
-    "verifiedCounties": ["汝南", "西平", "确山", "上蔡", "平舆", "遂平"],
-    "zeroCaseCounties": ["正阳", "泌阳", "新蔡"],
-    "outsideCities": ["信阳（罗山/固始）", "漯河（北舞渡）", "商丘"]
+    "verifiedCounties": [
+      "汝南",
+      "西平",
+      "确山",
+      "上蔡",
+      "平舆",
+      "遂平"
+    ],
+    "zeroCaseCounties": [
+      "正阳",
+      "泌阳",
+      "新蔡"
+    ],
+    "outsideCities": [
+      "信阳（罗山/固始）",
+      "漯河（北舞渡）",
+      "商丘"
+    ]
   },
   "numbers": {
     "years": null,
@@ -30,13 +46,22 @@
     "delayPenalty": null,
     "_status": "caseCount 宣传50/实际48；pricePerSqm 与「不承诺造价」红线冲突；warranty/penalty 需合同依据"
   },
-  "structure": ["砖混", "框架", "全现浇", "免拆模板全现浇", "框剪"],
-  "bannedHard": ["装配式"],
+  "structure": [
+    "砖混",
+    "框架",
+    "全现浇",
+    "免拆模板全现浇",
+    "框剪"
+  ],
+  "bannedHard": [
+    "装配式"
+  ],
   "assets": {
     "logoSrc": "E:/艺豪别墅villa/Logo等农村别墅/20210421195628712.jpg",
     "qrSrc": "E:/艺豪别墅villa/Logo等农村别墅/微信图片_20261124214030_28_228.png",
     "realPhotoCount": 48,
     "renderCount": 10,
     "videoCount": 441
-  }
+  },
+  "disclosure": "town"
 }

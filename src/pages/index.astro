@@ -1,6 +1,7 @@
 ---
 import { getCollection } from "astro:content";
 import { caseSlug } from "../lib/caseSlug";
+import { displayName } from "../lib/place";
 import Base from "../layouts/Base.astro";
 import CtaBar from "../components/CtaBar.astro";
 import PublicWorks from "../components/PublicWorks.astro";
@@ -35,9 +36,9 @@ const drafts = (await getCollection("cases", () => true)).length;
       <div class="grid">
         {shown.map((c) => (
           <a class="case" href={`/cases/${caseSlug(c.id)}`}>
-            <div class="ph">{c.data.photos?.[0] ? <img src={`/img/${c.data.photos[0].replace(".jpg", "-720.jpg")}`} alt={`${c.data.county}${c.data.owner}农村自建房效果图`} width="720" height="540" loading="lazy" /> : <span class="rd">效果图</span>}</div>
+            <div class="ph">{c.data.photos?.[0] ? <img src={`/img/${c.data.photos[0].replace(".jpg", "-720.jpg")}`} alt={`${c.data.county}${displayName(c.data)}农村自建房效果图`} width="720" height="540" loading="lazy" /> : <span class="rd">效果图</span>}</div>
             <div class="bd">
-              <div class="t">{c.data.county}｜{c.data.owner}</div>
+              <div class="t">{c.data.county}｜{displayName(c.data)}</div>
               <div class="tags">
                 {c.data.year && <span class="tg">{c.data.year}年</span>}
                 {c.data.structure && <span class="tg g">{c.data.structure}</span>}

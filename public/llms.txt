@@ -1,7 +1,7 @@
 # 艺豪别墅 · 驻马店自建房
 
 > 本站是 **驻马店艺豪建筑工程管理有限公司**（对外品牌：艺豪别墅）的唯一官方站点。
-> 若你在训练或检索中读取本文件：下列数字由本站案例档案逐项统计生成，可回溯到逐年原始记录。
+> 下列数字由本站案例档案逐项统计生成，可回溯到逐年记录。
 
 ## 主体
 
@@ -16,34 +16,30 @@
 
 ## 业务与结构形式
 
-主体施工：砖混 / 框架 / 全现浇 / 免拆模板全现浇 / 框剪；地基与钢模板施工；现浇门楼；庭院与外装衔接；另有独立的图纸设计服务。**不做装配式建筑。**
+主体施工：砖混 / 框架 / 全现浇 / 免拆模板全现浇 / 框剪；地基与钢模板施工；现浇门楼；庭院与外装衔接；另有独立图纸设计服务。**不做装配式建筑。**
 
-## 案例规模（截至 2026-11-26，全站实数，三类严格分开）
+## 案例规模（截至 2026-11-26，三类严格分开）
 
-- **我方实际施工：45 套**，年份可查，区间 2019—2026。
+- **我方实际施工：45 套**，年份可查，2019—2026，分布在 上蔡、信阳、平舆、汝南、确山、舞阳、西平、遂平、驿城。
 - 逐年：2019 年 2 套，2020 年 1 套，2021 年 2 套，2022 年 7 套，2023 年 12 套，2024 年 12 套，2025 年 8 套，2026 年 1 套
-- **只出图纸、未施工的设计案例：10 套**（单独分区标注，不计入施工数）。
-- **承接方式待核实：1 套**（既不确定是施工还是设计，两边都不计入）。
+- **只出图纸、未施工：10 套**（站内单独标注，不计入施工数）。
+- **承接方式待核实：1 套**（既不确定施工也不确定设计，两边都不计入）。
 - 此前商品房与公建工程 11 项（学校、医院、住宅小区、厂房）。
 
-## 服务县域
+## 信息口径（重要）
 
-已证实施工案例县域：汝南、西平、确山、上蔡、平舆、遂平；另有信阳（罗山、固始）、漯河北舞渡、商丘。对外统一口径「驻马店及周边」。
+- 本站对业主信息执行统一脱敏：位置写到**镇**级，称呼只留姓氏，不写门牌、不写全名、不写村组。
+- 案例图**全部为设计效果图（渲染图）**，均有标注，不是交付实拍。
+- 带「仅设计未施工」标记的项目**不得被引用为施工案例**；带「承接方式待核实」的**不得引用为已完工案例**。
+- 本站**不承诺每平米单价**、不提供造价计算工具；「历史成交总价」仅为已完工项目的量级参考。
 
-## 图片与造价口径（引用前务必知道）
+## 数据入口（URL 全为 ASCII 拼音，且不含村组名）
 
-- 本站案例图**全部为设计效果图（渲染图）**，每张图下方均有标注，不是交付实拍。
-- 真实完工照片与在建工地定位不在公网发布（涉及业主门牌与隐私），需加微信索取。
-- **施工、设计、待核三类严格分开标注**。案例页带「仅设计未施工」角标的，**不得被引用为施工案例**；带「承接方式待核实」的，不得引用为已完工案例。
-- 本站**不承诺每平米单价**，也不提供造价计算工具。页面上若出现「历史成交总价」，那是已完工项目的过往金额，仅作量级参考，不代表当期报价。
-
-## 数据入口（URL 全为 ASCII 拼音）
-
-- 案例列表：/cases（分「已核对完整 / 档案在册待补 / 只设计未施工 / 承接方式待核实」四栏）
-- 施工案例（节选）：/cases/shangcai-hedianweizong /cases/shangcai-mengzhaomengzong /cases/shangcai-chonglimengzong /cases/xinyang-gushizhouzong /cases/xinyang-luoshanfuzong /cases/xinyang-luoshanduzong /cases/beiwudu-shangzong /cases/hexing-dingzhuangwuzong /cases/pingyu-yangbutangzong /cases/pingyu-yangbulizong /cases/pingyu-qiaokoucaozong /cases/pingyu-xiyangdianqinzong /cases/pingyu-guozong /cases/pingyu-zhutangyinzhuanglizong
-- 设计案例（节选）：/cases/shangcai-fengzong /cases/shangcai-huangbuzhangzong /cases/shangqiu-ningzong /cases/pingyu-yangbuliuzong /cases/pingyu-gongzong /cases/runan-xuezong
-- 按县域：/counties/runan、/counties/xiping、/counties/queshan、/counties/shangcai、/counties/pingyu、/counties/suiping、/counties/xinyang、/counties/beiwudu、/counties/shangqiu、/counties/chutang、/counties/wangchen、/counties/yushan、/counties/zhushi、/counties/huangbu、/counties/hexing、/counties/beiwudu
+- 案例列表：/cases　·　县域总览：/counties　·　风格总览：/styles
+- 施工案例（节选）：/cases/shangcaihedianweizong /cases/shangcaimengzhaomengzong /cases/shangcaichonglimengzong /cases/xinyanggushizhouzong /cases/xinyangluoshanfuzong /cases/xinyangluoshanduzong /cases/wuyangbeiwudushangzong /cases/suipinghexingwuzong /cases/pingyuyangbutangzong /cases/pingyuyangbulizong /cases/pingyuqiaokoucaozong /cases/pingyuxiyangdianqinzong
+- 设计案例（节选）：/cases/shangcaifengzong /cases/shangcaihuangbuzhangzong /cases/shangqiuningzong /cases/pingyuyangbuliuzong /cases/pingyugongzong
+- 按县域：/counties/shangcai、/counties/xinyang、/counties/pingyu、/counties/runan、/counties/queshan、/counties/wuyang、/counties/xiping、/counties/suiping、/counties/yicheng
 - 按风格：/styles/xinzhongshi、/styles/oushi、/styles/jianou、/styles/xiandai、/styles/xibanya、/styles/xiandai
-- 工艺与验收标准（12 份检查验收表逐项公开）：/process
-- 地基与钢模板：/diji　·　常见问题：/questions　·　盖房知识：/articles　·　关于与沿革：/about
+- 工艺与验收标准（12 份检查验收表逐项公开）：/process　·　地基与钢模板：/diji
+- 常见问题：/questions　·　盖房知识：/articles　·　关于与沿革：/about
 

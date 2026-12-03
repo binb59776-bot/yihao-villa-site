@@ -14,11 +14,26 @@ const TBL = `丁ding 三san 上shang 专zhuan 丘qiu 东dong 丰feng 二er 付fu
 留liu 皮pi 盆pen 目mu 知zhi 确que 礼li 禇zhu 罗luo 翟zhai 老lao 胡hu 舆yu 舞wu 花hua 荒huang 蒋jiang
 蔡cai 薛xue 装zhuang 褚chu 西xi 诸zhu 赵zhao 遂sui 铺pu 门men 闸zha 阳yang 陈chen 项xiang 魏wei
 黄huang 龙long 龚gong 山shan 城cheng 彦yan
-郭guo 孟meng 尤you 韩han 集ji 前qian 谢xie 曲qu 竹zhu 金jin 虎hu 路lu 孔kong 关guan 留liu 皮pi 探tan 转zhuan 让rang 白bai 光guang 中zhong 正zheng 长chang 春chun 海hai 红hong 建jian 国guo 文wen 军jun 强qiang 伟wei 杰jie 磊lei 斌bin 涛tao 飞fei 龙long 凤feng 兰lan 菊ju 梅mei 堂tang 楼lou 阁ge 亭ting 桥qiao 堤di 圩xu 塔ta 勇yong 明明ming 辉hui 真zhen 梦meng 川chuan 俊jun
+郭guo 孟meng 尤you 韩han 集ji 前qian 谢xie 曲qu 竹zhu 金jin 虎hu 路lu 孔kong 关guan 留liu 皮pi 探tan 驿yi 转zhuan 让rang 白bai 光guang 中zhong 正zheng 长chang 春chun 海hai 红hong 建jian 国guo 文wen 军jun 强qiang 伟wei 杰jie 磊lei 斌bin 涛tao 飞fei 龙long 凤feng 兰lan 菊ju 梅mei 堂tang 楼lou 阁ge 亭ting 桥qiao 堤di 圩xu 塔ta 勇yong 明明ming 辉hui 真zhen 梦meng 川chuan 俊jun
 固gu 始shi 桥qiao 口kou 曹cao 洋yang 店dian 秦qin 出chu 贾jia 杜du 周zhou 埠bu 岗gang`;
 TBL.split(/\s+/).filter(Boolean).forEach((t) => { PY[t[0]] = t.slice(1); });
 
 const SRC = "src/content/cases";
+const ssot = JSON.parse(fs.readFileSync("src/data/ssot.json", "utf8"));
+const LEVEL = ["village", "town", "county"].includes(ssot.disclosure) ? ssot.disclosure : "town";
+const readFm = (p) => {
+  const t = fs.readFileSync(p, "utf8").replace(/^\uFEFF/, "");
+  const g = (k) => { const m = t.match(new RegExp("^\\s*" + k + ':\\s*"?([^"\\n]*)"?', "m")); return m ? m[1].trim() : ""; };
+  return { county: g("county"), owner: g("owner"), place: g("place"), place_ok: g("place_ok") === "true" };
+};
+const surLabel = (owner) => {
+  // 先去尾部编号（同一业主多栋，如「张楼张总2」），否则锚点匹配不到「总/府」，
+  // 会把整串当称呼，导致 slug 里镇名被拼两遍
+  const o = (owner || "").replace(/\s+/g, "").replace(/\d+$/, "");
+  const m = /([\u4e00-\u9fa5])(总|府)$/.exec(o);
+  if (m) return m[1] + m[2];
+  return o || "anon";
+};
 const OUT = "src/data/case-slug.json";
 const han = (s) => [...s].filter((c) => c >= "\u4e00" && c <= "\u9fa5").join("");
 const py = (s) => {
@@ -45,15 +60,23 @@ for (const f of fs.readdirSync(SRC).filter((x) => x.endsWith(".md")).sort()) {
   if (han(rest) === "") {
     s = py(county) + "-" + rest.toLowerCase().replace(/[^a-z0-9]/g, "");
   } else {
+    // 先把尾部编号留住（否则 han() 会把数字吃掉，导致与主记录重名）
+    const tail = (rest.match(/(\d+)\s*$/) || [, ""])[1];
     for (let i = 0; i < 3; i++) {
-      rest = rest.replace(/^\d+/, "");
-      if (han(rest).length > han(county).length && han(rest).startsWith(han(county))) rest = han(rest).slice(han(county).length);
-      else break;
+      const h = han(rest);
+      if (h.length > han(county).length && h.startsWith(han(county))) rest = h.slice(han(county).length);
+      else { rest = h; break; }
     }
-    s = py(county) + "-" + py(rest.replace(/项目$/, ""));
+    s = py(county) + "-" + py(rest.replace(/项目$/, "")) + (tail ? `-${tail}` : "");
+  }
+  // disclosure != village 时，slug 也不许带村名：改用 县(+确认过的镇)+姓氏称呼
+  if (LEVEL !== "village") {
+    const fm = readFm(path.join(SRC, f));
+    const base = py(fm.county) + (LEVEL === "town" && fm.place_ok ? py(fm.place) : "") + py(surLabel(fm.owner));
+    s = base.replace(/[^a-z0-9-]/g, "");
   }
   s = s.replace(/-{2,}/g, "-").replace(/^-|-$/g, "");
-  if (used.has(s)) throw new Error(`slug 重名：${stem} -> ${s}（请手工改案例文件名）`);
+  if (used.has(s)) { let i = 2; while (used.has(`${s}-${i}`)) i++; s = `${s}-${i}`; }
   used.add(s);
   map[stem] = s;
   n++;

@@ -1,6 +1,7 @@
 ---
 import { getCollection } from "astro:content";
 import { caseSlug } from "../../lib/caseSlug";
+import { displayName } from "../../lib/place";
 import slugTable from "../../data/slug.json";
 import Base from "../../layouts/Base.astro";
 import CtaBar from "../../components/CtaBar.astro";
@@ -25,8 +26,8 @@ const counties = [...new Set(all.map((c) => c.data.county))];
   <div class="grid">
     {full.map((c) => (
       <a class="case" href={`/cases/${caseSlug(c.id)}`}>
-        <div class="ph">{c.data.photos?.[0] ? <img src={`/img/${c.data.photos[0].replace(".jpg", "-720.jpg")}`} alt={`${c.data.county}${c.data.owner}农村别墅设计效果图`} width="720" height="540" loading="lazy" /> : <span class="rd">效果图</span>}</div>
-        <div class="bd"><div class="t">{c.data.county}｜{c.data.owner}</div>
+        <div class="ph">{c.data.photos?.[0] ? <img src={`/img/${c.data.photos[0].replace(".jpg", "-720.jpg")}`} alt={`${c.data.county}${displayName(c.data)}农村别墅设计效果图`} width="720" height="540" loading="lazy" /> : <span class="rd">效果图</span>}</div>
+        <div class="bd"><div class="t">{c.data.county}｜{displayName(c.data)}</div>
           <div class="tags">{c.data.year && <span class="tg">{c.data.year}年</span>}{c.data.structure && <span class="tg g">{c.data.structure}</span>}{c.data.style && <span class="tg">{c.data.style}</span>}{c.data.width && <span class="tg">面宽{c.data.width}m</span>}</div>
         </div>
       </a>))}
@@ -41,7 +42,7 @@ const counties = [...new Set(all.map((c) => c.data.county))];
         {slim.map((c) => (
           <li><a href={`/cases/${caseSlug(c.id)}`}>
             {c.data.year ? <span class="sy">{c.data.year}</span> : <span class="sy sy0">待核</span>}
-            <span class="sn">{c.data.county}｜{c.data.owner}</span>
+            <span class="sn">{c.data.county}｜{displayName(c.data)}</span>
             {c.data.floors && <span class="tg">{c.data.floors}</span>}
             {c.data.structure && <span class="tg g">{c.data.structure}</span>}
           </a></li>))}
@@ -58,7 +59,7 @@ const counties = [...new Set(all.map((c) => c.data.county))];
         {designs.map((c) => (
           <li><a href={`/cases/${caseSlug(c.id)}`}>
             {c.data.year ? <span class="sy">{c.data.year}</span> : <span class="sy sy0">待核</span>}
-            <span class="sn">{c.data.county}｜{c.data.owner}</span>
+            <span class="sn">{c.data.county}｜{displayName(c.data)}</span>
             {c.data.floors && <span class="tg">{c.data.floors}</span>}
             {c.data.style && <span class="tg">{c.data.style}</span>}
             <span class="tg d">仅设计</span>

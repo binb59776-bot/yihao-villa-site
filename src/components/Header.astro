@@ -1,7 +1,8 @@
 ---
 import ssot from "../data/ssot.json";
 const nav = [["/cases","案例"],["/counties","县域"],["/styles","风格"],["/process","工艺与验收"],["/questions","问答"],["/articles","盖房知识"],["/about","关于艺豪"]];
-const { path = "" } = Astro.props;
+// 不用页面传的 path：列表页曾硬编码成 "/cases"，会高亮错误导航
+const path = (Astro.url.pathname || "/").replace(/\/+$/, "") || "/";
 ---
 <header class="hd">
   <div class="wrap row">
@@ -9,7 +10,7 @@ const { path = "" } = Astro.props;
       <img src="/img/logo.png" alt={ssot.brand.name} width="26" height="26" style="width:26px;height:26px;object-fit:contain;display:inline-block;vertical-align:-6px">
       <b>艺豪</b>别墅
     </a>
-    <nav>{nav.map(([h, t]) => <a href={h} classList={{ on: path.startsWith(h) }}>{t}</a>)}</nav>
+    <nav>{nav.map(([h, t]) => <a href={h} class:list={{ on: h !== "/" && path.startsWith(h) }}>{t}</a>)}</nav>
     <a class="tel" href={`tel:${ssot.contact.phone}`}>{ssot.contact.phone}</a>
   </div>
 </header>

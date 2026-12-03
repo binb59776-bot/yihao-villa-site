@@ -1,7 +1,8 @@
 // tools/serve.cjs — 本地预览已构建好的 dist（零依赖，双击 预览.bat 用）
 // 注意：这是给人眼看的静态服务器，不是生产部署；dist 目录内容跟上线后完全一致。
 const http = require("http"), fs = require("fs"), path = require("path");
-const PORT = Number(process.argv[2] || 4321);
+// 端口用 8899：AGENTS §5 约定 8888-8899 段，且避开 astro dev 默认占用的 4321
+const PORT = Number(process.argv[2] || 8899);
 const D = path.resolve(__dirname, "..", "dist");
 const MIME = {
   ".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8",

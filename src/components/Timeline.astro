@@ -16,7 +16,7 @@ const live = all.filter((c) => !c.data.draft).length;
 ---
 <section class="tl">
   <h2>我方实际施工 {builds.length} 套，{rows.length ? `${rows[0].year}—${rows[rows.length - 1].year}` : ""}一年一年数得出来</h2>
-  <p class="lead">从 2019 年褚堂汪庄第一套，到 2026 年平舆西洋店这套。柱子只算<b>我们自己进场施工</b>的，{builds.length} 套；另外 {designs.length} 套是只出图纸设计、没有我方施工的，单独列在下面，不混进这个数。{pending.length ? ` 另有 ${pending.length} 套承接方式待核实，同样不计入。` : ""}</p>
+  <p class="lead">从 2019 年遂平褚堂第一套，{builds.length} 套，2019—2026，分布在汝南、西平、确山、上蔡、平舆、遂平。柱子只算<b>我们自己进场施工</b>的；另外 {designs.length} 套是只出图纸设计、没有我方施工的，单独列在下面，不混进这个数。{pending.length ? ` 另有 ${pending.length} 套承接方式待核实，同样不计入。` : ""}</p>
   <ol class="tlbars">
     {rows.map((r) => (
       <li>
@@ -26,13 +26,5 @@ const live = all.filter((c) => !c.data.draft).length;
       </li>
     ))}
   </ol>
-  <details class="tldetail">
-    <summary>展开看逐年施工的是哪几户</summary>
-    {rows.map((r) => (
-      <p class="tlrow"><b>{r.year}</b>{r.items.map((c, i) => (i > 0 ? "、" : "") + (c.data.draft
-        ? `${c.data.county}${c.data.owner}`
-        : `${c.data.county}${c.data.owner}`)).join("")}</p>
-    ))}
-  </details>
-  <p class="dnote">另有 <b>{designs.length} 套是「只设计、未施工」</b>的图纸案例（{[...new Set(designs.map((d) => d.data.year).filter(Boolean))].sort().join("、")} 年），在案例列表里单独分区标着，不算进上面的施工数。</p>
+<p class="dnote">另有 <b>{designs.length} 套是「只设计、未施工」</b>的图纸案例（{[...new Set(designs.map((d) => d.data.year).filter(Boolean))].sort().join("、")} 年），在案例列表里单独分区标着，不算进上面的施工数。</p>
 </section>
