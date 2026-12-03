@@ -1,8 +1,8 @@
-﻿import { defineConfig } from "astro/config";
+import { defineConfig } from "astro/config";
 import sitemap from "@astrojs/sitemap";
 
-// 上线域名在 .env 配：PUBLIC_SITE_URL=https://yihaobieshu.com
-const site = process.env.PUBLIC_SITE_URL || "https://yihaobieshu.com";
+// 上线域名在 .env 配：PUBLIC_SITE_URL=https://www.ncbs.top
+const site = process.env.PUBLIC_SITE_URL || "https://www.ncbs.top";
 
 export default defineConfig({
   site,

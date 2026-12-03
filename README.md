@@ -1,4 +1,4 @@
-﻿# 本地预览 / 构建 / 检查
+# 本地预览 / 构建 / 检查
 
 代码在 `E:\code\yihao-villa-site`（**不放进 Obsidian 库**，避免 node_modules 22 万个文件被索引）。
 文档与决策在 `E:\code\_OB\3-输出\艺豪别墅-官网\`。
@@ -25,6 +25,6 @@
 
 `.env`（已 gitignore）：
 ```
-PUBLIC_SITE_URL=https://yihaobieshu.com
+PUBLIC_SITE_URL=https://www.ncbs.top
 ```
 域名定稿后改这里，sitemap/canonical/JSON-LD 会自动跟随。
