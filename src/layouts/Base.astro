@@ -5,7 +5,10 @@ import Footer from "../components/Footer.astro";
 import JsonLd from "../components/JsonLd.astro";
 import ssot from "../data/ssot.json";
 const { title, desc, graph = [], noindex = false, path = "/" } = Astro.props;
-const full = `${title}｜${ssot.brand.fullName}`;
+// 工信部/阿里云口径：浏览器标题必须包含备案网站名称，故后置拼上 beianSiteName；
+// 关键词仍前置，不影响 SEO 词序。beianSiteName 为空时退回原格式。
+const bn = (ssot.compliance && ssot.compliance.beianSiteName) || "";
+const full = bn ? `${title}｜${ssot.brand.name}·${bn}` : `${title}｜${ssot.brand.fullName}`;
 ---
 <!doctype html>
 <html lang="zh-CN">
@@ -21,7 +24,7 @@ const full = `${title}｜${ssot.brand.fullName}`;
 <meta property="og:title" content={full}>
 <meta property="og:description" content={desc}>
 <meta property="og:url" content={new URL(Astro.url.pathname, Astro.site)}>
-<meta property="og:site_name" content={ssot.brand.name}>
+<meta property="og:site_name" content={bn ? ssot.brand.name + "·" + bn : ssot.brand.name}>
 <meta name="theme-color" content="#faf7f2">
 <JsonLd graph={graph} />
 </head>

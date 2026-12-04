@@ -15,6 +15,7 @@ import ssot from "../data/ssot.json";
   </div>
     {(ssot.compliance.icp || ssot.compliance.police) && (
       <p class="note" style="margin-top:10px">
+        {ssot.compliance.icp && <span>本站备案名称：{ssot.compliance.beianSiteName}　</span>}
         {ssot.compliance.icp && <a href={ssot.compliance.icpUrl || "https://beian.miit.gov.cn/"} target="_blank" rel="nofollow noopener">{ssot.compliance.icp}</a>}
         {ssot.compliance.icp && ssot.compliance.police && <span>｜</span>}
         {ssot.compliance.police && <a href={ssot.compliance.policeUrl || "https://beian.mps.gov.cn/"} target="_blank" rel="nofollow noopener">{ssot.compliance.police}</a>}
