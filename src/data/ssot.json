@@ -7,8 +7,8 @@
     "fullName": "艺豪别墅 · 驻马店自建房",
     "company": "驻马店艺豪建筑工程管理有限公司",
     "ipNickname": "四哥",
-    "tagline": null,
-    "_tagline_status": "待王哥定稿（30字内，含驻马店）"
+    "tagline": "驻马店本地农村自建房主体施工队",
+    "_tagline_status": "2026-12-05 王哥拍板：驻马店本地农村自建房主体施工队（≤30字，含驻马店）"
   },
   "contact": {
     "phone": "15516672177",
@@ -17,8 +17,8 @@
     "_address_status": "待给上线用标准写法（地图三平台认领需逐字一致）"
   },
   "coverage": {
-    "claim": null,
-    "_claim_status": "旧口径「驻马店9县全覆盖」无据，案例只支撑6县",
+    "claim": "驻马店及周边",
+    "_claim_status": "2026-12-05 王哥拍板：改为「驻马店及周边」。旧口径「驻马店9县全覆盖」无据（正阳/泌阳/新蔡零案例），已废。",
     "verifiedCounties": [
       "汝南",
       "西平",
@@ -40,11 +40,11 @@
   },
   "numbers": {
     "years": null,
-    "caseCount": null,
+    "caseCount": 45,
     "pricePerSqm": null,
     "warrantyYears": null,
     "delayPenalty": null,
-    "_status": "caseCount 宣传50/实际48；pricePerSqm 与「不承诺造价」红线冲突；warranty/penalty 需合同依据"
+    "_status": "2026-12-05 王哥拍板 caseCount=45（代码实算口径：施工45/只设计10/待核1）。旧宣传「50套」已废。pricePerSqm 恒 null（不承诺造价红线）；warranty/penalty 需合同依据"
   },
   "structure": [
     "砖混",

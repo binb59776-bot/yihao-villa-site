@@ -5,9 +5,16 @@ const MT={".html":"text/html; charset=utf-8",".png":"image/png",".jpg":"image/jp
 const srv=http.createServer((q,s)=>{
  let u=decodeURIComponent(q.url.split("?")[0]), f=path.join(D,u);
  if(!fs.existsSync(f)||fs.statSync(f).isDirectory()){
-   const c=[f+".html",path.join(f,"index.html")].find(x=>fs.existsSync(x)); f=c||path.join(D,"404.html");
+   const c=[f+".html",path.join(f,"index.html")].find(x=>fs.existsSync(x));
+   if(c){ f=c; }
+   else{
+     // 目标不存在 → 必须回 404，否则下面的「死链 0」恒为真，这个闸门形同虚设
+     const e404=path.join(D,"404.html");
+     s.writeHead(404,{"Content-Type":MT[".html"]});
+     return fs.existsSync(e404)?fs.createReadStream(e404).pipe(s):s.end("404");
+   }
  }
- s.writeHead(fs.existsSync(f)?200:404,{"Content-Type":MT[path.extname(f).toLowerCase()]||"application/octet-stream"});
+ s.writeHead(200,{"Content-Type":MT[path.extname(f).toLowerCase()]||"application/octet-stream"});
  fs.createReadStream(f).pipe(s);
 });
 (async()=>{

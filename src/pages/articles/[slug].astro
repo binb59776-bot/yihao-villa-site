@@ -1,0 +1,26 @@
+---
+import { getCollection, render } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import CtaBar from "../../components/CtaBar.astro";
+export async function getStaticPaths() {
+  return (await getCollection("articles")).map((a) => ({ params: { slug: a.id }, props: { a } }));
+}
+const { a } = Astro.props;
+const { Content } = await render(a);
+const others = (await getCollection("articles")).filter((x) => x.id !== a.id).slice(0, 8);
+const articleLd = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: a.data.title,
+  description: a.data.description || a.data.title,
+  inLanguage: "zh-CN",
+};
+---
+<Base title={a.data.title} desc={a.data.description} graph={[articleLd]} path="/articles">
+  <div class="crumb"><a href="/">首页</a> › <a href="/articles">盖房知识</a> › {a.data.title}</div>
+  <h1>{a.data.title}</h1>
+  {a.data.updated && <p class="note">更新于 {String(a.data.updated).slice(0, 10)}</p>}
+  <div class="article-body"><Content /></div>
+  {others.length > 0 && <section><h2>相关阅读</h2><ul>{others.map((o) => <li><a href={`/articles/${o.id}`}>{o.data.title}</a></li>)}</ul></section>}
+  <CtaBar note="合同、验收表这些细节，微信发你原件" />
+</Base>
