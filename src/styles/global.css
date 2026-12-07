@@ -146,3 +146,6 @@ img{max-width:100%!important;height:auto}
 .scard img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;display:block}
 .scard .sbd{padding:10px 12px;display:flex;align-items:center;gap:8px;justify-content:space-between}
 .scard .rd{display:flex;height:120px;align-items:center;justify-content:center;background:linear-gradient(135deg,#eee7db,#f6f1e8);color:#b3a996;font-size:13px}
+/* 无案例的风格卡：不可点，视觉上与可点的区分开 */
+.scard.sflat{opacity:.72;cursor:default;box-shadow:none}
+.scard.sflat:hover{border-color:var(--rule)}

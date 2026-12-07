@@ -6,29 +6,53 @@ import Base from "../../layouts/Base.astro";
 import CtaBar from "../../components/CtaBar.astro";
 import Img from "../../components/Img.astro";
 import ssot from "../../data/ssot.json";
+import styleImages from "../../data/style-images.json";
 
 const cases = await getCollection("cases", (c) => !c.data.draft);
 const ORDER = ["新中式", "中式合院", "欧式", "简欧", "现代简约", "西班牙"];
-const IMG: Record<string, string> = { "新中式": "/img/styles/xinzhongshi-720.jpg", "简欧": "/img/styles/jianou-720.jpg" };
+const styleImgs: Record<string, string[]> = styleImages as any;
+// 风格示意图：按中文风格名 → 图片路径（与案例详情页同一份映射，避免两处各写一份）
+const IMG: Record<string, string> = Object.fromEntries(
+  Object.entries(slugTable.styles).flatMap(([cn, sl]) => {
+    const arr = styleImgs[sl as string];
+    return arr && arr.length ? [[cn, `/img/${arr[0]}`]] : [];
+  })
+);
 const map = new Map<string, number>();
 for (const x of cases) { const s = (x.data.style || "").trim(); if (s) map.set(s, (map.get(s) || 0) + 1); }
-const rows = [...new Set([...ORDER, ...map.keys()])].filter(Boolean).map((style) => ({
-  style,
-  n: map.get(style) || 0,
-  href: `/styles/${slugTable.styles[style] || "fengge"}`,
-  img: IMG[style],
-})).sort((a, b) => b.n - a.n);
+// 「现代」与「现代简约」在 slug.json 里指向同一个 xiandai，
+// 两个都列会让两张卡指向同一 URL（重复内容）。这里只保留档案里真实出现的写法。
+const ALIAS: Record<string, string> = { "现代简约": "现代" };
+const rows = [...new Set([...ORDER, ...map.keys()])]
+  .filter(Boolean)
+  .map((style) => ({ style: ALIAS[style] || style, n: map.get(style) || 0 }))
+  .filter((r, i, arr) => arr.findIndex((x) => x.style === r.style) === i)   // 去重
+  .map((r) => ({ ...r, slug: slugTable.styles[r.style] || "" }))
+  // 「能做但案例还没整理」的风格（如中式合院）保留在列表里，但不给链接 ——
+  // 它的详情页不存在（[style].astro 只为有案例的风格建页），链过去就是死链。
+  .map((r) => ({ ...r, href: r.slug && r.n > 0 ? `/styles/${r.slug}` : "", img: IMG[r.style] }))
+  .sort((a, b) => b.n - a.n);
 ---
 <Base title="农村自建房外观风格与做法" desc={`驻马店农村自建房常见外观风格：${rows.map((r) => r.style).join("、")}。每种风格已做套数、造价差别和适用宅基地尺寸。`} path="/cases">
   <h1>外观风格怎么选</h1>
   <p class="lead">风格定的是「看着顺眼」，结构形式定的是「住着安心」，两件事要分开谈。下面按我们已经做过的套数排。</p>
   <div class="sgrid">
     {rows.map((r) => (
-      <a class="scard" href={r.href}>
-        {r.img ? <Img src={r.img} alt={`${r.style}农村别墅外观效果图`} width="720" height="540" loading="lazy" />
-               : <span class="rd">效果图待补</span>}
-        <div class="sbd"><b>{r.style}</b>{r.n > 0 ? <span class="tg g">{r.n} 套已做</span> : <span class="tg">案例整理中</span>}</div>
-      </a>))}
+      r.href ? (
+        <a class="scard" href={r.href}>
+          {r.img ? <Img src={r.img} alt={`${r.style}农村别墅外观效果图`} width="1600" height="1200" loading="lazy" />
+                 : <span class="rd">效果图待补</span>}
+          <div class="sbd"><b>{r.style}</b>{r.n > 0 ? <span class="tg g">{r.n} 套已做</span> : <span class="tg">案例整理中</span>}</div>
+        </a>
+      ) : (
+        // 无案例的风格：显示为不可点的说明卡（链过去是死链）
+        <div class="scard sflat" aria-disabled="true">
+          {r.img ? <Img src={r.img} alt={`${r.style}农村别墅外观效果图`} width="1600" height="1200" loading="lazy" />
+                 : <span class="rd">效果图待补</span>}
+          <div class="sbd"><b>{r.style}</b><span class="tg">案例整理中</span></div>
+        </div>
+      )
+    ))}
   </div>
   <div class="disc">注：带「已做」数字的是我们真实做过的；数字为 0 的表示这类风格我们能做，但站上的案例档案还没整理出来，不虚报。</div>
   <CtaBar note={`把你想要的风格图发我，我按你家宅基地尺寸说能不能做、怎么做`} />
