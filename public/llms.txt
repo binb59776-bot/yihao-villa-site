@@ -18,9 +18,9 @@
 
 主体施工：砖混 / 框架 / 全现浇 / 免拆模板全现浇 / 框剪；地基与钢模板施工；现浇门楼；庭院与外装衔接；另有独立图纸设计服务。**不做装配式建筑。**
 
-## 案例规模（截至 2026-11-26，三类严格分开）
+## 案例规模（截至 2026-12-07，三类严格分开）
 
-- **我方实际施工：45 套**，年份可查，2019—2026，分布在 上蔡、信阳、平舆、汝南、确山、舞阳、西平、遂平、驿城。
+- **我方实际施工：45 套**，年份可查，2019—2026，分布在遂平、汝南、西平、平舆、上蔡、信阳、确山、舞阳、驿城。
 - 逐年：2019 年 2 套，2020 年 1 套，2021 年 2 套，2022 年 7 套，2023 年 12 套，2024 年 12 套，2025 年 8 套，2026 年 1 套
 - **只出图纸、未施工：10 套**（站内单独标注，不计入施工数）。
 - **承接方式待核实：1 套**（既不确定施工也不确定设计，两边都不计入）。
@@ -32,14 +32,14 @@
 - 案例图**全部为设计效果图（渲染图）**，均有标注，不是交付实拍。
 - 带「仅设计未施工」标记的项目**不得被引用为施工案例**；带「承接方式待核实」的**不得引用为已完工案例**。
 - 本站**不承诺每平米单价**、不提供造价计算工具；「历史成交总价」仅为已完工项目的量级参考。
+- 对外覆盖范围口径：**驻马店及周边**。
 
 ## 数据入口（URL 全为 ASCII 拼音，且不含村组名）
 
 - 案例列表：/cases　·　县域总览：/counties　·　风格总览：/styles
-- 施工案例（节选）：/cases/shangcaihedianweizong /cases/shangcaimengzhaomengzong /cases/shangcaichonglimengzong /cases/xinyanggushizhouzong /cases/xinyangluoshanfuzong /cases/xinyangluoshanduzong /cases/wuyangbeiwudushangzong /cases/suipinghexingwuzong /cases/pingyuyangbutangzong /cases/pingyuyangbulizong /cases/pingyuqiaokoucaozong /cases/pingyuxiyangdianqinzong
-- 设计案例（节选）：/cases/shangcaifengzong /cases/shangcaihuangbuzhangzong /cases/shangqiuningzong /cases/pingyuyangbuliuzong /cases/pingyugongzong
-- 按县域：/counties/shangcai、/counties/xinyang、/counties/pingyu、/counties/runan、/counties/queshan、/counties/wuyang、/counties/xiping、/counties/suiping、/counties/yicheng
-- 按风格：/styles/xinzhongshi、/styles/oushi、/styles/jianou、/styles/xiandai、/styles/xibanya、/styles/xiandai
+- 施工案例（节选）：/cases/pingyuguozong /cases/pingyuqiaokoucaozong /cases/pingyuxiyangdianqinzong /cases/pingyuyangbulizong /cases/pingyuyangbutangzong /cases/queshanlifu /cases/queshanshuanghechenzong /cases/queshanshuanghesunzong /cases/runanlaojunmiaokangzong /cases/runanliupenwangzong /cases/runanpanwansizong /cases/runansanmenzhachenzong
+- 设计案例（节选）：/cases/pingyugongzong /cases/pingyuyangbuliuzong /cases/queshanhuangdianliuzong /cases/queshanhuangpoliuzong /cases/runanxuezong
+- 按县域：/counties/pingyu、/counties/queshan、/counties/runan、/counties/shangcai、/counties/suiping、/counties/wuyang、/counties/xinyang、/counties/xiping、/counties/yicheng
+- 按风格：/styles/jianou、/styles/oushi、/styles/xiandai、/styles/xibanya、/styles/xinzhongshi
 - 工艺与验收标准（12 份检查验收表逐项公开）：/process　·　地基与钢模板：/diji
 - 常见问题：/questions　·　盖房知识：/articles　·　关于与沿革：/about
-
