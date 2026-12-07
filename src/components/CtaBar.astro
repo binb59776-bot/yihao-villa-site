@@ -3,7 +3,7 @@ import ssot from "../data/ssot.json";
 const { note = "把宅基地的长宽和所在县发我，我给你报个实在价" } = Astro.props;
 ---
 <section class="cta" aria-label="联系方式">
-  <a class="btn wx" href="/contact">加微信 · {ssot.contact.phone}</a>
-  <a class="btn tel" href={`tel:${ssot.contact.phone}`}>直接打电话</a>
-  <span class="small" style="align-self:center">{note}</span>
+  <button class="btn wx" type="button" data-copy={ssot.contact.phone} data-label="加微信 · {ssot.contact.phone}">加微信 · {ssot.contact.phone}</button>
+  <a class="btn tel" href={`tel:${ssot.contact.phone}`} data-tel={ssot.contact.phone}>直接打电话</a>
+  <span class="small cta-note" style="align-self:center">{note}</span>
 </section>

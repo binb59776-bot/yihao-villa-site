@@ -10,16 +10,8 @@ import ssot from "../data/ssot.json";
     <p class="note">手机上长按上方图片可保存二维码，再打开微信「扫一扫 → 从相册选」添加。</p>
   </section>
   <div class="cta">
-    <a class="btn wx" href={`tel:${ssot.contact.phone}`}>一键拨号 {ssot.contact.phone}</a>
-    <button class="btn tel" id="cp" data-phone={ssot.contact.phone}>复制微信号</button>
+    <button class="btn wx" type="button" data-copy={ssot.contact.phone} data-label="复制微信号 {ssot.contact.phone}">复制微信号 {ssot.contact.phone}</button>
+    <a class="btn tel" href={`tel:${ssot.contact.phone}`} data-tel={ssot.contact.phone}>一键拨号 {ssot.contact.phone}</a>
   </div>
-  <p class="note">微信同号。不加微也可以直接打电话。</p>
-  <script is:inline>
-    document.getElementById("cp").onclick = async (e) => {
-      const t = e.target, n = t.dataset.phone;
-      try { await navigator.clipboard.writeText(n); t.textContent = "已复制 " + n; }
-      catch { t.textContent = "长按选中：" + n; }
-      setTimeout(() => (t.textContent = "复制微信号"), 2500);
-    };
-  </script>
+  <p class="note">微信同号，不加微也可以直接打电话。手机微信里点「复制微信号」，再搜这个号加我。</p>
 </Base>

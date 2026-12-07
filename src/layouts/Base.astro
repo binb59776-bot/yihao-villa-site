@@ -25,6 +25,15 @@ const full = bn ? `${title}｜${ssot.brand.name}·${bn}` : `${title}｜${ssot.br
 <meta property="og:description" content={desc}>
 <meta property="og:url" content={new URL(Astro.url.pathname, Astro.site)}>
 <meta property="og:site_name" content={bn ? ssot.brand.name + "·" + bn : ssot.brand.name}>
+<meta property="og:image" content={new URL("/img/og-image.jpg", Astro.site)}>
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content={`${ssot.brand.fullName} · ${ssot.brand.tagline || "农村自建房案例与施工"}`}>
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content={full}>
+<meta name="twitter:description" content={desc}>
+<meta name="twitter:image" content={new URL("/img/og-image.jpg", Astro.site)}>
 <meta name="theme-color" content="#faf7f2">
 <JsonLd graph={graph} />
 </head>
@@ -32,5 +41,77 @@ const full = bn ? `${title}｜${ssot.brand.name}·${bn}` : `${title}｜${ssot.br
 <Header />
 <main class="wrap pad"><slot /></main>
 <Footer />
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script is:inline>
+  // 联系方式交互集中在这里（每页加载一次）：
+  //  1) data-copy  → 一键复制微信号（微信同号），点了立刻复制并反馈
+  //  2) data-tel   → tel: 在手机上调起拨号器；桌面端浏览器无拨号器，
+  //                  所以额外弹提示并复制号码，避免"点了没反应"
+  (function () {
+    var toast = document.getElementById("toast");
+    var timer = null;
+    function say(msg) {
+      if (!toast) return;
+      toast.textContent = msg;
+      toast.classList.add("on");
+      clearTimeout(timer);
+      timer = setTimeout(function () { toast.classList.remove("on"); }, 2600);
+    }
+    function copyText(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        return navigator.clipboard.writeText(text);
+      }
+      return new Promise(function (resolve, reject) {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.left = "-9999px";
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, text.length);
+        var ok = false;
+        try { ok = document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta);
+        ok ? resolve() : reject(new Error("copy failed"));
+      });
+    }
+    function isMobile() {
+      return /Android|iPhone|iPad|iPod|Windows Phone|Mobile/i.test(navigator.userAgent);
+    }
+
+    document.addEventListener("click", function (e) {
+      var btn = e.target.closest ? e.target.closest("[data-copy]") : null;
+      if (btn) {
+        var num = btn.getAttribute("data-copy");
+        var label = btn.getAttribute("data-label") || "加微信";
+        copyText(num).then(function () {
+          // 底部 dock 按钮太窄（约 179px），换文案会撑破布局 → 只弹 toast，
+          // 按钮仅在足够宽时（main 区的 CTA）才改文案
+          if (btn.offsetWidth >= 220) {
+            btn.textContent = "已复制 " + num;
+            setTimeout(function () { btn.textContent = label; }, 2600);
+          }
+          say("微信号 " + num + " 已复制，打开微信「添加朋友 → 搜索」即可");
+        }).catch(function () {
+          say("请手动记录微信号：" + num);
+        });
+        return;
+      }
+
+      var tel = e.target.closest ? e.target.closest("[data-tel]") : null;
+      if (tel && !isMobile()) {
+        // 桌面端没有拨号器，tel: 会毫无反应 —— 明确告诉用户号码是多少
+        var n = tel.getAttribute("data-tel");
+        e.preventDefault();
+        copyText(n).then(function () {
+          say("号码 " + n + " 已复制。手机上请直接拨打，或打开微信加号。");
+        }).catch(function () {
+          say("请拨打：" + n);
+        });
+      }
+    });
+  })();
+</script>
 </body>
 </html>

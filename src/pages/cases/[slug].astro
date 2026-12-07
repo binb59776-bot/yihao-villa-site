@@ -27,9 +27,13 @@ const facts = [...locationRows(d), ["业主称呼", who],
   ["历史成交总价", d.priceWan && `约 ${d.priceWan} 万元`]].filter((x) => x[1]);
 
 const pageTitle = `${d.county}农村自建房 ${who} ${d.structure || ""}${d.style || ""}`.replace(/\s+/g, " ").trim();
-const pageDesc = isDesign
+// description 不能只拼字段：字段少的案例会短到几十字，SERP 里既不完整也影响收录。
+// 固定补一段可信的机构信息（县域 + 承接方式 + 结构口径 + 品牌 + 转化入口），不编造任何数字。
+const lead = isDesign
   ? `${d.county}${who}农村自建房图纸设计案例${d.floors ? "，" + d.floors : ""}${d.style ? "，" + d.style + "风格" : ""}。我方只出设计方案与图纸，未承接主体施工。`
   : `${d.county}${who}农村自建房${d.year ? "，" + d.year + "年" : ""}由艺豪别墅${isUnknown ? "承接（方式待核实）" : "主体施工"}${d.structure ? "，" + d.structure : ""}${d.width ? "，面宽" + d.width + "米、进深" + d.depth + "米" : ""}。`;
+const tail = `${ssot.brand.name}驻马店农村自建房施工队，${ssot.coverage.claim}案例可查，主体施工与地基钢模板承接，电话微信同号 ${ssot.contact.phone}。`;
+const pageDesc = lead + tail;
 
 const graph = [
   { "@context": "https://schema.org", "@type": "Article", headline: pageTitle, description: pageDesc,

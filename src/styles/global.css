@@ -8,6 +8,8 @@
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.75 "PingFang SC","Microsoft YaHei",system-ui,sans-serif}
 a{color:inherit;text-decoration:none}
+/* 键盘可见焦点：全站统一。鼠标点击不显示，键盘 Tab 才显示 */
+a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--wall);outline-offset:2px;border-radius:4px}
 img{max-width:100%;display:block}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 16px}
 h1,h2,h3{font-weight:700;line-height:1.3;margin:0 0 .5em}
@@ -39,7 +41,11 @@ nav a.on{border-color:var(--gold);font-weight:600}
 table{width:100%;border-collapse:collapse;background:var(--card);font-size:14.5px;margin:14px 0}
 th,td{border-bottom:1px solid var(--rule);padding:10px 11px;text-align:left}
 th{background:#f5f0e8;font-weight:600;white-space:nowrap}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:13px 20px;border-radius:var(--r);font-weight:700;font-size:16px;border:1px solid transparent}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:13px 20px;border-radius:var(--r);font-weight:700;font-size:16px;border:1px solid transparent;font-family:inherit;line-height:1.4;cursor:pointer;text-align:center;-webkit-tap-highlight-color:rgba(94,111,79,.15);touch-action:manipulation}
+.btn:hover{filter:brightness(.97)}
+.btn:active{transform:translateY(1px)}
+.btn:focus-visible{outline:2px solid var(--wall);outline-offset:2px}
+.dock .btn:focus-visible,.hd .tel:focus-visible{outline:2px solid var(--wall);outline-offset:2px}
 .btn.wx{background:var(--wx);color:#fff}
 .btn.tel{background:var(--card);color:var(--wall);border-color:var(--wall)}
 .btn.gold{background:var(--gold);color:#fff}
@@ -113,6 +119,23 @@ img{max-width:100%!important;height:auto}
 
 .cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:12px;margin:14px 0}
 .citem{background:#fff;border:1px solid var(--rule);border-radius:var(--r);padding:12px 13px;box-shadow:var(--sh);min-width:0}
+
+/* 联系方式反馈条：加微信/打电话点了有明确回应，不再"点了没反应" */
+.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,12px);z-index:60;
+  max-width:min(92vw,420px);padding:12px 18px;border-radius:999px;
+  background:rgba(26,26,26,.94);color:#fff;font-size:14.5px;line-height:1.5;text-align:center;
+  box-shadow:0 8px 28px rgba(0,0,0,.22);opacity:0;pointer-events:none;
+  transition:opacity .22s ease,transform .22s ease}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+/* 桌面端无底部 dock，贴近底部即可 */
+@media(min-width:760px){.toast{bottom:28px}}
+/* 移动端底部 dock 高度约 67px，toast 必须在其上方 */
+@media(max-width:759px){.toast{bottom:calc(78px + env(safe-area-inset-bottom,0px))}}
+@media (prefers-reduced-motion: reduce){.toast{transition:none}}
+
+/* CTA 提示语：不要挤在按钮中间 */
+.cta-note{flex-basis:100%;line-height:1.5}
+@media(min-width:560px){.cta-note{flex-basis:auto;margin-left:4px}}
 .citem:hover{border-color:var(--gold)}
 .cname{display:flex;align-items:baseline;justify-content:space-between;font-weight:700;font-size:16px}
 .cnum{font-size:13px;color:var(--wall);font-variant-numeric:tabular-nums}
