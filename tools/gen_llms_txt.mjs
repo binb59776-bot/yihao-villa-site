@@ -92,7 +92,17 @@ L.push(`主体施工：${ssot.structure.join(" / ")}；地基与钢模板施工�
 L.push("");
 L.push(`## 案例规模（截至 ${new Date().toISOString().slice(0, 10)}，三类严格分开）`);
 L.push("");
-L.push(`- **我方实际施工：${builds.length} 套**，年份可查，${years.length ? years[0][0] + "—" + years[years.length - 1][0] : ""}，分布在${counties.map(([c]) => c).join("、")}。`);
+// 县域分三类表述：驻马店辖县 / 驻马店市区 / 周边地市 —— 平铺会把「市区」和「周边」混成一样
+const ZMD_COUNTIES = ["汝南", "确山", "西平", "上蔡", "平舆", "遂平", "正阳", "泌阳", "新蔡"];
+const localC = counties.map(([c]) => c).filter((c) => ZMD_COUNTIES.includes(c));
+const urbanC = counties.map(([c]) => c).filter((c) => c === "驿城");
+const nearC = counties.map(([c]) => c).filter((c) => !ZMD_COUNTIES.includes(c) && c !== "驿城");
+const scopeTxt = [
+  localC.length ? `驻马店${localC.join("、")}` : "",
+  urbanC.length ? `驻马店市区${urbanC.join("、")}` : "",
+  nearC.length ? `周边地市${nearC.join("、")}` : "",
+].filter(Boolean).join("、");
+L.push(`- **我方实际施工：${builds.length} 套**，年份可查，${years.length ? years[0][0] + "—" + years[years.length - 1][0] : ""}，分布在${scopeTxt}。`);
 L.push(`- 逐年：${years.map(([y, n]) => `${y} 年 ${n} 套`).join("，")}`);
 L.push(`- **只出图纸、未施工：${designs.length} 套**（站内单独标注，不计入施工数）。`);
 L.push(`- **承接方式待核实：${unknowns.length} 套**（既不确定施工也不确定设计，两边都不计入）。`);

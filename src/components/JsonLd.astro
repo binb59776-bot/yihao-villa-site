@@ -13,7 +13,7 @@ const { graph } = Astro.props;
   "url": Astro.site?.toString(),
   "telephone": ssot.contact.phone,
   "slogan": ssot.brand.fullName,
-  "areaServed": (ssot.coverage.verifiedCounties||[]).map(c=>({"@type":"AdministrativeArea","name":c})),
+  "areaServed": [...(ssot.coverage.verifiedCounties||[]), ...(ssot.coverage.urbanDistricts||[])].map(c=>({"@type":"AdministrativeArea","name":c})),
   "knowsAbout": ssot.structure,
   "description": "驻马店本地农村自建房主体施工与地基施工，艺豪别墅。"
 })} />

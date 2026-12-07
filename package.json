@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "node tools/gen_case_slug.mjs && node tools/sync-ssot.mjs && node tools/check_casecount.cjs && node tools/gen_llms_txt.mjs && astro build && node tools/check_sensitive.cjs dist && node tools/check_truthful.cjs dist && node tools/check_disclosure.cjs dist && node tools/check_llms.cjs dist",
+    "build": "node tools/gen_case_slug.mjs && node tools/gen_counties.cjs && node tools/sync-ssot.mjs && node tools/check_casecount.cjs && node tools/gen_llms_txt.mjs && astro build && node tools/check_sensitive.cjs dist && node tools/check_truthful.cjs dist && node tools/check_disclosure.cjs dist && node tools/check_llms.cjs dist",
     "preview": "astro preview",
     "check": "astro check"
   },

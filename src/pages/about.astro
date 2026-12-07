@@ -11,7 +11,7 @@ import ssot from "../data/ssot.json";
     <tr><th>品牌</th><td>{ssot.brand.name}（对外口径：{ssot.brand.fullName}）</td></tr>
     <tr><th>工商主体</th><td>{ssot.brand.company}</td></tr>
     <tr><th>做什么</th><td>驻马店农村自建房主体施工、地基与钢模板施工、现浇门楼。结构形式：{ssot.structure.join(" / ")}</td></tr>
-    <tr><th>案例所在县</th><td>{ssot.coverage.verifiedCounties.join("、")}；另在{ssot.coverage.outsideCities.join("、")}有过案例</td></tr>
+    <tr><th>案例所在县</th><td>{[...ssot.coverage.verifiedCounties, ...(ssot.coverage.urbanDistricts || [])].join("、")}（含驻马店驿城区）；另在{ssot.coverage.outsideCities.join("、")}有过案例</td></tr>
     <tr><th>联系方式</th><td>{ssot.contact.phone}（微信同号）</td></tr>
   </table>
 

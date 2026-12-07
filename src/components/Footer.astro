@@ -5,7 +5,7 @@ import ssot from "../data/ssot.json";
   <div class="wrap">
     <p style="margin:0 0 6px"><b>{ssot.brand.name}</b>｜{ssot.brand.fullName}｜{ssot.brand.company}</p>
     <p class="small" style="margin:0 0 10px">
-      驻马店农村自建房 · 主体施工（{ssot.structure.join(" / ")}）· 已证实案例县域：{ssot.coverage.verifiedCounties.join("、")}
+      驻马店农村自建房 · 主体施工（{ssot.structure.join(" / ")}）· 已证实案例县域：{[...ssot.coverage.verifiedCounties, ...(ssot.coverage.urbanDistricts || [])].join("、")}
     </p>
     <p class="small" style="margin:0">
       电话微信同号 <a href={`tel:${ssot.contact.phone}`} style="color:var(--wall);font-weight:700">{ssot.contact.phone}</a>
