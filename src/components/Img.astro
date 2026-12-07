@@ -1,0 +1,30 @@
+---
+// src/components/Img.astro — 图片统一输出 <picture>：WebP 优先 + 原格式兜底
+// 为什么：站点跑在 3Mbps 带宽的机器上，图片是首屏主要瓶颈（实测图片 1.6MB）。
+// WebP 比 jpg 省约 46%，老浏览器回退到 jpg。
+interface Props {
+  src: string;              // 形如 "/img/styles/xinzhongshi.jpg" 或 "styles/xinzhongshi.jpg"
+  alt: string;
+  width?: number;
+  height?: number;
+  loading?: "lazy" | "eager";
+  fetchpriority?: "high" | "low" | "auto";
+  class?: string;
+  style?: string;
+}
+const { src, alt, width, height, loading = "lazy", fetchpriority = "auto", class: cls, style } = Astro.props;
+// public/img 下的文件统一去掉前导 /img/ 再算 webp 路径
+const rel = src.replace(/^\/?img\//, "").replace(/^\//, "");
+const webp = rel.replace(/\.jpg$/, ".webp");
+const hasWebp = !src.includes("wechat-qr") && !src.includes("logo");
+---
+{hasWebp ? (
+  <picture>
+    <source srcset={`/img/${webp}`} type="image/webp" />
+    <img src={src.startsWith("/") ? src : `/img/${rel}`} alt={alt} width={width} height={height}
+      loading={loading} fetchpriority={fetchpriority} class={cls} style={style} decoding="async" />
+  </picture>
+) : (
+  <img src={src.startsWith("/") ? src : `/img/${rel}`} alt={alt} width={width} height={height}
+    loading={loading} fetchpriority={fetchpriority} class={cls} style={style} decoding="async" />
+)}

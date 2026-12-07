@@ -4,6 +4,7 @@ import { caseSlug } from "../../lib/caseSlug";
 import { displayName, townOf } from "../../lib/place";
 import Base from "../../layouts/Base.astro";
 import CtaBar from "../../components/CtaBar.astro";
+import Img from "../../components/Img.astro";
 import ssot from "../../data/ssot.json";
 import slug from "../../data/slug.json";
 const rev = Object.fromEntries(Object.entries(slug.counties).map(([cn, py]) => [py, cn]));
@@ -28,7 +29,7 @@ const styles = [...new Set(all.map((c) => c.data.style).filter(Boolean))];
   <div class="grid">
     {all.map((c) => (
       <a class="case" href={`/cases/${caseSlug(c.id)}`}>
-        <div class="ph">{c.data.photos?.[0] ? <img src={`/img/${c.data.photos[0].replace(".jpg", "-720.jpg")}`} alt={`${cn}${displayName(c.data)}农村别墅效果图`} width="720" height="540" loading="lazy" /> : <span class="rd">效果图</span>}</div>
+        <div class="ph">{c.data.photos?.[0] ? <Img src={`/img/${c.data.photos[0].replace(".jpg", "-720.jpg")}`} alt={`${cn}${displayName(c.data)}农村别墅效果图`} width="720" height="540" loading="lazy" /> : <span class="rd">效果图</span>}</div>
         <div class="bd"><div class="t">{displayName(c.data)}</div>
           <div class="tags">{c.data.structure && <span class="tg g">{c.data.structure}</span>}{c.data.style && <span class="tg">{c.data.style}</span>}</div></div>
       </a>))}

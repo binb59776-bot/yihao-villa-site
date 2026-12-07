@@ -5,6 +5,7 @@ import { displayName } from "../../lib/place";
 import slugTable from "../../data/slug.json";
 import Base from "../../layouts/Base.astro";
 import CtaBar from "../../components/CtaBar.astro";
+import Img from "../../components/Img.astro";
 const all = await getCollection("cases", (c) => !c.data.draft);
 // 完整 = 有图，或「面宽+进深+结构」三项齐；否则只算「档案在册」
 const isDesign = (c) => c.data.kind === "design";
@@ -26,7 +27,7 @@ const counties = [...new Set(all.map((c) => c.data.county))];
   <div class="grid">
     {full.map((c) => (
       <a class="case" href={`/cases/${caseSlug(c.id)}`}>
-        <div class="ph">{c.data.photos?.[0] ? <img src={`/img/${c.data.photos[0].replace(".jpg", "-720.jpg")}`} alt={`${c.data.county}${displayName(c.data)}农村别墅设计效果图`} width="720" height="540" loading="lazy" /> : <span class="rd">效果图</span>}</div>
+        <div class="ph">{c.data.photos?.[0] ? <Img src={`/img/${c.data.photos[0].replace(".jpg", "-720.jpg")}`} alt={`${c.data.county}${displayName(c.data)}农村别墅设计效果图`} width="720" height="540" loading="lazy" /> : <span class="rd">效果图</span>}</div>
         <div class="bd"><div class="t">{c.data.county}｜{displayName(c.data)}</div>
           <div class="tags">{c.data.year && <span class="tg">{c.data.year}年</span>}{c.data.structure && <span class="tg g">{c.data.structure}</span>}{c.data.style && <span class="tg">{c.data.style}</span>}{c.data.width && <span class="tg">面宽{c.data.width}m</span>}</div>
         </div>

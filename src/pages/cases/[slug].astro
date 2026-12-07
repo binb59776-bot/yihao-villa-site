@@ -2,11 +2,15 @@
 import { render, getCollection } from "astro:content";
 import Base from "../../layouts/Base.astro";
 import CtaBar from "../../components/CtaBar.astro";
+import Img from "../../components/Img.astro";
 import ssot from "../../data/ssot.json";
 import { caseSlug } from "../../lib/caseSlug";
 import { displayName, placeLine, locationRows, townOf, disclosureLevel } from "../../lib/place";
 import slugMapJson from "../../data/slug.json";
+import styleImages from "../../data/style-images.json";
 const slugMap: Record<string, string> = (slugMapJson as any).counties;
+const styleSlugMap: Record<string, string> = (slugMapJson as any).styles;
+const styleImgs: Record<string, string[]> = styleImages as any;
 export async function getStaticPaths() {
   const all = await getCollection("cases", (c) => !c.data.draft);
   return all.map((c) => ({ params: { slug: caseSlug(c.id) }, props: { c } }));
@@ -50,6 +54,13 @@ const introBits = [
   d.style && `${d.style}风格`,
 ].filter(Boolean).join("，");
 const dimTxt = d.width && d.depth ? `宅基地面宽 ${d.width} 米、进深 ${d.depth} 米。` : "";
+// 同风格示意图：本户没有专属效果图时，用同风格的渲染图占位。
+// 关键：必须标明「同风格示意，非本户」，否则等于拿别人的房子冒充本户 —— 那是虚假宣传。
+const styleSlug = d.style ? styleSlugMap[d.style] || "" : "";
+const hasOwnPhoto = (d.photos?.length ?? 0) > 0;
+const stylePlaceholder = !hasOwnPhoto && styleSlug && (styleImgs[styleSlug]?.length ?? 0) > 0
+  ? styleImgs[styleSlug]
+  : [];
 ---
 <Base title={pageTitle} desc={pageDesc} path="/cases" graph={graph}>
   <div class="crumb"><a href="/">首页</a> › <a href="/cases">案例</a> › <a href={`/counties/${slugMap[d.county] || "runan"}`}>{where || d.county}</a></div>
@@ -74,8 +85,16 @@ const dimTxt = d.width && d.depth ? `宅基地面宽 ${d.width} 米、进深 ${d
   {d.photos?.length > 0 && (
     <section>
       <h2>{d.photoKind === "real" ? "施工与完工照片" : "设计效果图"}</h2>
-      <div class="grid">{d.photos.map((p, i) => <figure style="margin:0"><img src={`/img/${p}`} alt={`${d.county}${who}农村自建房${d.photoKind === "real" ? "完工实拍" : "设计效果图"}${i === 0 ? "正面" : "侧面"}`} loading="lazy" width="1400" height="1050" style="width:100%;height:auto" /></figure>)}</div>
+      <div class="grid">{d.photos.map((p, i) => <figure style="margin:0"><Img src={`/img/${p}`} alt={`${d.county}${who}农村自建房${d.photoKind === "real" ? "完工实拍" : "设计效果图"}${i === 0 ? "正面" : "侧面"}`} loading="lazy" width="1400" height="1050" style="width:100%;height:auto" /></figure>)}</div>
       {d.photoKind === "real" ? <p class="note">本公司施工实拍，人脸、门牌、车牌已脱敏。</p> : <p class="note">以上为设计效果图（渲染图），不是这一户的交付实拍。{isDesign ? "这是我们出的方案图，该户主体施工不由我们完成。" : "想看真实完工照片和在建工地，加微信 " + ssot.contact.phone + "。"}</p>}
+    </section>
+  )}
+
+  {stylePlaceholder.length > 0 && (
+    <section>
+      <h2>{d.style}风格示意图</h2>
+      <div class="grid">{stylePlaceholder.map((p, i) => <figure style="margin:0"><Img src={`/img/${p}`} alt={`${d.style}风格农村自建房设计效果图（示意图，非本户）`} loading="lazy" width="1600" height="1200" style="width:100%;height:auto" /></figure>)}</div>
+      <p class="note">以上是我们做的<b>{d.style}风格</b>渲染图，用来让你看出这类外形的做法与比例，<b>不是这一户的实际方案图</b>。这一户自己的图纸、尺寸和施工过程，加微信 {ssot.contact.phone} 我发给你。</p>
     </section>
   )}
 

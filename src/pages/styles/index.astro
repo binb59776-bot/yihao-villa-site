@@ -4,6 +4,7 @@ import { getCollection } from "astro:content";
 import slugTable from "../../data/slug.json";
 import Base from "../../layouts/Base.astro";
 import CtaBar from "../../components/CtaBar.astro";
+import Img from "../../components/Img.astro";
 import ssot from "../../data/ssot.json";
 
 const cases = await getCollection("cases", (c) => !c.data.draft);
@@ -24,7 +25,7 @@ const rows = [...new Set([...ORDER, ...map.keys()])].filter(Boolean).map((style)
   <div class="sgrid">
     {rows.map((r) => (
       <a class="scard" href={r.href}>
-        {r.img ? <img src={r.img} alt={`${r.style}农村别墅外观效果图`} width="720" height="540" loading="lazy" />
+        {r.img ? <Img src={r.img} alt={`${r.style}农村别墅外观效果图`} width="720" height="540" loading="lazy" />
                : <span class="rd">效果图待补</span>}
         <div class="sbd"><b>{r.style}</b>{r.n > 0 ? <span class="tg g">{r.n} 套已做</span> : <span class="tg">案例整理中</span>}</div>
       </a>))}

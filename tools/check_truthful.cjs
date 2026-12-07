@@ -51,6 +51,9 @@ for (const f of FILES) {
   // 案例页有图就必须标注图片性质
   if (/^cases\//.test(rel) && /<img \/?>|<img[^>]*src="\/img\/cases\//.test(raw) && !/效果图|实拍/.test(txt))
     bad.push([rel, "案例图缺性质标注", ""]);
+  // 用同风格示意图占位时，必须写明「非本户」——否则等于拿别人的房子冒充本户
+  if (/^cases\//.test(rel) && /src="\/img\/styles\//.test(raw) && !/非本户|不是这一户|同风格示意/.test(txt))
+    bad.push([rel, "同风格示意图缺「非本户」标注", ""]);
 }
 // URL 必须全 ASCII
 const nonAscii = FILES.map((f) => path.relative(D, f).replace(/\\/g, "/")).filter((r) => /[^\x00-\x7f]/.test(r));
