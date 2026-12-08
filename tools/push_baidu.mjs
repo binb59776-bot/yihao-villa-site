@@ -24,12 +24,12 @@ console.log(`待推送 URL: ${unique.length} 条（站点 ${SITE}）`);
 
 if (!TOKEN) {
   console.log("\n未设置 BAIDU_TOKEN，只打印清单。");
-  console.log("获取方式：百度站长平台 → 普通收录 → 主动推送 → 推送地址（形如 https://data.zz.baidu.com/urls?site=xxx&token=yyy）");
+  console.log("获取方式：百度站长平台 → 普通收录 → 主动推送 → 推送地址（形如 http://data.zz.baidu.com/urls?site=xxx&token=yyy）");
   console.log("推送命令： BAIDU_TOKEN=yyy node tools/push_baidu.mjs");
   process.exit(0);
 }
 
-const API = `https://data.zz.baidu.com/urls?site=${encodeURIComponent(SITE)}&token=${encodeURI_TOKEN}`;
+const API = `http://data.zz.baidu.com/urls?site=${encodeURIComponent(SITE)}&token=${TOKEN}`;
 const res = await fetch(API, {
   method: "POST",
   headers: { "Content-Type": "text/plain" },
