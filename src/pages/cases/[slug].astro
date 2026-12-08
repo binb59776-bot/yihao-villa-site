@@ -61,6 +61,11 @@ const hasOwnPhoto = (d.photos?.length ?? 0) > 0;
 const stylePlaceholder = !hasOwnPhoto && styleSlug && (styleImgs[styleSlug]?.length ?? 0) > 0
   ? styleImgs[styleSlug]
   : [];
+// 档案里连风格都没记的案例（9 套）：用通用图占位，并写明「风格待核实」——
+// 不猜它是什么风格（FATAL-002：数据缺失不能编），但也不能让页面光秃秃没图。
+const genericPlaceholder = !hasOwnPhoto && !styleSlug && (styleImgs["xinzhongshi"]?.length ?? 0) > 0
+  ? [styleImgs["xinzhongshi"][0]]
+  : [];
 ---
 <Base title={pageTitle} desc={pageDesc} path="/cases" graph={graph}>
   <div class="crumb"><a href="/">首页</a> › <a href="/cases">案例</a> › <a href={`/counties/${slugMap[d.county] || "runan"}`}>{where || d.county}</a></div>
@@ -95,6 +100,14 @@ const stylePlaceholder = !hasOwnPhoto && styleSlug && (styleImgs[styleSlug]?.len
       <h2>{d.style}风格示意图</h2>
       <div class="grid">{stylePlaceholder.map((p, i) => <figure style="margin:0"><Img src={`/img/${p}`} alt={`${d.style}风格农村自建房设计效果图（示意图，非本户）`} loading="lazy" width="1600" height="1200" style="width:100%;height:auto" /></figure>)}</div>
       <p class="note">以上是我们做的<b>{d.style}风格</b>渲染图，用来让你看出这类外形的做法与比例，<b>不是这一户的实际方案图</b>。这一户自己的图纸、尺寸和施工过程，加微信 {ssot.contact.phone} 我发给你。</p>
+    </section>
+  )}
+
+  {genericPlaceholder.length > 0 && (
+    <section>
+      <h2>外观示意图</h2>
+      <div class="grid">{genericPlaceholder.map((p, i) => <figure style="margin:0"><Img src={`/img/${p}`} alt="农村自建房外观设计效果图（通用示意图，非本户）" loading="lazy" width="1600" height="1200" style="width:100%;height:auto" /></figure>)}</div>
+      <p class="note">这一户在《施工案例》档案里<b>没记外观风格</b>，我们不乱标。上面是我们常做的新中式渲染图，<b>不是这一户的实际方案图</b>。这一户自己的图纸、尺寸和施工过程，加微信 {ssot.contact.phone} 我发给你。</p>
     </section>
   )}
 

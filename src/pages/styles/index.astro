@@ -23,10 +23,17 @@ for (const x of cases) { const s = (x.data.style || "").trim(); if (s) map.set(s
 // 「现代」与「现代简约」在 slug.json 里指向同一个 xiandai，
 // 两个都列会让两张卡指向同一 URL（重复内容）。这里只保留档案里真实出现的写法。
 const ALIAS: Record<string, string> = { "现代简约": "现代" };
+// 别名归一后要合并计数：档案里写"现代"或"现代简约"的都算到"现代"头上
+const merged = new Map<string, number>();
+for (const [s, n] of map) {
+  const k = ALIAS[s] || s;
+  merged.set(k, (merged.get(k) || 0) + n);
+}
 const rows = [...new Set([...ORDER, ...map.keys()])]
   .filter(Boolean)
-  .map((style) => ({ style: ALIAS[style] || style, n: map.get(style) || 0 }))
-  .filter((r, i, arr) => arr.findIndex((x) => x.style === r.style) === i)   // 去重
+  .map((style) => ALIAS[style] || style)
+  .filter((s, i, arr) => arr.findIndex((x) => x === s) === i)   // 去重
+  .map((style) => ({ style, n: merged.get(style) || 0 }))
   .map((r) => ({ ...r, slug: slugTable.styles[r.style] || "" }))
   // 「能做但案例还没整理」的风格（如中式合院）保留在列表里，但不给链接 ——
   // 它的详情页不存在（[style].astro 只为有案例的风格建页），链过去就是死链。
