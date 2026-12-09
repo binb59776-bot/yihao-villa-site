@@ -6,3 +6,6 @@ dist
 .env.local
 _shot_*.png
 预览截图/
+
+# 临时/本机专用脚本，不进公开仓库
+push_curl.sh
