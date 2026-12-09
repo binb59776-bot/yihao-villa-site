@@ -19,12 +19,26 @@ h1{font-size:30px}h2{font-size:22px;margin-top:2.2em}h3{font-size:17px}
 .hd{position:sticky;top:0;z-index:20;background:rgba(250,247,242,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--rule)}
 .hd .row{display:flex;align-items:center;gap:14px;height:56px}
 .logo{font-weight:800;font-size:17px;white-space:nowrap}.logo b{color:var(--wall)}
+.logo img{width:26px;height:26px;object-fit:contain;display:inline-block;vertical-align:-6px}
 nav{display:flex;gap:16px;font-size:15px;overflow-x:auto;scrollbar-width:none}
 nav::-webkit-scrollbar{display:none}
 nav a{white-space:nowrap;padding:4px 0;border-bottom:2px solid transparent}
 nav a:hover{border-color:var(--gold)}
 nav a.on{border-color:var(--gold);font-weight:600}
 .hd .tel{margin-left:auto;font-size:14px;color:var(--wall);font-weight:700;white-space:nowrap}
+/* 手机端：7 个导航项横向排不下（实测内容宽 411px / 可见仅 167px），
+   县域客户在手机上根本找不到「工艺与验收」「盖房知识」「关于艺豪」。
+   改成两行网格铺开，全部入口可见可点。 */
+@media (max-width:759px){
+  .hd{position:static}
+  .hd .row{height:auto;flex-wrap:wrap;padding:8px 0 0;gap:0}
+  .hd .row>nav{order:3;width:100%;display:grid;grid-template-columns:repeat(4,1fr);gap:0;overflow:visible;font-size:14px}
+  .hd .row>nav a{padding:7px 0;text-align:center;border-bottom:1px solid var(--rule)}
+  .hd .row>nav a.on{border-bottom-color:var(--gold)}
+  .hd .tel{margin-left:auto;font-size:14px}
+  .hd .logo{flex:0 0 auto}
+  main.wrap.pad{padding-top:12px}
+}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:14px;margin:18px 0}
 .case{background:var(--card);border:1px solid var(--rule);border-radius:var(--r);overflow:hidden;box-shadow:var(--sh)}
 .case .ph{aspect-ratio:4/3;background:linear-gradient(135deg,#eee7db,#f6f1e8);display:flex;align-items:center;justify-content:center;color:#b3a996;font-size:13px}
