@@ -17,7 +17,7 @@ const drafts = (await getCollection("cases", () => true)).length;
 <Base title="驻马店农村自建房 · 案例与施工" desc={`艺豪别墅，驻马店本地农村自建房主体施工。转型前建过西平六中、上蔡北大公学、新郑第二人民医院病房楼等学校医院工程；2019 年至今按年可查的农村自建房交付。已证实案例县域：${[...ssot.coverage.verifiedCounties, ...(ssot.coverage.urbanDistricts || [])].join("、")}。`} path="/">
   <div class="hero">
     <div class="htxt">
-      <h1>驻马店农村自建房，<br>{ssot.brand.name}把主体做扎实</h1><!-- e2e-test -->
+      <h1>驻马店农村自建房，<br>{ssot.brand.name}把主体做扎实</h1>
       <p class="lead">{ssot.brand.tagline}——{ssot.numbers.caseCount} 套实打实的自有施工案例，{ssot.coverage.claim}逐年可查。先说一件实在话：我们不是只会盖农村房子。做自建房之前，西平六中的教学楼、上蔡北大公学的食堂、新郑第二人民医院的病房楼，主体都是我们盖的。</p>
       <p class="hsub">宅基地在哪个县、面宽进深多少米？发我微信，我上门量房，出方案和分项清单报价。</p>
       <CtaBar />
