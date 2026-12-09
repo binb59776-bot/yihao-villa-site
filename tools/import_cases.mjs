@@ -2,7 +2,7 @@
 // 只读源目录。默认全部 draft:true（未认领照片不发布）。打印可疑字段清单。
 import fs from "node:fs";
 import path from "node:path";
-const SRC = "E:/code/_OB/3-输出/别墅与地基-双网站/cases/md";
+const SRC = "E:/code/_OB/3-输出/别墅艺豪-官网/_继承自旧项目/旧双网站归档/案例底稿";
 const OUT = "E:/code/yihao-villa-site/src/content/cases";
 fs.mkdirSync(OUT, { recursive: true });
 const pick = (t, k) => { const m = t.match(new RegExp("\\*\\*" + k + "\\*\\*：(.*)")); return m ? m[1].trim() : ""; };

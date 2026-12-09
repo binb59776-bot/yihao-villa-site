@@ -5,7 +5,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { chromium } from "file:///E:/code/_OB/3-输出/别墅与地基-双网站/prod-v1/node_modules/playwright/index.mjs";
+import { chromium } from "playwright";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const OUT_DIR = path.join(ROOT, "..", "_OB", "3-输出", "别墅艺豪-官网", "tools", "微信转发图");

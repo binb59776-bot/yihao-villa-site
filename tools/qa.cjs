@@ -1,5 +1,5 @@
 const path=require("path"),fs=require("fs");
-const {chromium}=require("E:/code/_OB/3-输出/别墅与地基-双网站/prod-v1/node_modules/playwright");
+const {chromium}=require("playwright");
 const DIST=path.resolve("dist");
 const pages=[...fs.readdirSync(DIST,{recursive:true})].filter(f=>String(f).endsWith(".html")).map(f=>String(f));
 (async()=>{
