@@ -1,0 +1,20 @@
+---
+// src/components/CaseList.astro — 没有配图的案例走文字清单，不占卡片位
+import { caseSlug } from "../lib/caseSlug";
+import { displayName } from "../lib/place";
+interface Props { items: any[]; showCounty?: boolean }
+const { items, showCounty = true } = Astro.props;
+---
+<ul class="slimlist">
+  {items.map((c) => (
+    <li><a href={`/cases/${caseSlug(c.id)}/`}>
+      {c.data.year ? <span class="sy">{c.data.year}</span> : <span class="sy sy0">待核</span>}
+      <span class="sn">{showCounty && `${c.data.county}｜`}{displayName(c.data)}</span>
+      {c.data.floors && <span class="tg">{c.data.floors}</span>}
+      {c.data.structure && <span class="tg g">{c.data.structure}</span>}
+      {c.data.style && <span class="tg">{c.data.style}</span>}
+      {c.data.kind === "design" && <span class="tg d">仅设计</span>}
+      {c.data.kind === "unknown" && <span class="tg d">待核实</span>}
+    </a></li>
+  ))}
+</ul>

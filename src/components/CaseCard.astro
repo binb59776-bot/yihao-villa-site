@@ -1,0 +1,32 @@
+---
+// src/components/CaseCard.astro — 案例卡片（有图案例的唯一写法）
+// 首页、案例列表页已有各自的内联写法；县域页、风格页、案例页相关推荐统一用这一个。
+// 只传有图的案例（cardImage 非空），没有图的走 CaseList 文字清单，不出空卡片。
+import Img from "./Img.astro";
+import { caseSlug } from "../lib/caseSlug";
+import { displayName } from "../lib/place";
+import { cardImage, sitePhotosOf } from "../lib/media";
+interface Props { c: any; showCounty?: boolean }
+const { c, showCounty = true } = Astro.props;
+const d = c.data;
+const img = cardImage(c);
+const kindTag = d.kind === "design" ? "仅设计" : (d.kind === "unknown" ? "待核实" : "");
+---
+{img && (
+  <a class="case" href={`/cases/${caseSlug(c.id)}/`}>
+    <div class="ph">
+      <Img src={img} alt={`${d.county}${displayName(d)}农村自建房设计效果图`} width="720" height="540" loading="lazy" />
+      <span class="phb">{sitePhotosOf(c.id).length > 0 ? "效果图 · 有工地照片" : "效果图"}</span>
+    </div>
+    <div class="bd">
+      <div class="t">{showCounty && `${d.county}｜`}{displayName(d)}</div>
+      <div class="tags">
+        {d.year && <span class="tg">{d.year}年</span>}
+        {d.structure && <span class="tg g">{d.structure}</span>}
+        {d.style && <span class="tg">{d.style}</span>}
+        {d.width && <span class="tg">面宽{d.width}m</span>}
+        {kindTag && <span class="tg d">{kindTag}</span>}
+      </div>
+    </div>
+  </a>
+)}

@@ -8,7 +8,9 @@ import { caseSlug } from "../../lib/caseSlug";
 import { displayName, placeLine, locationRows, townOf, disclosureLevel } from "../../lib/place";
 import slugMapJson from "../../data/slug.json";
 import styleImages from "../../data/style-images.json";
-import { galleryRenders, sitePhotosOf, clipOf } from "../../lib/media";
+import { galleryRenders, sitePhotosOf, clipOf, cardImage } from "../../lib/media";
+import CaseCard from "../../components/CaseCard.astro";
+import CaseList from "../../components/CaseList.astro";
 const slugMap: Record<string, string> = (slugMapJson as any).counties;
 const styleSlugMap: Record<string, string> = (slugMapJson as any).styles;
 const styleImgs: Record<string, string[]> = styleImages as any;
@@ -66,6 +68,24 @@ const graph = [
     { "@type": "ListItem", position: 1, name: "案例", item: String(new URL("/cases/", Astro.site)) },
     { "@type": "ListItem", position: 2, name: where || d.county, item: String(Astro.url.href) }] },
 ];
+// 本户有短视频时，附一份给搜索引擎读的视频信息（时长来自生成清单，不手填）
+if (clip) {
+  graph[0].video = {
+    "@type": "VideoObject", name: `${pageTitle}施工过程短视频`,
+    description: `${d.county}${who}农村自建房施工过程短视频。`,
+    contentUrl: String(new URL(clip.src, Astro.site)), thumbnailUrl: String(new URL(clip.poster, Astro.site)),
+    duration: `PT${Math.round(clip.dur)}S`,
+  };
+}
+// 相关案例：同县、同结构（各取有图的，最多 6 套）；没有有图的就退到文字链接
+const others = (await getCollection("cases", (x) => !x.data.draft)).filter((x) => x.id !== c.id);
+const bySite = (a, b) => (sitePhotosOf(b.id).length > 0 ? 1 : 0) - (sitePhotosOf(a.id).length > 0 ? 1 : 0);
+const pick = (list) => {
+  const imaged = list.filter((x) => !!cardImage(x)).sort(bySite).slice(0, 6);
+  return imaged.length ? imaged : list.slice(0, 8);
+};
+const sameCounty = pick(others.filter((x) => x.data.county === d.county));
+const sameStruct = d.structure ? pick(others.filter((x) => x.data.structure === d.structure && x.data.county !== d.county)) : [];
 const introBits = [
   d.floors && `${d.floors}`,
   d.structure && `${d.structure}结构`,
@@ -149,6 +169,19 @@ const dimTxt = d.width && d.depth ? `宅基地面宽 ${d.width} 米、进深 ${d
     </ul><p class="note">视频同步发布于抖音号「{ssot.brand.fullName}」。站内保留地址，便于长期查证。</p></section>
   )}
   <section><Content /></section>
+  {sameCounty.length > 0 && (
+    <section>
+      <h2>{d.county}的其他案例</h2>
+      {cardImage(sameCounty[0]) ? <div class="grid">{sameCounty.map((x) => <CaseCard c={x} showCounty={false} />)}</div> : <CaseList items={sameCounty} showCounty={false} />}
+      <p class="note"><a href={`/counties/${slugMap[d.county] || "runan"}/`}>看{d.county}全部案例 →</a></p>
+    </section>
+  )}
+  {sameStruct.length > 0 && (
+    <section>
+      <h2>同样是{d.structure}结构的案例</h2>
+      {cardImage(sameStruct[0]) ? <div class="grid">{sameStruct.map((x) => <CaseCard c={x} />)}</div> : <CaseList items={sameStruct} />}
+    </section>
+  )}
   <div class="disc">本页位置写到{disclosureLevel === "village" ? "村组" : (disclosureLevel === "town" ? "镇" : "县")}一级，业主称呼只留姓氏——这是我们对所有案例统一执行的信息口径，你自己的房子将来也一样。</div>
   <CtaBar note={isDesign ? "想看这套图纸的平面图、立面图和同风格已施工的实景，微信发我" : `想看${d.county}在建工地，微信发我，发你定位`} />
 </Base>

@@ -7,6 +7,7 @@ import CtaBar from "../../components/CtaBar.astro";
 import Img from "../../components/Img.astro";
 import ssot from "../../data/ssot.json";
 import styleImages from "../../data/style-images.json";
+import { cardImage } from "../../lib/media";
 
 const cases = await getCollection("cases", (c) => !c.data.draft);
 const ORDER = ["新中式", "中式合院", "欧式", "简欧", "现代简约", "西班牙"];
@@ -29,6 +30,10 @@ for (const [s, n] of map) {
   const k = ALIAS[s] || s;
   merged.set(k, (merged.get(k) || 0) + n);
 }
+const fallback = (style: string): string => {
+  const hit = cases.find((x) => (ALIAS[x.data.style] || x.data.style || "").trim() === style && !!cardImage(x));
+  return hit ? (cardImage(hit) as string) : "";
+};
 const rows = [...new Set([...ORDER, ...map.keys()])]
   .filter(Boolean)
   .map((style) => ALIAS[style] || style)
@@ -37,7 +42,9 @@ const rows = [...new Set([...ORDER, ...map.keys()])]
   .map((r) => ({ ...r, slug: slugTable.styles[r.style] || "" }))
   // 「能做但案例还没整理」的风格（如中式合院）保留在列表里，但不给链接 ——
   // 它的详情页不存在（[style].astro 只为有案例的风格建页），链过去就是死链。
-  .map((r) => ({ ...r, href: r.slug && r.n > 0 ? `/styles/${r.slug}` : "", img: IMG[r.style] }))
+  .map((r) => ({ ...r, href: r.slug && r.n > 0 ? `/styles/${r.slug}/` : "", img: IMG[r.style] }))
+  // 没有风格示意图的风格：有案例就用该风格某一户自己的效果图，不出「效果图待补」空卡
+  .map((r) => ({ ...r, img: r.img || fallback(r.style) }))
   .sort((a, b) => b.n - a.n);
 ---
 <Base title="农村自建房外观风格与做法" desc={`驻马店农村自建房常见外观风格：${rows.map((r) => r.style).join("、")}。每种风格已做套数、造价差别和适用宅基地尺寸。`} path="/cases">
