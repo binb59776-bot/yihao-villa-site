@@ -9,7 +9,7 @@ import ssot from "../data/ssot.json";
     </p>
     <p class="small" style="margin:0">
       电话微信同号 <a href={`tel:${ssot.contact.phone}`} style="color:var(--wall);font-weight:700">{ssot.contact.phone}</a>
-      ｜ <a href="/diji">地基与钢模板</a> ｜ <a href="/about">主体信息</a>
+      ｜ <a href="/diji/">地基与钢模板</a> ｜ <a href="/about/">主体信息</a>
     </p>
     <p class="note" style="margin-top:12px">本站案例图目前均为设计效果图，标注在每张图下方；施工实拍我们只在微信里发，不放到公网上（涉及业主门牌与隐私）。造价要现场量尺寸后按分项清单定，本站不承诺每平米单价。</p>
     {(ssot.compliance.icp || ssot.compliance.police) && (
@@ -20,6 +20,6 @@ import ssot from "../data/ssot.json";
         {ssot.compliance.police && <a href={ssot.compliance.policeUrl || "https://beian.mps.gov.cn/"} target="_blank" rel="nofollow noopener">{ssot.compliance.police}</a>}
       </p>
     )}
-    <p class="note"><a href="/contact">微信二维码</a> · <a href="/counties">县域案例</a> · <a href="/styles">外观风格</a> · <a href="/process">工艺与验收</a> · <a href="/questions">盖房问答</a> · <a href="/about">关于艺豪别墅</a></p>
+    <p class="note"><a href="/contact/">微信二维码</a> · <a href="/counties/">县域案例</a> · <a href="/styles/">外观风格</a> · <a href="/process/">工艺与验收</a> · <a href="/questions/">盖房问答</a> · <a href="/about/">关于艺豪别墅</a></p>
   </div>
 </footer>

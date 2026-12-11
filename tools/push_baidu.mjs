@@ -14,7 +14,8 @@ const urls = [];
 for (const h of htmls) {
   let u = "/" + h.split(path.sep).join("/");
   u = u.replace(/\/index\.html$/, "").replace(/\.html$/, "");
-  const full = SITE + (u === "" ? "/" : u);
+  // 与站内地址格式保持一致：目录页带尾斜杠
+  const full = SITE + (u === "" ? "/" : u + "/");
   if (full.endsWith("/404")) continue;          // 404 不推
   if (full.includes("/contact")) continue;      // contact 已 noindex
   urls.push(full);

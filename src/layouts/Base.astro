@@ -8,6 +8,10 @@ const { title, desc, graph = [], noindex = false, path = "/" } = Astro.props;
 // 工信部/阿里云口径：浏览器标题必须包含备案网站名称，故后置拼上 beianSiteName；
 // 关键词仍前置，不影响 SEO 词序。beianSiteName 为空时退回原格式。
 const bn = (ssot.compliance && ssot.compliance.beianSiteName) || "";
+// 规范链接统一带尾斜杠（与服务器实际地址一致）；根地址本身就是 "/"
+const tidy = (p: string) => (p.endsWith("/") ? p : p + "/");
+const canon = String(new URL(tidy(Astro.url.pathname), Astro.site));
+const tongjiId = (ssot as any).analytics?.baiduTongjiId || "";
 const full = bn ? `${title}｜${ssot.brand.name}·${bn}` : `${title}｜${ssot.brand.fullName}`;
 ---
 <!doctype html>
@@ -18,12 +22,12 @@ const full = bn ? `${title}｜${ssot.brand.name}·${bn}` : `${title}｜${ssot.br
 <title>{full}</title>
 <meta name="description" content={desc}>
 {noindex && <meta name="robots" content="noindex,nofollow">}
-<link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)}>
+<link rel="canonical" href={canon}>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:title" content={full}>
 <meta property="og:description" content={desc}>
-<meta property="og:url" content={new URL(Astro.url.pathname, Astro.site)}>
+<meta property="og:url" content={canon}>
 <meta property="og:site_name" content={bn ? ssot.brand.name + "·" + bn : ssot.brand.name}>
 <meta property="og:image" content={new URL("/img/og-image.jpg", Astro.site)}>
 <meta property="og:image:width" content="1200">
@@ -36,6 +40,8 @@ const full = bn ? `${title}｜${ssot.brand.name}·${bn}` : `${title}｜${ssot.br
 <meta name="twitter:image" content={new URL("/img/og-image.jpg", Astro.site)}>
 <meta name="theme-color" content="#faf7f2">
 <JsonLd graph={graph} />
+{/* 百度统计：ssot.analytics.baiduTongjiId 填了才加载，全站每页一次 */}
+{tongjiId && <script is:inline set:html={`var _hmt=_hmt||[];(function(){var e="hm.baidu.com/hm.js?${tongjiId}";var a=document.createElement("script");a.src="https://"+e;var b=document.getElementsByTagName("script")[0];b.parentNode.insertBefore(a,b)})()`} />}
 </head>
 <body>
 <Header />

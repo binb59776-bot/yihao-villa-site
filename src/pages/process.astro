@@ -1,7 +1,11 @@
 ---
 import Base from "../layouts/Base.astro";
 import CtaBar from "../components/CtaBar.astro";
+import Img from "../components/Img.astro";
 import ssot from "../data/ssot.json";
+import { processPhotos } from "../lib/media";
+// 七道验收节点名称，与下方表格逐行对应
+const NODES = ["基槽验收及垫层隐蔽", "基础隐蔽工程", "主体质量检查", "主体隐蔽验收", "砌体样板验收", "屋面阶段", "外墙与收尾"];
 ---
 <Base title="工艺与验收标准" desc="艺豪别墅的施工工序与验收检查表：基槽验收、隐蔽工程、主体梁柱墙板、砌体样板、屋面防水、外墙真石漆、竣工预验收，逐条签字。">
   <h1>工艺与验收标准</h1>
@@ -18,6 +22,15 @@ import ssot from "../data/ssot.json";
     <tr><td>7</td><td>外墙真石漆 / 竣工预验收</td><td>分格缝顺直、色差、空鼓开裂，以及整栋的收尾项清单</td></tr>
   </table>
   <div class="disc">表格原本在纸质施工档案里。上线展示版前需要王哥确认哪些字段可以公开（涉及业主信息的会全部去掉）。</div>
+
+  <h2>七道验收对应的现场照片</h2>
+  <p class="lead">上面七道验收，每道配一张我们工地的照片。图下写了画面内容和拍摄时间、所在县。</p>
+  <div class="grid pgal">{processPhotos().map((ph, i) => (
+    <figure style="margin:0">
+      <Img src={ph.src} alt={`${NODES[i]}现场照片：${ph.caption}`} loading="lazy" width="720" height="540" style="width:100%;height:auto;border-radius:10px" />
+      <figcaption><b>第{i + 1}道 · {NODES[i]}</b><span class="note">{ph.caption}（{ph.when}）</span></figcaption>
+    </figure>))}</div>
+  <p class="note">照片来自我方施工现场，上传前逐张核过：没有人脸、门牌、车牌。每一户的情况不同，配筋、标号按图纸和现场定。</p>
   <h2>工序怎么排</h2>
   <table>
     <tr><th>阶段</th><th>工作内容</th></tr>

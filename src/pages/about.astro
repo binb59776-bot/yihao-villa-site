@@ -4,9 +4,15 @@ import CtaBar from "../components/CtaBar.astro";
 import PublicWorks from "../components/PublicWorks.astro";
 import Timeline from "../components/Timeline.astro";
 import ssot from "../data/ssot.json";
+import Img from "../components/Img.astro";
 ---
 <Base title="关于艺豪别墅" desc={`${ssot.brand.company}（${ssot.brand.name}），驻马店本地农村自建房与地基主体施工。转型前建过西平六中、上蔡北大公学、新郑第二人民医院病房楼等工程，2019 年起做农村自建房。`} path="/about">
   <h1>关于{ssot.brand.name}</h1>
+  {/* 工地航拍横幅：只取以工地为主体的航拍，画面里没有邻居门牌和人脸 */}
+  <figure class="banner">
+    <Img src="/img/site/about-aerial-1600.jpg" alt="艺豪别墅施工现场航拍：基槽内的砖基础施工" width="1600" height="736" fetchpriority="high" style="width:100%;height:auto;border-radius:12px" />
+    <figcaption class="note">施工现场航拍：基槽内的砖基础施工，工人在槽内作业（2022年11月）</figcaption>
+  </figure>
   <table>
     <tr><th>品牌</th><td>{ssot.brand.name}（对外口径：{ssot.brand.fullName}）</td></tr>
     <tr><th>工商主体</th><td>{ssot.brand.company}</td></tr>
@@ -25,10 +31,11 @@ import ssot from "../data/ssot.json";
   <h2>为什么这个站上的数字看起来很少</h2>
   <p>因为我们只写能拿出证据的东西。照片要真的、尺寸要量过的、验收表要签过字的。做不到这四点的内容，宁可不放。</p>
 
-  <h2>为什么案例图是效果图</h2>
-  <p>农村房子的实景里全是业主家的门牌、院子和人。我们把真实完工照片和在建工地定位留在微信里发，公网上只放设计效果图——这是对业主隐私负责，也是你来了之后我敢带你去现场的原因。</p>
+  <h2>站上放什么照片</h2>
+  <p>案例的配图是每一户自己的设计效果图，另外有一部分户放了<b>施工过程照片</b>：基槽、钢筋、浇筑、砌体这些。每一张上传前都核过，画面里没有人脸、门牌、车牌。</p>
+  <p>完工后的照片、带门牌的院子、在建工地的定位，<b>只在微信里单独发给要看的人</b>。农村房子的实景里全是业主家的门牌、院子和人，这是对业主隐私负责，也是你来了之后我敢带你去现场的原因。</p>
   <h2>我们怎么处理业主的信息</h2>
-  <p>你以后把房子交给我们，你家也不会出现在这个站上。</p>
+  <p>你以后把房子交给我们，你家的门牌、家人和完工后的样子不会出现在这个站上。</p>
   <p>我们对外只写到<b>县和已确认的镇</b>：不写门牌、不写村组、不写业主全名、不写你家具体花了多少钱。真实完工照片和在建工地定位，只在微信里单独发给要看的人。</p>
   <p>不是因为怕同行来抄——是因为<b>谁家房子盖得好、花了多少钱，在村里是会被议论一辈子的事</b>。连这点都替你守住的人，盖房子也不会给你偷工减料。</p>
   <p>所以你在本站看到的案例，都做了三件事：称呼只留姓氏、位置只到镇、价格只给量级。想看某一年、某一个镇具体做过哪几户，加微信，我按你家的位置挑最近的发你。</p>

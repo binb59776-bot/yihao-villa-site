@@ -51,7 +51,7 @@ if (/装配式/.test(txt)) {
 // 所有案例 URL 必须带 /cases/ 前缀
 const caseUrls = [...txt.matchAll(/\/cases\/[a-z0-9-]+/g)].map((m) => m[0]);
 const bare = [...txt.matchAll(/[（、\s]([a-z]+[a-z0-9]{4,})(?=[、\s]|$)/gm)].map((m) => m[1])
-  .filter((s) => !["cases", "counties", "styles", "process", "diji", "questions", "articles", "about", "ncbs", "top", "www"].includes(s));
+  .filter((s) => !["cases", "counties", "styles", "process", "diji", "menlou", "questions", "articles", "about", "ncbs", "top", "www"].includes(s));
 expect(bare.length === 0, `疑似漏掉 /cases/ 前缀的 slug：${bare.slice(0, 5).join(", ")}`);
 
 if (problems.length) {

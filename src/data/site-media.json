@@ -1,0 +1,83 @@
+{
+ "process": [
+  {
+   "src": "process/p1-720.jpg",
+   "caption": "基槽开挖成形",
+   "when": "2022年3月 · 西平"
+  },
+  {
+   "src": "process/p2-720.jpg",
+   "caption": "基础钢筋与模板",
+   "when": "2022年3月 · 西平"
+  },
+  {
+   "src": "process/p3-720.jpg",
+   "caption": "主体结构完成",
+   "when": "2026年10月 · 上蔡"
+  },
+  {
+   "src": "process/p4-720.jpg",
+   "caption": "构造柱钢筋与砌体",
+   "when": "2022年4月 · 西平"
+  },
+  {
+   "src": "process/p5-720.jpg",
+   "caption": "砌体施工",
+   "when": "2022年4月 · 西平"
+  },
+  {
+   "src": "process/p6-720.jpg",
+   "caption": "屋面钢屋架",
+   "when": "2026年10月 · 上蔡"
+  },
+  {
+   "src": "process/p7-720.jpg",
+   "caption": "外墙真石漆与线条",
+   "when": "2026年8月 · 平舆"
+  }
+ ],
+ "menlou": [
+  {
+   "src": "menlou/g1-1200.jpg",
+   "thumb": "menlou/g1-720.jpg",
+   "caption": "现浇门楼主体完成，清水面",
+   "kind": "photo"
+  },
+  {
+   "src": "menlou/g2-1200.jpg",
+   "thumb": "menlou/g2-720.jpg",
+   "caption": "现浇门楼立柱与门帽",
+   "kind": "photo"
+  },
+  {
+   "src": "menlou/g3-1200.jpg",
+   "thumb": "menlou/g3-720.jpg",
+   "caption": "现浇门楼门帽檐口",
+   "kind": "photo"
+  },
+  {
+   "src": "menlou/r1-1152.jpg",
+   "thumb": "menlou/r1-720.jpg",
+   "caption": "咖色水包砂 · 效果图",
+   "kind": "render"
+  },
+  {
+   "src": "menlou/r2-1152.jpg",
+   "thumb": "menlou/r2-720.jpg",
+   "caption": "檐口跳棕 · 效果图",
+   "kind": "render"
+  },
+  {
+   "src": "menlou/r3-1200.jpg",
+   "thumb": "menlou/r3-720.jpg",
+   "caption": "米白咖线 · 效果图",
+   "kind": "render"
+  },
+  {
+   "src": "menlou/r4-1200.jpg",
+   "thumb": "menlou/r4-720.jpg",
+   "caption": "新中式围墙 · 效果图",
+   "kind": "render"
+  }
+ ]
+}

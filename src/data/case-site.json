@@ -1,0 +1,88 @@
+{
+ "西平-西平皮庄李总": [
+  {
+   "src": "cases/xipinglizong-2-site-1-1200.jpg",
+   "thumb": "cases/xipinglizong-2-site-1-720.jpg",
+   "caption": "2022年3月23日 · 基槽开挖成形"
+  },
+  {
+   "src": "cases/xipinglizong-2-site-2-1200.jpg",
+   "thumb": "cases/xipinglizong-2-site-2-720.jpg",
+   "caption": "2022年3月23日 · 槽底放线，核对轴线与标高"
+  },
+  {
+   "src": "cases/xipinglizong-2-site-3-1200.jpg",
+   "thumb": "cases/xipinglizong-2-site-3-720.jpg",
+   "caption": "2022年3月28日 · 基础钢筋与模板绑扎完成，等待验收"
+  },
+  {
+   "src": "cases/xipinglizong-2-site-4-1200.jpg",
+   "thumb": "cases/xipinglizong-2-site-4-720.jpg",
+   "caption": "2022年3月27日 · 基础钢筋绑扎"
+  },
+  {
+   "src": "cases/xipinglizong-2-site-5-1200.jpg",
+   "thumb": "cases/xipinglizong-2-site-5-720.jpg",
+   "caption": "2022年3月23日 · 基础混凝土浇筑"
+  },
+  {
+   "src": "cases/xipinglizong-2-site-6-1200.jpg",
+   "thumb": "cases/xipinglizong-2-site-6-720.jpg",
+   "caption": "2022年3月23日 · 基础浇筑后（航拍）"
+  },
+  {
+   "src": "cases/xipinglizong-2-site-7-1200.jpg",
+   "thumb": "cases/xipinglizong-2-site-7-720.jpg",
+   "caption": "2022年4月22日 · 砌体施工"
+  },
+  {
+   "src": "cases/xipinglizong-2-site-8-1200.jpg",
+   "thumb": "cases/xipinglizong-2-site-8-720.jpg",
+   "caption": "2022年4月26日 · 构造柱钢筋与砌体连接"
+  }
+ ],
+ "上蔡-上蔡孟赵孟总": [
+  {
+   "src": "cases/shangcaimengzhaomengzong-site-1-1080.jpg",
+   "thumb": "cases/shangcaimengzhaomengzong-site-1-720.jpg",
+   "caption": "2026年10月 · 主体结构完成，外墙未装饰"
+  },
+  {
+   "src": "cases/shangcaimengzhaomengzong-site-2-1080.jpg",
+   "thumb": "cases/shangcaimengzhaomengzong-site-2-720.jpg",
+   "caption": "2026年10月 · 主体结构与门窗洞口"
+  },
+  {
+   "src": "cases/shangcaimengzhaomengzong-site-3-1080.jpg",
+   "thumb": "cases/shangcaimengzhaomengzong-site-3-720.jpg",
+   "caption": "2026年10月 · 构造柱钢筋与砌体"
+  },
+  {
+   "src": "cases/shangcaimengzhaomengzong-site-4-720.jpg",
+   "thumb": "cases/shangcaimengzhaomengzong-site-4-720.jpg",
+   "caption": "2026年10月 · 屋面钢屋架安装"
+  }
+ ],
+ "平舆-平舆杨埠李总": [
+  {
+   "src": "cases/pingyuyangbulizong-site-1-1080.jpg",
+   "thumb": "cases/pingyuyangbulizong-site-1-720.jpg",
+   "caption": "2026年8月 · 外墙真石漆与线条"
+  },
+  {
+   "src": "cases/pingyuyangbulizong-site-2-1080.jpg",
+   "thumb": "cases/pingyuyangbulizong-site-2-720.jpg",
+   "caption": "2026年8月 · 外墙装饰与壁柱"
+  },
+  {
+   "src": "cases/pingyuyangbulizong-site-3-1080.jpg",
+   "thumb": "cases/pingyuyangbulizong-site-3-720.jpg",
+   "caption": "2026年8月 · 外墙浮雕与栏杆"
+  },
+  {
+   "src": "cases/pingyuyangbulizong-site-4-1080.jpg",
+   "thumb": "cases/pingyuyangbulizong-site-4-720.jpg",
+   "caption": "2026年8月 · 阳台栏杆与外墙线条"
+  }
+ ]
+}

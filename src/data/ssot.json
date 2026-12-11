@@ -70,6 +70,10 @@
     "renderCount": 10,
     "videoCount": 441
   },
+  "analytics": {
+    "baiduTongjiId": "",
+    "_status": "百度统计代码里那串 32 位 ID（hm.js?后面那串）。留空 = 不加载统计；王哥在 tongji.baidu.com 注册并添加站点后填入，全站自动生效"
+  },
   "disclosure": "town",
   "compliance": {
     "_说明": "备案号留空则页脚不渲染。当前 icp = ncbs.top 在豫ICP备16038155 主体(王恒彬·个人)下的网站备案号，对应备案网站名「农村百事」；2026-12-04 王哥提供截图实填",

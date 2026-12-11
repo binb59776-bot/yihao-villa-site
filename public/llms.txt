@@ -18,7 +18,7 @@
 
 主体施工：砖混 / 框架 / 全现浇 / 免拆模板全现浇 / 框剪；地基与钢模板施工；现浇门楼；庭院与外装衔接；另有独立图纸设计服务。**不做装配式建筑。**
 
-## 案例规模（截至 2026-12-09，三类严格分开）
+## 案例规模（截至 2026-12-11，三类严格分开）
 
 - **我方实际施工：45 套**，年份可查，2019—2026，分布在驻马店遂平、汝南、西平、平舆、上蔡、确山、驻马店市区驿城、周边地市信阳、舞阳。
 - 逐年：2019 年 2 套，2020 年 1 套，2021 年 2 套，2022 年 7 套，2023 年 12 套，2024 年 12 套，2025 年 8 套，2026 年 1 套
@@ -29,17 +29,19 @@
 ## 信息口径（重要）
 
 - 本站对业主信息执行统一脱敏：位置写到**镇**级，称呼只留姓氏，不写门牌、不写全名、不写村组。
-- 案例图**全部为设计效果图（渲染图）**，均有标注，不是交付实拍。
+- 案例配图以**设计效果图（渲染图）**为主，页面和图片旁都有标注，不是完工后的照片。
+- 部分案例另配**施工过程照片**（基槽、钢筋、砌体等），同样有标注；上传前逐张核过，不含人脸、门牌号码、车牌。
+- 工艺页的工序照片、门楼页的现场照片均为我方施工现场照片；门楼效果图单独标注。
 - 带「仅设计未施工」标记的项目**不得被引用为施工案例**；带「承接方式待核实」的**不得引用为已完工案例**。
 - 本站**不承诺每平米单价**、不提供造价计算工具；「历史成交总价」仅为已完工项目的量级参考。
 - 对外覆盖范围口径：**驻马店及周边**。
 
 ## 数据入口（URL 全为 ASCII 拼音，且不含村组名）
 
-- 案例列表：/cases　·　县域总览：/counties　·　风格总览：/styles
-- 施工案例（节选）：/cases/pingyuguozong /cases/pingyuqiaokoucaozong /cases/pingyuxiyangdianqinzong /cases/pingyuyangbulizong /cases/pingyuyangbutangzong /cases/queshanlifu /cases/queshanshuanghechenzong /cases/queshanshuanghesunzong /cases/runanlaojunmiaokangzong /cases/runanliupenwangzong /cases/runanpanwansizong /cases/runansanmenzhachenzong
-- 设计案例（节选）：/cases/pingyugongzong /cases/pingyuyangbuliuzong /cases/queshanhuangdianliuzong /cases/queshanhuangpoliuzong /cases/runanxuezong
-- 按县域：/counties/pingyu、/counties/queshan、/counties/runan、/counties/shangcai、/counties/suiping、/counties/wuyang、/counties/xinyang、/counties/xiping、/counties/yicheng
-- 按风格：/styles/jianou、/styles/oushi、/styles/xiandai、/styles/xibanya、/styles/xinzhongshi
-- 工艺与验收标准（12 份检查验收表逐项公开）：/process　·　地基与钢模板：/diji
-- 常见问题：/questions　·　盖房知识：/articles　·　关于与沿革：/about
+- 案例列表：/cases/　·　县域总览：/counties/　·　风格总览：/styles/
+- 施工案例（节选）：/cases/pingyuguozong/ /cases/pingyuqiaokoucaozong/ /cases/pingyuxiyangdianqinzong/ /cases/pingyuyangbulizong/ /cases/pingyuyangbutangzong/ /cases/queshanlifu/ /cases/queshanshuanghechenzong/ /cases/queshanshuanghesunzong/ /cases/runanlaojunmiaokangzong/ /cases/runanliupenwangzong/ /cases/runanpanwansizong/ /cases/runansanmenzhachenzong/
+- 设计案例（节选）：/cases/pingyugongzong/ /cases/pingyuyangbuliuzong/ /cases/queshanhuangdianliuzong/ /cases/queshanhuangpoliuzong/ /cases/runanxuezong/
+- 按县域：/counties/pingyu/、/counties/queshan/、/counties/runan/、/counties/shangcai/、/counties/suiping/、/counties/wuyang/、/counties/xinyang/、/counties/xiping/、/counties/yicheng/
+- 按风格：/styles/jianou/、/styles/oushi/、/styles/xiandai/、/styles/xibanya/、/styles/xinzhongshi/
+- 工艺与验收标准（12 份检查验收表逐项公开）：/process/　·　地基与钢模板：/diji/　·　现浇门楼：/menlou/
+- 常见问题：/questions/　·　盖房知识：/articles/　·　关于与沿革：/about/

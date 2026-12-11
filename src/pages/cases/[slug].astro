@@ -8,6 +8,7 @@ import { caseSlug } from "../../lib/caseSlug";
 import { displayName, placeLine, locationRows, townOf, disclosureLevel } from "../../lib/place";
 import slugMapJson from "../../data/slug.json";
 import styleImages from "../../data/style-images.json";
+import { galleryRenders, sitePhotosOf, clipOf } from "../../lib/media";
 const slugMap: Record<string, string> = (slugMapJson as any).counties;
 const styleSlugMap: Record<string, string> = (slugMapJson as any).styles;
 const styleImgs: Record<string, string[]> = styleImages as any;
@@ -39,36 +40,41 @@ const lead = isDesign
 const tail = `${ssot.brand.name}驻马店农村自建房施工队，${ssot.coverage.claim}案例可查，主体施工与地基钢模板承接，电话微信同号 ${ssot.contact.phone}。`;
 const pageDesc = lead + tail;
 
+// 同风格示意图：本户没有专属效果图时，用同风格的渲染图占位。
+// 关键：必须标明「同风格示意，非本户」，否则等于拿别人的房子冒充本户 —— 那是虚假宣传。
+const styleSlug = d.style ? styleSlugMap[d.style] || "" : "";
+const ownRenders = galleryRenders(c.id);                       // 本户设计效果图
+const sitePhotos = sitePhotosOf(c.id);                          // 本户施工过程照（已过隐私检查）
+const clip = clipOf(c.id);                                      // 本户短视频
+const hasOwnPhoto = ownRenders.length > 0;
+const ownImgs = ownRenders;
+const stylePlaceholder = !hasOwnPhoto && styleSlug && (styleImgs[styleSlug]?.length ?? 0) > 0
+  ? styleImgs[styleSlug]
+  : [];
+// 档案里连风格都没记的案例：用通用图占位，并写明「风格待核实」——
+// 不猜它是什么风格（FATAL-002：数据缺失不能编），但也不能让页面光秃秃没图。
+const genericPlaceholder = !hasOwnPhoto && !styleSlug && (styleImgs["xinzhongshi"]?.length ?? 0) > 0
+  ? [styleImgs["xinzhongshi"][0]]
+  : [];
+
 const graph = [
   { "@context": "https://schema.org", "@type": "Article", headline: pageTitle, description: pageDesc,
+    ...(ownImgs.length ? { image: ownImgs.map((u) => String(new URL(u, Astro.site))) } : {}),
     author: { "@type": "Organization", name: ssot.brand.company },
     publisher: { "@type": "Organization", name: ssot.brand.name } },
   { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
-    { "@type": "ListItem", position: 1, name: "案例", item: String(new URL("/cases", Astro.site)) },
+    { "@type": "ListItem", position: 1, name: "案例", item: String(new URL("/cases/", Astro.site)) },
     { "@type": "ListItem", position: 2, name: where || d.county, item: String(Astro.url.href) }] },
 ];
-// 正文：由字段生成，称呼与位置严格按 disclosure 收放
 const introBits = [
   d.floors && `${d.floors}`,
   d.structure && `${d.structure}结构`,
   d.style && `${d.style}风格`,
 ].filter(Boolean).join("，");
 const dimTxt = d.width && d.depth ? `宅基地面宽 ${d.width} 米、进深 ${d.depth} 米。` : "";
-// 同风格示意图：本户没有专属效果图时，用同风格的渲染图占位。
-// 关键：必须标明「同风格示意，非本户」，否则等于拿别人的房子冒充本户 —— 那是虚假宣传。
-const styleSlug = d.style ? styleSlugMap[d.style] || "" : "";
-const hasOwnPhoto = (d.photos?.length ?? 0) > 0;
-const stylePlaceholder = !hasOwnPhoto && styleSlug && (styleImgs[styleSlug]?.length ?? 0) > 0
-  ? styleImgs[styleSlug]
-  : [];
-// 档案里连风格都没记的案例（9 套）：用通用图占位，并写明「风格待核实」——
-// 不猜它是什么风格（FATAL-002：数据缺失不能编），但也不能让页面光秃秃没图。
-const genericPlaceholder = !hasOwnPhoto && !styleSlug && (styleImgs["xinzhongshi"]?.length ?? 0) > 0
-  ? [styleImgs["xinzhongshi"][0]]
-  : [];
 ---
 <Base title={pageTitle} desc={pageDesc} path="/cases" graph={graph}>
-  <div class="crumb"><a href="/">首页</a> › <a href="/cases">案例</a> › <a href={`/counties/${slugMap[d.county] || "runan"}`}>{where || d.county}</a></div>
+  <div class="crumb"><a href="/">首页</a> › <a href="/cases/">案例</a> › <a href={`/counties/${slugMap[d.county] || "runan"}/`}>{where || d.county}</a></div>
 
   <h1>{d.county}农村自建房 · {who}家{isDesign && <span class="tg d">仅设计未施工</span>}{isUnknown && <span class="tg d">承接方式待核实</span>}</h1>
   <div class="tags">{[d.structure, d.style, d.floors, d.width && `面宽${d.width}m`, d.depth && `进深${d.depth}m`].filter(Boolean).map((t) => <span class="tg g">{t}</span>)}</div>
@@ -85,13 +91,37 @@ const genericPlaceholder = !hasOwnPhoto && !styleSlug && (styleImgs["xinzhongshi
   ) : (
     <p>地基怎么打、梁柱配多少筋、混凝土用什么标号，这几项都要按你家宅基地的实际地质和最终图纸单独定，我们不套通用图，也不在没实测尺寸前给每平米单价。</p>
   )}
-  <p class="note">想看这一户的图纸、施工过程或完工实拍，加微信 <b>{ssot.contact.phone}</b>，我发定位和原图。站上不放实拍，是因为农村房子的实景里全是别人家的门牌、院子和人。</p>
+  <p class="note">想看这一户的图纸和完工照片，加微信 <b>{ssot.contact.phone}</b>，我发给你。站上只放施工过程照，完工照和带门牌的照片只在微信里发。</p>
 
-  {d.photos?.length > 0 && (
+  {hasOwnPhoto && (
     <section>
-      <h2>{d.photoKind === "real" ? "施工与完工照片" : "设计效果图"}</h2>
-      <div class="grid">{d.photos.map((p, i) => <figure style="margin:0"><Img src={`/img/${p}`} alt={`${d.county}${who}农村自建房${d.photoKind === "real" ? "完工实拍" : "设计效果图"}${i === 0 ? "正面" : "侧面"}`} loading="lazy" width="1400" height="1050" style="width:100%;height:auto" /></figure>)}</div>
-      {d.photoKind === "real" ? <p class="note">本公司施工实拍，人脸、门牌、车牌已脱敏。</p> : <p class="note">以上为设计效果图（渲染图），不是这一户的交付实拍。{isDesign ? "这是我们出的方案图，该户主体施工不由我们完成。" : "想看真实完工照片和在建工地，加微信 " + ssot.contact.phone + "。"}</p>}
+      <h2>本户设计效果图</h2>
+      <div class="grid">{ownImgs.map((u, i) => <figure style="margin:0"><Img src={u} alt={`${d.county}${who}农村自建房设计效果图（第${i + 1}张）`} loading="lazy" width="1400" height="1050" style="width:100%;height:auto" /></figure>)}</div>
+      <p class="note">以上是这一户的设计效果图（渲染图），不是完工后的照片。{isDesign ? "这是我们出的方案图，该户主体施工不由我们完成。" : "想看真实完工照片和在建工地，加微信 " + ssot.contact.phone + "。"}</p>
+    </section>
+  )}
+
+  {sitePhotos.length > 0 && (
+    <section>
+      <h2>施工过程照片</h2>
+      <div class="grid">{sitePhotos.map((ph) => (
+        <figure style="margin:0">
+          <Img src={ph.src} alt={`${d.county}${who}农村自建房${ph.caption}`} loading="lazy" width="1200" height="900" style="width:100%;height:auto" />
+          <figcaption class="note">{ph.caption}</figcaption>
+        </figure>))}</div>
+      <p class="note">以上是这一户施工过程中拍的工地照片，上传前逐张核过：没有人脸、门牌、车牌。完工后的照片只在微信里发。</p>
+    </section>
+  )}
+
+  {clip && (
+    <section>
+      <h2>施工过程短视频</h2>
+      {/* 视频不自动加载：点播放才取文件，不拖慢手机打开速度 */}
+      <video controls preload="none" playsinline poster={clip.poster} style="width:100%;max-width:420px;border-radius:12px;display:block">
+        <source src={clip.src} type="video/mp4" />
+        你的浏览器不支持播放视频，<a href={clip.src}>点这里下载观看</a>。
+      </video>
+      <p class="note">短视频约 {clip.size}MB，点击播放后才开始加载。</p>
     </section>
   )}
 

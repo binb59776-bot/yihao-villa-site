@@ -1,0 +1,57 @@
+---
+import Base from "../../layouts/Base.astro";
+import CtaBar from "../../components/CtaBar.astro";
+import Img from "../../components/Img.astro";
+import ssot from "../../data/ssot.json";
+import { menlouImages } from "../../lib/media";
+const all = menlouImages();
+const photos = all.filter((m) => m.kind === "photo");
+const renders = all.filter((m) => m.kind === "render");
+const phone = ssot.contact.phone;
+---
+<Base title="农村现浇门楼" desc={`农村现浇门楼怎么做：立柱、门帽和院墙一起设计施工，线条做在构件上。${ssot.brand.name}在驻马店及周边承接现浇门楼，站上有门楼现场照片和效果图，电话微信同号 ${phone}。`}>
+  <div class="crumb"><a href="/">首页</a> › 现浇门楼</div>
+  <h1>农村现浇门楼</h1>
+  <p class="lead">门楼是院子进门最先看到的地方。我们做农村现浇门楼，把门楼和院墙、大门放在一起设计、一起施工，柱子和门帽上的线条直接做在构件上。</p>
+
+  <h2>现浇门楼的现场照片</h2>
+  <p>下面三张是门楼做完主体、还没做外装时的样子。混凝土表面还没上漆，柱身和门帽上的线条已经成形。</p>
+  <div class="mgrid mport">{photos.map((m) => (
+    <figure>
+      <Img src={m.thumb} alt={`现浇门楼现场照片：${m.caption}`} loading="lazy" />
+      <figcaption><b>现场照片</b><span class="note">{m.caption}</span></figcaption>
+    </figure>
+  ))}</div>
+  <p class="note">照片上传前逐张核过：画面里没有人脸、门牌号码、车牌。</p>
+
+  <h2>现浇门楼效果图</h2>
+  <p>门楼做外装之前，先出效果图定配色和线条。下面几张是设计方案里的门楼效果图。</p>
+  <div class="mgrid">{renders.map((m) => (
+    <figure>
+      <Img src={m.thumb} alt={`现浇门楼效果图：${m.caption.replace(" · 效果图", "")}`} loading="lazy" />
+      <figcaption><b>效果图</b><span class="note">{m.caption.replace(" · 效果图", "")}</span></figcaption>
+    </figure>
+  ))}</div>
+  <p class="note">效果图用来定配色和线条，不是某一家完工后的照片。实际做法以定稿图纸为准。</p>
+
+  <h2>现浇门楼的施工顺序</h2>
+  <table>
+    <tr><th>顺序</th><th>做什么</th><th>业主需要定的</th></tr>
+    <tr><td>1</td><td>量院子、定门楼位置和尺寸，出图纸和效果图</td><td>门楼宽度、门洞大小、外装配色</td></tr>
+    <tr><td>2</td><td>门楼基础：开挖、垫层、钢筋、浇筑</td><td>与院墙基础的衔接位置</td></tr>
+    <tr><td>3</td><td>立柱与门帽：钢筋、模板、浇筑混凝土</td><td>柱身和门帽上的线条样式</td></tr>
+    <tr><td>4</td><td>养护、拆模，检查柱子是否垂直、线条是否顺直</td><td>到现场看一次清水面</td></tr>
+    <tr><td>5</td><td>外装：真石漆、水包砂等，与院墙外墙一起收口</td><td>确认外装材料颜色</td></tr>
+  </table>
+  <p class="note">每一户门楼的尺寸和做法按图纸和现场来，上表是常规顺序。</p>
+
+  <h2>现浇门楼常见问题</h2>
+  <h3>农村现浇门楼多高、多宽合适</h3>
+  <p>按院墙总宽、大门尺寸和主房高度来定。先量院子，再出图，看过效果图再开工。</p>
+  <h3>门楼和院墙谁先做</h3>
+  <p>先定门楼的位置和基础，院墙从门楼两边接出去，门楼和院墙的外装最后一起做，接口处才对得齐。</p>
+  <h3>现浇门楼多少钱</h3>
+  <p>本站不写单价。门楼的宽、高、线条多少、外装材料都会影响总价，量完尺寸以后给分项清单，一项一项列清楚。</p>
+
+  <CtaBar note="把院墙总宽和大门尺寸发我，我先给你出个门楼方案" />
+</Base>

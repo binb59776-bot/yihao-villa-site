@@ -12,7 +12,7 @@ const groups = [...new Set(qs.map((q) => q.data.group))];
     <section>
       <h2>{g}</h2>
       {qs.filter((q) => q.data.group === g).map((q) => (
-        <div class="faq"><a href={`/questions/${q.id}`}><b>{q.data.title}</b></a>{q.data.description && <span class="small">{q.data.description}</span>}</div>
+        <div class="faq"><a href={`/questions/${q.id}/`}><b>{q.data.title}</b></a>{q.data.description && <span class="small">{q.data.description}</span>}</div>
       ))}
     </section>
   ))}

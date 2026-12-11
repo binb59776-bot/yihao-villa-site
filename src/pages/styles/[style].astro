@@ -26,13 +26,13 @@ const { cn } = Astro.props;
 const all = (await getCollection("cases", (c) => !c.data.draft)).filter((c) => c.data.style === cn);
 ---
 <Base title={`${cn}农村别墅案例与做法`} desc={`${cn}农村别墅案例与施工做法，驻马店${ssot.brand.name}整理，含面宽进深、开间布置与外观效果图。`}>
-  <div class="crumb"><a href="/">首页</a> › <a href="/cases">案例</a> › {cn}</div>
+  <div class="crumb"><a href="/">首页</a> › <a href="/cases/">案例</a> › {cn}</div>
   <h1>{cn}农村别墅</h1>
   <p class="lead">{all.length} 套已上线案例。外观风格定的是"看着顺眼"，结构形式定的是"住着安心"，两件事要分开谈。</p>
   {SLUG_IMG[slug.styles[cn]] && <figure style="margin:0 0 14px"><Img src={SLUG_IMG[slug.styles[cn]]} alt={`${cn}农村别墅外观效果图`} width="1600" height="1200" loading="lazy" style="width:100%;height:auto;border-radius:10px" /><figcaption class="note">{cn}风格农村别墅外观效果图（渲染图，非交付实拍）</figcaption></figure>}
   <div class="grid">
     {all.map((c) => (
-      <a class="case" href={`/cases/${caseSlug(c.id)}`}>
+      <a class="case" href={`/cases/${caseSlug(c.id)}/`}>
         <div class="ph">{c.data.photos?.[0] ? <Img src={`/img/${c.data.photos[0].replace(".jpg", "-720.jpg")}`} alt={`${cn}农村别墅${displayName(c.data)}设计效果图`} width="720" height="540" loading="lazy" /> : <span class="rd">效果图</span>}</div>
         <div class="bd"><div class="t">{c.data.county}｜{displayName(c.data)}</div>
           <div class="tags">{c.data.structure && <span class="tg g">{c.data.structure}</span>}{c.data.width && <span class="tg">面宽{c.data.width}m</span>}</div></div>

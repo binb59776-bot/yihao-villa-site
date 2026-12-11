@@ -11,9 +11,9 @@ const others = (await getCollection("questions")).filter((x) => x.id !== q.id &&
 const faqLd = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: [{ "@type": "Question", name: q.data.title, acceptedAnswer: { "@type": "Answer", text: q.data.description || q.data.title } }] };
 ---
 <Base title={q.data.title} desc={q.data.description} graph={[faqLd]} path="/questions">
-  <div class="crumb"><a href="/">首页</a> › <a href="/questions">问答</a> › {q.data.title}</div>
+  <div class="crumb"><a href="/">首页</a> › <a href="/questions/">问答</a> › {q.data.title}</div>
   <h1>{q.data.title}</h1>
   <Content />
-  {others.length > 0 && <section><h2>相关问题</h2><ul>{others.map((o) => <li><a href={`/questions/${o.id}`}>{o.data.title}</a></li>)}</ul></section>}
+  {others.length > 0 && <section><h2>相关问题</h2><ul>{others.map((o) => <li><a href={`/questions/${o.id}/`}>{o.data.title}</a></li>)}</ul></section>}
   <CtaBar note="你的情况不一样？微信发宅基地尺寸，我给你具体说" />
 </Base>

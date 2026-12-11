@@ -1,0 +1,14 @@
+{
+ "上蔡-上蔡孟赵孟总": {
+  "src": "/media/shangcaimengzhaomengzong.mp4",
+  "poster": "/img/cases/shangcaimengzhaomengzong-clip.jpg",
+  "size": 0.6,
+  "dur": 12
+ },
+ "平舆-平舆杨埠李总": {
+  "src": "/media/pingyuyangbulizong.mp4",
+  "poster": "/img/cases/pingyuyangbulizong-clip.jpg",
+  "size": 0.4,
+  "dur": 5
+ }
+}

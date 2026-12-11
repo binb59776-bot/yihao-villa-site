@@ -163,3 +163,20 @@ img{max-width:100%!important;height:auto}
 /* 无案例的风格卡：不可点，视觉上与可点的区分开 */
 .scard.sflat{opacity:.72;cursor:default;box-shadow:none}
 .scard.sflat:hover{border-color:var(--rule)}
+
+/* 案例卡片角标：写明图片是效果图还是含工地照片 */
+.case .ph{position:relative}
+.phb{position:absolute;left:8px;bottom:8px;background:rgba(30,26,20,.62);color:#fff;font-size:12px;line-height:1.5;padding:2px 8px;border-radius:5px;letter-spacing:.3px}
+/* 工艺页工序照 */
+.pgal figure{overflow:hidden}
+.pgal figcaption{display:flex;flex-direction:column;gap:2px;padding:8px 2px 0;font-size:14px}
+.pgal figcaption .note{margin-top:0}
+/* 关于页航拍横幅 */
+.banner{margin:14px 0 22px}
+/* 门楼页 */
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr));gap:14px;margin:16px 0}
+.mgrid figure img{width:100%;height:auto;border-radius:10px;display:block}
+.mgrid figcaption{display:flex;flex-direction:column;gap:2px;padding:8px 2px 0;font-size:14px}
+.mgrid figcaption .note{margin-top:0}
+/* 竖版照片限高，顶部对齐不裁掉门帽 */
+.mport figure img{max-height:420px;object-fit:cover;object-position:center top}

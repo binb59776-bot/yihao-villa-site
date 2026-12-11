@@ -8,10 +8,12 @@ import CtaBar from "../components/CtaBar.astro";
 import PublicWorks from "../components/PublicWorks.astro";
 import Timeline from "../components/Timeline.astro";
 import ssot from "../data/ssot.json";
+import { cardImage, sitePhotosOf } from "../lib/media";
 const all = await getCollection("cases", (c) => !c.data.draft);
-// 首页只放信息齐全的（有图，或面宽+进深+结构三项齐）；待补的留在案例列表页
-const isFull = (c) => (c.data.photos?.length ?? 0) > 0 || (c.data.width && c.data.depth && c.data.structure);
-const shown = all.filter(isFull).slice(0, 6);
+// 首页只放「我方施工 + 有图」的案例：有工地过程照的排前面，其余按年份倒序
+const hasImg = (c) => c.data.kind === "build" && !!cardImage(c);
+const bySite = (a, b) => (sitePhotosOf(b.id).length > 0 ? 1 : 0) - (sitePhotosOf(a.id).length > 0 ? 1 : 0);
+const shown = all.filter(hasImg).sort(bySite).slice(0, 6);
 const drafts = (await getCollection("cases", () => true)).length;
 ---
 <Base title="驻马店农村自建房 · 案例与施工" desc={`艺豪别墅，驻马店本地农村自建房主体施工。转型前建过西平六中、上蔡北大公学、新郑第二人民医院病房楼等学校医院工程；2019 年至今按年可查的农村自建房交付。已证实案例县域：${[...ssot.coverage.verifiedCounties, ...(ssot.coverage.urbanDistricts || [])].join("、")}。`} path="/">
@@ -23,7 +25,8 @@ const drafts = (await getCollection("cases", () => true)).length;
       <CtaBar />
     </div>
     <figure class="himg">
-      <Img src="/img/styles/xinzhongshi-720.jpg" alt="艺豪别墅新中式农村自建房外观效果图" width="720" height="540" fetchpriority="high" style="width:100%;height:auto;border-radius:12px" />
+      {/* 首屏图必须立即加载：原来默认延迟加载，手机首屏出图慢 */}
+      <Img src="/img/styles/xinzhongshi-720.jpg" alt="艺豪别墅新中式农村自建房外观效果图" width="720" height="540" loading="eager" fetchpriority="high" style="width:100%;height:auto;border-radius:12px" />
       <figcaption class="note">新中式农村别墅外观效果图（渲染图，非交付实拍）</figcaption>
     </figure>
   </div>
@@ -36,8 +39,11 @@ const drafts = (await getCollection("cases", () => true)).length;
       <h2>已核对完整的案例</h2>
       <div class="grid">
         {shown.map((c) => (
-          <a class="case" href={`/cases/${caseSlug(c.id)}`}>
-            <div class="ph">{c.data.photos?.[0] ? <Img src={`/img/${c.data.photos[0].replace(".jpg", "-720.jpg")}`} alt={`${c.data.county}${displayName(c.data)}农村自建房效果图`} width="720" height="540" loading="lazy" /> : <span class="rd">效果图</span>}</div>
+          <a class="case" href={`/cases/${caseSlug(c.id)}/`}>
+            <div class="ph">
+              <Img src={cardImage(c)} alt={`${c.data.county}${displayName(c.data)}农村自建房设计效果图`} width="720" height="540" loading="lazy" />
+              <span class="phb">{sitePhotosOf(c.id).length > 0 ? "效果图 · 有工地照片" : "效果图"}</span>
+            </div>
             <div class="bd">
               <div class="t">{c.data.county}｜{displayName(c.data)}</div>
               <div class="tags">
@@ -50,8 +56,8 @@ const drafts = (await getCollection("cases", () => true)).length;
           </a>
         ))}
       </div>
-      <p><a class="btn gold" href="/cases">看全部案例 →</a></p>
-      <p class="note">站上共 {drafts} 套底稿，只放信息核对过的这几套；其余补齐后陆续上线。</p>
+      <p><a class="btn gold" href="/cases/">看全部案例 →</a></p>
+      <p class="note">卡片图是各户自己的设计效果图（渲染图），不是交付实拍；标「有工地照片」的，点进去能看施工过程照。站上共 {drafts} 套底稿，没有图的先不放在这一栏。</p>
     </section>
   ) : (
     <div class="disc">

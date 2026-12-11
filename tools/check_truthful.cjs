@@ -1,6 +1,8 @@
 // tools/check_truthful.cjs — 真实性闸门（命中即构建失败）
 // 为什么要有这个：站上只用效果图，一旦哪天文案里漏出「实拍/实景」，就是虚假宣传；
 // 王哥也明确过「网站不显示合同」。这两条靠人记不住，交给机器守。
+// 2026-12-11 起口径：案例页以效果图为主，另可配「施工过程照片」（已过隐私检查）；
+// 所以案例页仍禁用下面 CASE_FORBID 里的「实拍/实景」类字眼，施工过程照只写成「施工过程照片」。
 const fs = require("fs"), path = require("path");
 const D = path.resolve(process.argv[2] || "dist");
 const FILES = [];
@@ -48,8 +50,8 @@ for (const f of FILES) {
   }
   // 案例页不许出现「合同」
   if (/^cases\//.test(rel) && /合同/.test(txt)) bad.push([rel, "案例页出现「合同」", ""]);
-  // 案例页有图就必须标注图片性质
-  if (/^cases\//.test(rel) && /<img \/?>|<img[^>]*src="\/img\/cases\//.test(raw) && !/效果图|实拍/.test(txt))
+  // 案例页有图就必须标注图片性质（效果图 / 施工过程照片 都算标注）
+  if (/^cases\//.test(rel) && /<img \/?>|<img[^>]*src="\/img\/cases\//.test(raw) && !/效果图|实拍|施工过程照片/.test(txt))
     bad.push([rel, "案例图缺性质标注", ""]);
   // 用同风格示意图占位时，必须写明「非本户」——否则等于拿别人的房子冒充本户
   if (/^cases\//.test(rel) && /src="\/img\/styles\//.test(raw) && !/非本户|不是这一户|同风格示意/.test(txt))

@@ -6,42 +6,47 @@ import slugTable from "../../data/slug.json";
 import Base from "../../layouts/Base.astro";
 import CtaBar from "../../components/CtaBar.astro";
 import Img from "../../components/Img.astro";
+import { cardImage, sitePhotosOf } from "../../lib/media";
 const all = await getCollection("cases", (c) => !c.data.draft);
-// 完整 = 有图，或「面宽+进深+结构」三项齐；否则只算「档案在册」
+// 有图 = 本户自己的效果图或工地过程照；没有图的进「档案在册」文字清单，不出空卡片
 const isDesign = (c) => c.data.kind === "design";
-const isFull = (c) => (c.data.photos?.length ?? 0) > 0 || (c.data.width && c.data.depth && c.data.structure);
+const isFull = (c) => !!cardImage(c);
 const builds = all.filter((c) => c.data.kind === "build");
 const designs = all.filter(isDesign);
 const pending = all.filter((c) => c.data.kind === "unknown");
-const full = builds.filter(isFull);
+// 有工地过程照的排前面，点进去能看到的更多
+const full = builds.filter(isFull).sort((a, b) => (sitePhotosOf(b.id).length > 0 ? 1 : 0) - (sitePhotosOf(a.id).length > 0 ? 1 : 0));
 const slim = builds.filter((c) => !isFull(c));
 const dated = builds.length;
 const counties = [...new Set(all.map((c) => c.data.county))];
 ---
 <Base title="驻马店农村自建房案例" desc={`艺豪别墅驻马店农村自建房施工案例，我方实际施工 ${builds.length} 套（信息完整 ${full.length} 套），按县与风格查看完工年份、面宽进深、结构形式与施工过程记录；另有 ${designs.length} 套只出图纸未施工的设计案例单独标注。`} path="/cases">
   <h1>完工案例</h1>
-  <p class="lead">下面的卡片和清单都是<b>我方实际进场施工</b>的农村自建房：已核对完整信息 <b>{full.length}</b> 套，档案在册待补详情 <b>{slim.length}</b> 套，合计 <b>{builds.length}</b> 套；另有 <b>{pending.length}</b> 套承接方式待核实，两边都不算。<b>{designs.length}</b> 套「只出图纸、未施工」的设计案例放在页面最后一栏，单独标着，不混进施工数。</p>
-  <p class="note">按区域看 → <a href="/counties">全部县域</a>　·　按外观风格看 → <a href="/styles">风格与做法</a></p>
-  {counties.length > 1 && <div class="tags">{counties.map((k) => <a class="tg g" href={`/counties/${slugTable.counties[k] || "runan"}`}>{k}</a>)}</div>}
+  <p class="lead">下面的卡片和清单都是<b>我方实际进场施工</b>的农村自建房：配有本户效果图的 <b>{full.length}</b> 套，暂未配图、档案在册的 <b>{slim.length}</b> 套，合计 <b>{builds.length}</b> 套；另有 <b>{pending.length}</b> 套承接方式待核实，两边都不算。<b>{designs.length}</b> 套「只出图纸、未施工」的设计案例放在页面最后一栏，单独标着，不混进施工数。</p>
+  <p class="note">按区域看 → <a href="/counties/">全部县域</a>　·　按外观风格看 → <a href="/styles/">风格与做法</a></p>
+  {counties.length > 1 && <div class="tags">{counties.map((k) => <a class="tg g" href={`/counties/${slugTable.counties[k] || "runan"}/`}>{k}</a>)}</div>}
 
   <div class="grid">
     {full.map((c) => (
-      <a class="case" href={`/cases/${caseSlug(c.id)}`}>
-        <div class="ph">{c.data.photos?.[0] ? <Img src={`/img/${c.data.photos[0].replace(".jpg", "-720.jpg")}`} alt={`${c.data.county}${displayName(c.data)}农村别墅设计效果图`} width="720" height="540" loading="lazy" /> : <span class="rd">效果图</span>}</div>
+      <a class="case" href={`/cases/${caseSlug(c.id)}/`}>
+        <div class="ph">
+          <Img src={cardImage(c)} alt={`${c.data.county}${displayName(c.data)}农村别墅设计效果图`} width="720" height="540" loading="lazy" />
+          <span class="phb">{sitePhotosOf(c.id).length > 0 ? "效果图 · 有工地照片" : "效果图"}</span>
+        </div>
         <div class="bd"><div class="t">{c.data.county}｜{displayName(c.data)}</div>
           <div class="tags">{c.data.year && <span class="tg">{c.data.year}年</span>}{c.data.structure && <span class="tg g">{c.data.structure}</span>}{c.data.style && <span class="tg">{c.data.style}</span>}{c.data.width && <span class="tg">面宽{c.data.width}m</span>}</div>
         </div>
       </a>))}
   </div>
 
-  <p class="note">以上卡片图均为<b>设计效果图（渲染图）</b>，不是交付实拍；各户真实完工照片和在建工地定位只在微信里发（涉及业主门牌与隐私）。</p>
+  <p class="note">以上卡片图是各户自己的<b>设计效果图（渲染图）</b>，不是交付实拍；标「有工地照片」的，详情页里有施工过程照（已避开人脸、门牌、车牌）。各户完工照片和在建工地定位只在微信里发。</p>
   {slim.length > 0 && (
     <section class="slim">
       <h2>档案在册、详情待补（{slim.length} 套）</h2>
       <p class="note">这些确实是我们做过的房子，但面宽进深、结构、验收记录还没逐项对过，所以先只列县、年份和称呼，不把没核过的数写上去。</p>
       <ul class="slimlist">
         {slim.map((c) => (
-          <li><a href={`/cases/${caseSlug(c.id)}`}>
+          <li><a href={`/cases/${caseSlug(c.id)}/`}>
             {c.data.year ? <span class="sy">{c.data.year}</span> : <span class="sy sy0">待核</span>}
             <span class="sn">{c.data.county}｜{displayName(c.data)}</span>
             {c.data.floors && <span class="tg">{c.data.floors}</span>}
@@ -58,7 +63,7 @@ const counties = [...new Set(all.map((c) => c.data.county))];
       <p class="note">这些项目我们做的是<b>设计方案和图纸</b>，主体施工不是我们干的。单独一栏摆出来，是为了不把「画过图」说成「盖过房」——出过图纸的都能查，没施工过的绝不写进施工案例。</p>
       <ul class="slimlist">
         {designs.map((c) => (
-          <li><a href={`/cases/${caseSlug(c.id)}`}>
+          <li><a href={`/cases/${caseSlug(c.id)}/`}>
             {c.data.year ? <span class="sy">{c.data.year}</span> : <span class="sy sy0">待核</span>}
             <span class="sn">{c.data.county}｜{displayName(c.data)}</span>
             {c.data.floors && <span class="tg">{c.data.floors}</span>}
