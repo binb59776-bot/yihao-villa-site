@@ -180,3 +180,32 @@ img{max-width:100%!important;height:auto}
 .mgrid figcaption .note{margin-top:0}
 /* 竖版照片限高，顶部对齐不裁掉门帽 */
 .mport figure img{max-height:420px;object-fit:cover;object-position:center top}
+
+/* 图片放大查看：全站 figure 内图片可点开，滚轮/双指缩放、拖动平移、左右切换 */
+.zoomable{position:relative;cursor:zoom-in}
+.zoomable img{cursor:zoom-in}
+.zoomable::after{content:"点图放大";position:absolute;right:8px;top:8px;z-index:2;
+  background:rgba(30,26,20,.62);color:#fff;font-size:11px;line-height:1.4;
+  padding:2px 7px;border-radius:5px;letter-spacing:.3px;opacity:0;pointer-events:none;transition:opacity .18s}
+.zoomable:hover::after{opacity:1}
+@media(max-width:759px){.zoomable::after{opacity:.9;font-size:10px}}
+.lb{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;background:rgba(14,12,9,.96)}
+.lb[hidden]{display:none}
+.lb-stage{position:relative;z-index:1;width:100%;height:100%;padding:56px 12px 92px;
+  display:flex;align-items:center;justify-content:center;overflow:hidden;touch-action:none;cursor:grab}
+.lb-stage.drag{cursor:grabbing}
+.lb-bg{position:absolute;inset:0}
+.lb-stage img{max-width:94vw;max-height:calc(100vh - 164px);width:auto;height:auto;
+  box-shadow:0 10px 44px rgba(0,0,0,.5);transform-origin:center center;will-change:transform;
+  user-select:none;-webkit-user-drag:none}
+.lb-bar{position:absolute;z-index:2;left:50%;bottom:max(14px,env(safe-area-inset-bottom,0px));
+  transform:translateX(-50%);display:flex;align-items:center;gap:6px;max-width:calc(100vw - 20px);
+  padding:6px 9px;border-radius:999px;background:rgba(32,29,24,.94);
+  border:1px solid rgba(255,255,255,.16);box-shadow:0 6px 24px rgba(0,0,0,.35);color:#fff}
+.lb-bar button{flex:0 0 auto;min-width:34px;height:34px;padding:0 9px;border:0;border-radius:999px;
+  background:rgba(255,255,255,.1);color:#fff;font-weight:600;font-size:17px;line-height:1;cursor:pointer}
+.lb-bar button:hover{background:rgba(255,255,255,.2)}
+.lb-bar .lb-txt{font-size:12.5px;line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums}
+.lb-bar .lb-cap{max-width:30vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#ddd}
+@media(max-width:600px){.lb-bar .lb-cap{display:none}.lb-bar button{min-width:32px;height:32px;padding:0 7px}}
+@media (prefers-reduced-motion: reduce){.zoomable::after{transition:none}}

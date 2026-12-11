@@ -78,6 +78,34 @@ for doc_name, files in renders.items():
         out.append(big)
     render_map[c] = out
 
+# 档案 md 自带 photos 的户：腾讯文档没收录时，用档案里的本户效果图补上。
+# 不补的后果：详情页没有「本户设计效果图」，只能拿同风格示意图（别人的房子）顶上，
+# 并且相关推荐里另一户同姓业主的图会看起来像本户 —— 2026-12-11 西平皮庄李总就是这种情况。
+for c in cases:
+    if c in render_map:
+        continue
+    slug = slug_table.get(c)
+    if not slug:
+        continue
+    txt = open(os.path.join(REPO, "src", "content", "cases", c + ".md"), encoding="utf-8").read()
+    paths = []
+    for line in txt.splitlines():
+        if line.strip().startswith("photos:"):
+            v = line.split(":", 1)[1].strip()
+            if v.startswith("[") and v.endswith("]"):
+                paths = [x.strip().strip('"\'') for x in v[1:-1].split(",") if x.strip()]
+            break
+    out = []
+    for i, p in enumerate(paths[:3], 1):
+        src = os.path.join(IMG, p)
+        if not os.path.exists(src):
+            continue
+        rel = f"cases/{slug}-render-{i}"
+        _, big, _ = save(load(src), rel, widths=((720, "jpg"), (720, "webp"), (1200, "webp")))
+        out.append(big)
+    if out:
+        render_map[c] = out
+
 # ---------- 2. 工地过程照 ----------
 ND = os.path.join(SRC, "netdisk", "06西平皮庄李府")
 # 公共航拍文件夹里的两张基础航拍（2022-11-30）：画面以基槽和基础钢筋为主体，对不上具体是哪一户，只用于工艺页和关于页
@@ -191,6 +219,23 @@ for c, (f, dur) in clips.items():
         subprocess.run([FFMPEG, "-y", "-loglevel", "error", "-ss", "1", "-i", f, "-frames:v", "1", "-q:v", "4", poster], check=False)
         clip_map[c] = {"src": f"/media/{slug}.mp4", "poster": f"/img/cases/{slug}-clip.jpg",
                        "size": round(os.path.getsize(out) / 1e6, 1), "dur": dur}
+
+# save() 返回的是相对 public 目录的 Windows 路径（img\cases\...），页面侧统一按
+# 「相对 public/img、正斜杠」读取。写清单前归一，否则整站图片都会 404。
+def clean(p):
+    return re.sub(r"^img/", "", p.replace("\\", "/"))
+
+for k in render_map:
+    render_map[k] = [clean(p) for p in render_map[k]]
+for k in site_map:
+    for ph in site_map[k]:
+        ph["src"] = clean(ph["src"])
+        ph["thumb"] = clean(ph["thumb"])
+for ph in proc_list:
+    ph["src"] = clean(ph["src"])
+for m in menlou:
+    m["src"] = clean(m["src"])
+    m["thumb"] = clean(m["thumb"])
 
 json.dump(render_map, open(os.path.join(REPO, "src", "data", "case-renders.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 json.dump(site_map, open(os.path.join(REPO, "src", "data", "case-site.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)

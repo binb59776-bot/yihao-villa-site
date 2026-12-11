@@ -15,7 +15,7 @@ const kindTag = d.kind === "design" ? "仅设计" : (d.kind === "unknown" ? "待
 {img && (
   <a class="case" href={`/cases/${caseSlug(c.id)}/`}>
     <div class="ph">
-      <Img src={img} alt={`${d.county}${displayName(d)}农村自建房设计效果图`} width="720" height="540" loading="lazy" />
+      <Img src={img} alt={`${d.county}${displayName(d)}${d.style || ""}农村自建房设计效果图`} width="720" height="540" loading="lazy" />
       <span class="phb">{sitePhotosOf(c.id).length > 0 ? "效果图 · 有工地照片" : "效果图"}</span>
     </div>
     <div class="bd">
