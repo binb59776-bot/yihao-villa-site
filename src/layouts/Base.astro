@@ -145,6 +145,8 @@ const full = bn ? `${title}｜${ssot.brand.name}·${bn}` : `${title}｜${ssot.br
   var zoomTxt = document.getElementById("lbZoom");
   var items = [], idx = 0, scale = 1, tx = 0, ty = 0;
   var dragging = false, px = 0, py = 0, bx = 0, by = 0, pinchD = 0, pinchS = 1;
+  var pressTarget = null, pressX = 0, pressY = 0, moved = false;
+  var singleDrag = false, sx = 0, sy = 0, stx = 0, sty = 0;
 
   function collect() {
     var figs = document.querySelectorAll("figure");
@@ -186,6 +188,7 @@ const full = bn ? `${title}｜${ssot.brand.name}·${bn}` : `${title}｜${ssot.br
     document.body.style.overflow = "";
     img.src = "";
     img.style.transform = "";
+    pressTarget = null; moved = false;
   }
   function step(d) { show((idx + d + items.length) % items.length); }
   function setScale(ns, cx, cy) {
@@ -211,7 +214,10 @@ const full = bn ? `${title}｜${ssot.brand.name}·${bn}` : `${title}｜${ssot.br
         else if (k === "close") hide();
         return;
       }
-      if (t === stage || (t.hasAttribute && t.hasAttribute("data-lb-close"))) hide();
+      var hit = pressTarget || t;
+      if (hit === stage || (hit.hasAttribute && hit.hasAttribute("data-lb-close"))) {
+        if (!moved) hide();
+      }
       return;
     }
     var im = t.closest ? t.closest("figure img") : null;
@@ -227,13 +233,16 @@ const full = bn ? `${title}｜${ssot.brand.name}·${bn}` : `${title}｜${ssot.br
     setScale(scale * (e.deltaY < 0 ? 1.15 : 1 / 1.15), e.clientX, e.clientY);
   }, { passive: false });
   stage.addEventListener("pointerdown", function (e) {
-    if (lb.hidden || e.pointerType === "touch") return;
+    if (lb.hidden) return;
+    pressTarget = e.target; moved = false;
+    if (e.pointerType === "touch") return;
     dragging = true; px = e.clientX; py = e.clientY; bx = tx; by = ty;
     stage.classList.add("drag");
     stage.setPointerCapture(e.pointerId);
   });
   stage.addEventListener("pointermove", function (e) {
     if (!dragging) return;
+    if (Math.abs(e.clientX - px) + Math.abs(e.clientY - py) > 5) moved = true;
     tx = bx + e.clientX - px; ty = by + e.clientY - py; apply();
   });
   function endDrag() { dragging = false; stage.classList.remove("drag"); }
@@ -244,12 +253,29 @@ const full = bn ? `${title}｜${ssot.brand.name}·${bn}` : `${title}｜${ssot.br
     return Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
   }
   stage.addEventListener("touchstart", function (e) {
-    if (e.touches.length === 2) { pinchD = pinchDist(e); pinchS = scale; e.preventDefault(); }
+    if (e.touches.length === 2) {
+      singleDrag = false; pressTarget = img; moved = false;
+      pinchD = pinchDist(e); pinchS = scale; e.preventDefault();
+    } else if (e.touches.length === 1) {
+      var t0 = e.touches[0];
+      pressTarget = e.target; moved = false; singleDrag = true;
+      sx = t0.clientX; sy = t0.clientY; stx = tx; sty = ty;
+    }
   }, { passive: false });
   stage.addEventListener("touchmove", function (e) {
-    if (e.touches.length === 2 && pinchD) { setScale(pinchS * pinchDist(e) / pinchD); e.preventDefault(); }
+    if (e.touches.length === 2 && pinchD) {
+      singleDrag = false; setScale(pinchS * pinchDist(e) / pinchD); e.preventDefault();
+    } else if (e.touches.length === 1 && singleDrag) {
+      var t1 = e.touches[0];
+      if (Math.abs(t1.clientX - sx) + Math.abs(t1.clientY - sy) > 5) moved = true;
+      tx = stx + t1.clientX - sx; ty = sty + t1.clientY - sy; apply();
+      e.preventDefault();
+    }
   }, { passive: false });
-  stage.addEventListener("touchend", function (e) { if (e.touches.length < 2) pinchD = 0; });
+  stage.addEventListener("touchend", function (e) {
+    if (e.touches.length < 2) pinchD = 0;
+    if (e.touches.length === 0) singleDrag = false;
+  });
   document.addEventListener("keydown", function (e) {
     if (lb.hidden) return;
     if (e.key === "Escape") hide();
